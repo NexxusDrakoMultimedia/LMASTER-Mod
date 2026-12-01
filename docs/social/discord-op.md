@@ -1,9 +1,9 @@
-# ⚽ LMASTER Mod
+# LMASTER Mod
 A fan-made fix-and-restore mod for *Let's Make a Soccer Team!* on PS2 (European release, SLES-54151).
 
-📥 **Download:** <https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/releases/latest>
-📖 **Instructions:** <https://github.com/NexxusDrakoMultimedia/LMASTER-Mod#readme>
-📜 **Changelog:** <https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/blob/main/CHANGELOG.md>
+**Download:** <https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/releases/latest>
+**Instructions:** <https://github.com/NexxusDrakoMultimedia/LMASTER-Mod#readme>
+**Changelog:** <https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/blob/main/CHANGELOG.md>
 
 ## Editions
 - **Lite:** the bugs fixed and cut features restored. Uses your existing saves.
@@ -19,7 +19,7 @@ A fan-made fix-and-restore mod for *Let's Make a Soccer Team!* on PS2 (European 
 Keep a copy of your original .iso: every new version patches it again.
 
 ## Good to know
-- ⚠️ **This is testing software.** Releases come often, and any one may need a new career. The changelog says so at the top when it does. Delete old careers yourself: the game won't stop you loading them.
+- **This is testing software.** Releases come often, and any one may need a new career. The changelog says so at the top when it does. Delete old careers yourself: the game won't stop you loading them.
 - Changes marked *needs extra testing* haven't been tried in enough real games yet. Tell us how they go, good or bad!
 - Full and Max have **LMAST-Realism**'s crests, match pictures and league logos on the disc. Its kits still come from the pack in PCSX2: <https://github.com/NexxusDrakoMultimedia/LMAST-Realism>
 - Report bugs here or on GitHub: <https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/issues>
