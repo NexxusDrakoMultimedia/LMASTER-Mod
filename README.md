@@ -207,7 +207,11 @@ and tell us:
 
 - which edition (Lite, Full or Max) and version (0.6.0),
 - what you were doing, and what happened,
-- a screenshot if you can.
+- a screenshot if you can,
+- if you built your own disc with LMAST-Reverse's mod editor rather
+  than a release patch, the `.manifest.json` file Build disc wrote
+  beside it. It names every change that disc makes, so we can build the
+  same one.
 
 Reports that a change works are just as useful, especially for the ones
 marked *(needs extra testing)* in the [changelog](CHANGELOG.md).

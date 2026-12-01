@@ -74,25 +74,29 @@ the parts the build would refuse.
 LMAST-Reverse's `SRC/manifest.py` writes a small JSON file for a build:
 the edition, every switch with its group and description, the options
 (`--eras-offset`, `--skip-nation`, font and Realism names, `--version`),
-the LMASTER seed and the tools commit. It is documented in
+the LMASTER seed, the tools commit and every write of the build with the
+switch that made it. It is documented in
 `../LMAST-Reverse/DOC/LMASTER_MOD.md#build-manifests`. In this repo it
 matters in two places:
 
 - **Bug reports.** Ask for the player's `<name>.manifest.json` (File >
   Build disc writes one beside the patch) or, for a release patch, the
-  edition and version. `python SRC/manifest.py show <file>` in
-  LMAST-Reverse prints what that build changes from the retail game, and
-  `diff <a> <b>` compares two builds.
+  edition and version (the release's `manifest-<edition>.json` is the
+  same for every player). `python SRC/manifest.py show <file>` in
+  LMAST-Reverse prints what that build changes from the retail game,
+  `changes <file>` what each switch wrote, and `diff <a> <b>` compares
+  two builds.
 - **Releases.** `tools/build_release.py` runs `manifest.py make` for each
   edition (the edition's `--mod` and the release's `--version`, with
-  `--no-date --no-writes`, the patch, the Redump disc's SHA-1 and the
-  executable's CRC) and ships `manifest-<edition>.json` in the release
-  folder. It then runs `manifest.py check` against the edition in
-  `release.toml` and the pinned commit, and checks the manifest's CRC
-  against the one the build found. The build refuses to run if the
-  pinned LMAST-Reverse has no `SRC/manifest.py`, so a pin from before
-  `d8ab61f` no longer builds. The first full build to run this is the
-  release after 0.6.0.
+  `--no-date`, the build's log, the patch, the Redump disc's SHA-1 and
+  the executable's CRC) and ships `manifest-<edition>.json` in the
+  release folder. It then runs `manifest.py check` against the edition in
+  `release.toml` and the pinned commit, checks the manifest's CRC against
+  the one the build found and that every write names its switch, and
+  puts the `changes` report into `build/build.log`. The build refuses to
+  run if the pinned LMAST-Reverse's `SRC/manifest.py` has no `changes`
+  command, so a pin from before `0808c3c` no longer builds. The first
+  full build to run this is the release after 0.6.0.
 
 ## Making a release
 

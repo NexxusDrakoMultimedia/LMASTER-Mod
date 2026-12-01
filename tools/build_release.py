@@ -14,11 +14,13 @@ It also writes LMAST-Reverse's widescreen patch for each edition under the
 edition's own PCSX2 CRC, after checking that none of the patch's writes is
 at or next to a byte the edition changed in SLES_541.51, and a build
 manifest for each edition (LMAST-Reverse's SRC/manifest.py): the switches
-the edition turns on, the seed, the tools commit, the patch's SHA-256, the
-disc it applies to and the executable's PCSX2 CRC, with no date so that
-building the release again gives the same file. Each is checked with
-`manifest.py check` against the edition in release.toml and the pinned
-commit, and its CRC against the one the build found.
+the edition turns on, the seed, the tools commit, every write of the build
+with the switch that made it, the patch's SHA-256, the disc it applies to
+and the executable's PCSX2 CRC, with no date so that building the release
+again gives the same file. Each is checked with `manifest.py check`
+against the edition in release.toml and the pinned commit, its CRC against
+the one the build found, and every write must name its switch; its
+`manifest.py changes` report goes into build/build.log.
 
 Usage (from this repo's root):
     python tools/build_release.py <vanilla.iso> [--keep-isos] [--allow-dirty]
@@ -278,7 +280,7 @@ def make_manifest(ed, version, repo, build, out_dir, tag, patch, patch_disc_out,
         f.write(patch_disc_out)
     py = sys.executable
     run([py, "SRC/manifest.py", "make", path, "--mod", ed["mod"], "--version", version,
-         "--no-date", "--no-writes", "--patch", patch, "--log", log_path,
+         "--no-date", "--patch", patch, "--log", log_path,
          "--vanilla-sha1", source["sha1"], "--vanilla-redump", source["redump"]], repo, log)
     check = [py, "SRC/manifest.py", "check", path, "--mod", ed["mod"], "--version", version]
     if source["commit"]:
@@ -286,9 +288,19 @@ def make_manifest(ed, version, repo, build, out_dir, tag, patch, patch_disc_out,
     run(check, repo, log)
     os.remove(log_path)
     with open(path, encoding="utf-8") as f:
-        got = json.load(f).get("executable_crc")
+        m = json.load(f)
+    got = m.get("executable_crc")
     if got != crc:
         fail("%s's manifest names executable CRC %s, the build found %s" % (ed["name"], got, crc))
+    # The writes let a bug report's manifest say which switch touched a file
+    # (manifest.py changes); every one must be there and credited to a switch.
+    writes = m.get("writes") or []
+    if not writes:
+        fail("%s's manifest lists no writes" % ed["name"])
+    if any(not w.get("switch") for w in writes):
+        fail("%s's manifest has writes with no switch" % ed["name"])
+    run([py, "SRC/manifest.py", "changes", path], repo, log)   # into build.log
+    return len(writes)
 
 
 def build_edition(ed, version, vanilla, vanilla_exe, repo, build, out_dir, keep, log, source):
@@ -322,9 +334,9 @@ def build_edition(ed, version, vanilla, vanilla_exe, repo, build, out_dir, keep,
     print("  patch re-applied: result matches the built disc")
     x3 = xdelta3_check(vanilla, patch, built["sha1"], check, log)
     pcsx2_crc = crc.group(1) if crc else VANILLA_CRC
-    make_manifest(ed, version, repo, build, out_dir, tag, patch, out_log, source,
-                  crc.group(1) if crc else None, log)
-    print("  manifest-%s.json made and checked" % ed["name"].lower())
+    n = make_manifest(ed, version, repo, build, out_dir, tag, patch, out_log, source,
+                      crc.group(1) if crc else None, log)
+    print("  manifest-%s.json made and checked (%d writes)" % (ed["name"].lower(), n))
     ws = write_widescreen(vanilla_exe, iso, pcsx2_crc, repo, out_dir)
     print("  " + ws)
     if not keep:
@@ -399,8 +411,14 @@ def main(argv):
     realism = check_realism(cfg, repo, "--allow-dirty" in flags)
     vanilla = check_vanilla(vanilla_path, cfg)
     vanilla_exe = executable(vanilla_path, repo)
-    if not os.path.isfile(os.path.join(repo, "SRC", "manifest.py")):
+    manifest_py = os.path.join(repo, "SRC", "manifest.py")
+    if not os.path.isfile(manifest_py):
         fail("LMAST-Reverse at the pinned commit has no SRC/manifest.py (release manifests)")
+    # Each write's switch and the changes report came with LMAST-Reverse 0808c3c.
+    with open(manifest_py, encoding="utf-8") as f:
+        if 'cmd == "changes"' not in f.read():
+            fail("LMAST-Reverse at the pinned commit has no `manifest.py changes` "
+                 "(each write's switch); pin 0808c3c or later")
     # What manifest.py records and checks: the disc, and the pinned commit (not with
     # --allow-dirty, which builds from tools manifest.py marks as uncommitted).
     redump = cfg["vanilla"]["redump"].rstrip("/").rsplit("/", 1)[-1]
