@@ -24,4 +24,4 @@ Keep a copy of your original .iso: every new version patches it again.
 - Full and Max have **LMAST-Realism**'s crests, match pictures and league logos on the disc. Its kits still come from the pack in PCSX2: <https://github.com/NexxusDrakoMultimedia/LMAST-Realism>
 - Report bugs here or on GitHub: <https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/issues>
 
--# By Pyra Drake / Nexxus Drako Multimedia · GPL-3.0-or-later. DISCLAIMER: This project is a non-profit, fan-made modification and is not affiliated with or endorsed by SEGA, Adidas, or any football competition, league, club, federation, manager, chairman, or player.
+-# By Pyra Drake / Nexxus Drako Multimedia. Licence: GPL-3.0-or-later. DISCLAIMER: This project is a non-profit, fan-made modification and is not affiliated with or endorsed by SEGA, Adidas, or any football competition, league, club, federation, manager, chairman, or player.
