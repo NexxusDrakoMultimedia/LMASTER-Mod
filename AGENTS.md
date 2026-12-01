@@ -25,6 +25,7 @@ player docs. It contains no game data, no mod code and no `.xdelta`.
 | `CREDITS.md`, `CONTRIBUTORS.md` | credits |
 | `tools/build_release.py` | builds, checks, hashes and zips a release |
 | `fonts/` | Roboto Condensed (Apache License 2.0) that `modern-font` and the title banner draw with, and its licence |
+| `badges/` | the 0RWX AI:X badge (CC0) the README's "AI use" section shows, light and dark |
 | `docs/RELEASING.md` | the maintainer's release guide, including how versions are numbered |
 | `docs/social/` | the opening posts of the mod's Discord and Neoseeker threads |
 | `build/`, `dist/` | scratch and output, git-ignored. The build clears `build/` |
@@ -152,8 +153,9 @@ update the README, build, test in PCSX2, commit, tag, publish, announce.
 ## Boundaries
 
 - **No game data.** Never commit or attach a disc image, an extracted
-  game file, a save, or a `.xdelta`. `.gitignore` covers them. The one
-  third-party file in the repo is the font in `fonts/`.
+  game file, a save, or a `.xdelta`. `.gitignore` covers them. The only
+  third-party files in the repo are the font in `fonts/` and the 0RWX
+  badges in `badges/`.
 - **Test-only switches never ship.** `skip-tutorial` and `launcher` must
   not appear in `release.toml`.
 - **The pins decide the release.** Changing `release.toml`'s commits
