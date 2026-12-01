@@ -239,10 +239,28 @@ See [CREDITS.md](CREDITS.md) for more.
 
 ## AI use
 
-AI Usage Disclosure: This project follows the [0rwx Framework](https://0rwx.com/) 
-at Level EXECUTE (x). Automated AI agents and pipelines actively run tasks, 
-execute scripts, or manage workflows within the environment 
-under the supervision of Nexxus Drako.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="badges/AI-X-dark.svg">
+  <img src="badges/AI-X-light.svg" alt="0RWX AI:X, AI made" height="48">
+</picture>
+
+<sub>[0RWX](https://0rwx.com/) badge by
+[Namtao Productions](https://www.namtao.com/),
+[CC0](https://creativecommons.org/publicdomain/zero/1.0/).</sub>
+
+This project follows the [0RWX](https://0rwx.com/) framework at level
+**EXECUTE (AI:X)**, which 0RWX calls AI made. Claude (by Anthropic,
+Claude Opus 5.5 and Claude Sonnet 5.5) did most of the making: the
+reverse engineering in LMAST-Reverse, the build script, and this README,
+the changelog, the testing list and the release guide. I'm Pyra Drake: I
+designed the mod, decided what goes in and what gets thrown out, and test
+it in PCSX2.
+
+I'm not anti-AI, and I'm not pro-AI either. I'm pro choice: you get to
+decide what you're comfortable with, and this disclosure is here to help
+you do that. If generative AI really isn't your thing, that's fair, and
+this project probably isn't for you. And if you're bringing far-right
+politics along, this isn't the place for you either.
 
 ## Disclaimer
 
@@ -257,10 +275,13 @@ Copyright © 2026 Nexxus Drako Multimedia.
 The LMASTER Mod patches, tools and documents are free software under the
 **GNU General Public License, version 3 or (at your option) any later
 version** (GPL-3.0-or-later). See [LICENSE](LICENSE). The game itself
-is not covered by this license and remains SEGA's. The one exception in
-this repository is the font in [fonts/](fonts/), Roboto Condensed, which
-keeps its own [Apache License 2.0](fonts/LICENSE-Apache-2.0.txt) (it is
-compatible with the GPL-3.0-or-later, and is not part of a release).
+is not covered by this license and remains SEGA's. There are two
+exceptions in this repository. The font in [fonts/](fonts/), Roboto
+Condensed, keeps its own [Apache License 2.0](fonts/LICENSE-Apache-2.0.txt)
+(it is compatible with the GPL-3.0-or-later, and is not part of a
+release). The [0RWX](https://0rwx.com/) badges in [badges/](badges/) are
+public domain
+([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).
 
 ## For maintainers
 
