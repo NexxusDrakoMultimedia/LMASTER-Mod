@@ -21,6 +21,7 @@ player docs. It contains no game data, no mod code and no `.xdelta`.
 | `release.toml` | the LMAST-Reverse and LMAST-Realism commits to build from, the vanilla disc's hashes, and the editions with their `patch_disc.py --mod` groups |
 | `CHANGELOG.md` | what each release changes, in players' words (Keep a Changelog) |
 | `TESTING.md` | what each edition still needs tested in PCSX2, for the current version |
+| `LEGENDS.md` | the player editor's 100 legends and how to make one, for players |
 | `README.md` | the players' guide: editions, patching, saves, widescreen, reporting |
 | `CREDITS.md`, `CONTRIBUTORS.md` | credits |
 | `tools/build_release.py` | builds, checks, hashes and zips a release |

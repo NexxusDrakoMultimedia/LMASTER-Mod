@@ -18,6 +18,110 @@ Please tell us how it goes.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-03
+
+Built from LMAST-Reverse commit
+[`a7c0d78`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/commit/a7c0d78f05732489afabadb595e25e0545e401d3).
+How each change works, and how it was tested, is in that commit's
+[LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/a7c0d78f05732489afabadb595e25e0545e401d3/DOC/LMASTER_MOD.md).
+Full and Max's pictures are from LMAST-Realism commit
+[`0f8831b`](https://github.com/NexxusDrakoMultimedia/LMAST-Realism/commit/0f8831bf8e92cb8189676f4513a98947ac7b9233),
+the same as 0.6.0.
+
+**All three editions change.** Lite now holds every bug fix and every
+restoration of cut content, and nothing else: no balance, schedule or
+look changes (the title banner is its one exception). So the injury
+lines move into Lite, and the national cups' new weeks move out of it,
+to Full and Max. Full and Max gain the player editor and the third tier
+in the Information menu. Each edition's PCSX2 code (CRC) changes, so
+copy the new widescreen file (see the README).
+
+**Your saves aren't guaranteed to work in this version.** Lite careers
+should carry on, and so should Full and Max careers from 0.6.0, but
+none of this has been tried with an old save yet. In a Lite career, the
+national cups go back to their original weeks. Back up your memory card
+before you load a save you care about, and until 1.0.0 don't get too
+attached to an LMASTER career: a later version may not load it.
+
+### Added (Full and Max)
+
+- **The player editor.** At the start of a year, if your club has no
+  edited player, the game offers to make one, as the Japanese release
+  does. (The game's own rule decides when: you are in the top division,
+  or past your first two seasons.) "No" to the first question builds a
+  player from scratch through every screen: looks, items, name,
+  nationality, position and areas. "Yes" still loads a Virtua Pro
+  Football player. Naming a player after one of 100 football legends
+  gives him that legend's abilities: the zip's `LEGENDS.md` lists them.
+  The commentator can say his name: pick one of 2,077 spoken names, in
+  ten groups. The editor's English labels are filled in; in French,
+  German, Italian and Spanish many still read "dummy". *(needs extra
+  testing: seen working with VPF Import off; with it on, not yet)*
+- **The third tier in the Information menu.** Each nation's third tier
+  is the fifth entry under Competitions, with its own badge, league
+  table, top scorers, ratings, made-up records and a Match description
+  of its rules. It takes the cup qualifying round's place in the list;
+  the qualifying rounds still play. *(needs extra testing: the tier's
+  pages were seen; a whole season, the new Match description and the
+  play-off entries not yet)*
+
+### Added (Lite, Full and Max)
+
+- **Computer clubs no longer tire all season.** Their players' tiredness
+  grew with the date, up to "Seriously fatigued" by spring, so a side
+  that rested its players beat them easily late in the season. It is now
+  capped, as if they rested at the game's middle auto-rest level.
+  *(needs extra testing)*
+- **The computer takes off its tired and injured players.** Its
+  substitutions now go mainly by stamina, and a lightly injured player
+  comes off first. Before, it mostly kept on its tired and knocked
+  players. This also applies to your side on the auto game plan.
+
+### Changed (Lite)
+
+- **The "two months" and "nine months" injury lines** are now in Lite
+  too. They were cut before the game came out. *(needs extra testing)*
+
+### Changed (Full and Max)
+
+- **Sponsors follow the world ranking.** From the second season on, a
+  computer club's main sponsor comes from the tier of its place in the
+  world club ranking, so a club that climbs the ranking gets bigger
+  sponsors. *(needs extra testing)*
+- **Bayern's keeper is Oliver Kahn**, not "Cahwan", in a new career.
+  *(needs extra testing)*
+
+### Changed (Max)
+
+- **Computer clubs stay fresh all season.** On top of the cap above,
+  their tiredness never goes past the level a side keeps when it rests
+  at the first sign of tiredness. *(needs extra testing)*
+
+### Removed (Lite)
+
+- **The national cups' new weeks** move out of Lite, to Full and Max:
+  they change the fixtures a career builds, which Lite no longer does.
+  In Lite the World National Cup's final is again on the last week of
+  the year.
+
+### Fixed (Lite, Full and Max)
+
+- **The coach's training plan matches his policy.** A coach with the
+  man-marking or condition training policy made the plan of another
+  policy. *(needs extra testing)*
+- **Computer managers' match policy now counts.** A manager's tactic
+  changes and substitutions during a match followed his team selection
+  policy instead of his match policy. *(needs extra testing)*
+- **A much stronger club plays like one.** A club far stronger than its
+  opponent got the same tactics as the weakest clubs. *(needs extra
+  testing)*
+- **Three crest designs have all their layers.** Three of the club
+  editor's sample crests had a broken list of layer choices.
+  *(needs extra testing)*
+- **The football legends' names** in the player editor's list are spelt
+  right (Kohler, Sammer and Kempes were misspelt), so typing the real
+  name finds them.
+
 ## [0.6.0] - 2026-11-20
 
 Built from LMAST-Reverse commit
@@ -593,7 +697,8 @@ The first testing release. Built from LMAST-Reverse commit
     TV offers. A small one brings less.
   - Merchandise stock costs more to make, so it earns smaller profits.
 
-[Unreleased]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.4.0...v0.5.0

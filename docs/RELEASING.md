@@ -13,8 +13,9 @@ For the maintainer. Players want the [README](../README.md).
 | `release.toml` | the LMAST-Reverse and LMAST-Realism commits to build from, the vanilla disc's hashes, and the editions with their `patch_disc.py --mod` groups |
 | `CHANGELOG.md` | what each release changes, in players' words ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)) |
 | `TESTING.md` | what each edition still needs tested in PCSX2, for the current version |
+| `LEGENDS.md` | the player editor's 100 legends and how to make one, for players |
 | `tools/build_release.py` | builds, checks, hashes and zips a release |
-| `README.md`, `CHANGELOG.md`, `TESTING.md`, `LICENSE` | copied into every release zip |
+| `README.md`, `CHANGELOG.md`, `TESTING.md`, `LEGENDS.md`, `LICENSE` | copied into every release zip |
 | `docs/social/` | the opening posts of the mod's Discord and Neoseeker threads |
 
 The mod's code lives in LMAST-Reverse; this repo only decides **which

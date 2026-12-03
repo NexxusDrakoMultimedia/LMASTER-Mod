@@ -31,7 +31,7 @@ Writes build/ (scratch, git-ignored) and dist/ (git-ignored):
         LMASTER-Mod-<version>-Lite.xdelta
         widescreen/SLES-54151_<CRC>.pnach   one per edition, comments stripped
         manifest-<edition>.json             one per edition, see SRC/manifest.py
-        README.md  CHANGELOG.md  TESTING.md  LICENSE
+        README.md  CHANGELOG.md  TESTING.md  LEGENDS.md  LICENSE
         HASHES.txt   the disc players need, and what each patch makes
         SHA256SUMS   sha256sum -c format, for the files in the folder
     dist/LMASTER-Mod-<version>.zip         that folder, zipped
@@ -59,7 +59,7 @@ SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
                     r"(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)"
                     r"(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?"
                     r"(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$")
-PLAYER_DOCS = ("README.md", "CHANGELOG.md", "TESTING.md", "LICENSE")
+PLAYER_DOCS = ("README.md", "CHANGELOG.md", "TESTING.md", "LEGENDS.md", "LICENSE")
 VANILLA_CRC = "3CB245D5"
 # PCSX2's copy of the widescreen patch (the same writes as PNACH/'s, with
 # PCSX2's game title and author); its // comments are stripped on release.
