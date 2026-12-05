@@ -301,13 +301,16 @@ Copyright © 2026 Nexxus Drako Multimedia.
 The LMASTER Mod patches, tools and documents are free software under the
 **GNU General Public License, version 3 or (at your option) any later
 version** (GPL-3.0-or-later). See [LICENSE](LICENSE). The game itself
-is not covered by this license and remains SEGA's. There are two
+is not covered by this license and remains SEGA's. There are three
 exceptions in this repository. The font in [fonts/](fonts/), Roboto
 Condensed, keeps its own [Apache License 2.0](fonts/LICENSE-Apache-2.0.txt)
 (it is compatible with the GPL-3.0-or-later, and is not part of a
 release). The [0RWX](https://0rwx.com/) badges in [badges/](badges/) are
 public domain
-([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).
+([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). The
+Nexxus Drako Multimedia logos in [logos/](logos/) are © Nexxus Drako
+Multimedia, all rights reserved: they are here only so the mod can
+show its sponsor Easter egg, and may not be reused.
 
 ## For maintainers
 

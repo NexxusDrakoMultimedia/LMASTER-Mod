@@ -27,6 +27,9 @@ Google Inc., [Apache License 2.0](fonts/LICENSE-Apache-2.0.txt)), drawn
 by LMAST-Reverse's `fontmod.py` from the copy in [fonts/](fonts/). Only
 the drawn pictures go into a disc, never the font file.
 
+The sponsor Easter egg's logos in [logos/](logos/) are © Nexxus Drako
+Multimedia, all rights reserved.
+
 ## Thanks
 
 - [Redump](https://redump.info/) for the verified disc fingerprints the
