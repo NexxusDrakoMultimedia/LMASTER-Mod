@@ -158,11 +158,17 @@ an LMASTER career before 1.0.0: a later version may need a new one.
 
 - **Lite** uses the same saves as the original game. Your careers should
   carry on, now with the fixes, but back up the card first all the same.
+  From the next release, a Lite career also loads back on the original
+  disc: Lite holds only changes that keep the save as the original game
+  has it.
+- **Classic** (from the next release) works the same way: it uses the
+  original game's saves, your careers carry on, and a Classic career
+  loads back on the original disc.
 - **Full** and **Max** each have their own save slots on the memory
   card, so the original game, Full and Max never see each other's
   careers. **Both need a new career.** The third tier makes the save
-  bigger, so careers from the original game or from Lite won't load on
-  them. Those careers stay safe on the card for the game they came from.
+  bigger, so careers from the original game, Lite or Classic won't load
+  on them. Those careers stay safe on the card for the game they came from.
   - Coming from 0.1.0: **Full and Max need a new career on 0.2.0.** The
     real names and grounds change the clubs' data, so don't load a
     0.1.0 career on 0.2.0, even though it uses the same save slots. The
@@ -174,8 +180,8 @@ an LMASTER career before 1.0.0: a later version may need a new one.
     a new career is safest). Careers from beta.2 or earlier won't load.
   - Full and Max share one VS data slot, since a VS team is the same on
     both.
-- Importing players from *Virtua Pro Football* still works in all three
-  editions.
+- Importing players from *Virtua Pro Football* still works in every
+  edition.
 
 ### Widescreen (optional)
 
@@ -211,8 +217,8 @@ edition's new name; that patch only works on the original disc.
   `HASHES.txt`).
 - Some changes show up only at certain times. The season plan, for
   example, can only be set at the start of a season.
-- **Full and Max have the crests, badges, match pictures and league
-  logos of the sister project
+- **Classic (from the next release), Full and Max have the crests,
+  badges, match pictures and league logos of the sister project
   [LMAST-Realism](https://github.com/NexxusDrakoMultimedia/LMAST-Realism)
   on the disc**, so they show without PCSX2's texture replacement. Its
   kits and the opening film's pictures aren't on the disc: for those,
@@ -225,7 +231,7 @@ Found a bug, a crash, or something that doesn't look right? Please
 [open an issue](https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/issues)
 and tell us:
 
-- which edition (Lite, Full or Max) and version (0.7.0),
+- which edition (Lite, Classic, Full or Max) and version (0.7.0),
 - what you were doing, and what happened,
 - a screenshot if you can,
 - if you built your own disc with LMAST-Reverse's mod editor rather

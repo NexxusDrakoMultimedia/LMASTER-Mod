@@ -68,7 +68,7 @@ keep their careers in their own save folders.
 
 Please include:
 
-- which edition (Lite, Full or Max) and which version of the mod,
+- which edition (Lite, Classic, Full or Max) and which version of the mod,
 - that your disc matches the Redump dump (disc
   [12334](https://redump.info/disc/12334/), SLES-54151). `HASHES.txt` in
   the release lists the hashes, and the patcher says if it doesn't fit,

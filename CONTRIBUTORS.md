@@ -53,7 +53,7 @@ one is listed yet apart from the maintainer. See
 | Project | Used for |
 |---|---|
 | [LMAST-Reverse](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse) | all of the mod's code: the switches, the editions, the patch maker and the widescreen patch. This repository pins one of its commits for each release |
-| [LMAST-Realism](https://github.com/NexxusDrakoMultimedia/LMAST-Realism) | the crests, badges, match pictures and league logos that Full and Max carry on the disc |
+| [LMAST-Realism](https://github.com/NexxusDrakoMultimedia/LMAST-Realism) | the crests, badges, match pictures and league logos that Classic, Full and Max carry on the disc |
 
 ## Third-party software and data
 
@@ -66,7 +66,7 @@ license; a license is named here only where the repository states it.
 | [Redump](https://redump.info/) | the disc fingerprints (disc [12334](https://redump.info/disc/12334/)) the build checks, and the image every patch is made against |
 | [xdelta3](https://github.com/jmacd/xdelta) | the patch format (VCDIFF, RFC 3284). The build uses it, when installed, to check each patch the way players apply it. Players use a tool such as Delta Patcher or xdelta UI, which this project does not include |
 | [PCSX2](https://pcsx2.net/) | running the game for the in-game tests, and the widescreen patch format and CRC naming |
-| [Roboto Condensed](https://fonts.google.com/specimen/Roboto+Condensed) by Christian Robertson (Copyright 2011 Google Inc.; [Apache License 2.0](fonts/LICENSE-Apache-2.0.txt)) | the face drawn into the game's text in Full and Max and into the title banner. The copy is in [`fonts/`](fonts/); only drawn pictures go into a disc, never the font file |
+| [Roboto Condensed](https://fonts.google.com/specimen/Roboto+Condensed) by Christian Robertson (Copyright 2011 Google Inc.; [Apache License 2.0](fonts/LICENSE-Apache-2.0.txt)) | the face drawn into the game's text in Classic, Full and Max and into the title banner. The copy is in [`fonts/`](fonts/); only drawn pictures go into a disc, never the font file |
 | [0RWX](https://0rwx.com/) by Namtao Productions (CC0) | the scale of AI usage the README declares this project at |
 | [Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/) | the formats of the changelog and the version numbers |
 
