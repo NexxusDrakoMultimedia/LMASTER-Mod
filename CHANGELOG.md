@@ -18,6 +18,17 @@ Please tell us how it goes.
 
 ## [Unreleased]
 
+### Added
+
+- **A fourth edition, Classic**, between Lite and Full. It has everything
+  in Lite, plus the real names of leagues, clubs, nations and grounds
+  (2005-06), grounds of their real size with sponsor boards, LMAST
+  Realism's pictures, the modern font, club eras with their kits and
+  sponsors, and the player editor. It leaves out the third tier, the
+  league and cup schedule changes, and the Special stadium at 100,000.
+  Classic careers use the original game's save folders, so they load on
+  the original disc and back. *(needs extra testing)*
+
 ## [0.7.0] - 2026-12-03
 
 Built from LMAST-Reverse commit

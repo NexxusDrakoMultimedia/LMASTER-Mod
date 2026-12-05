@@ -7,10 +7,10 @@
 PlayStation 2 (European release).**
 
 LMASTER fixes bugs the game shipped with and brings back features that
-were switched off. The Full and Max editions add a hidden third tier
-below each second division and the real names and grounds of the
-2005-06 season, and Max also makes the economy and injuries more of a
-challenge. The full list is in [CHANGELOG.md](CHANGELOG.md). How each
+were switched off. The Classic edition adds the real names and grounds
+of the 2005-06 season. Full and Max add those and a hidden third tier
+below each second division, and Max also makes the economy and injuries
+more of a challenge. The full list is in [CHANGELOG.md](CHANGELOG.md). How each
 change works, with what's been tested, is in LMAST-Reverse's
 [LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/a7c0d78f05732489afabadb595e25e0545e401d3/DOC/LMASTER_MOD.md).
 
@@ -28,26 +28,30 @@ change works, with what's been tested, is in LMAST-Reverse's
 
 ## Which edition do I want?
 
-| | **Lite** | **Full** | **Max** |
-|---|---|---|---|
-| Bug fixes and restored features | ✅ | ✅ | ✅ |
-| Restored "two months" and "nine months" injury lines | ✅ | ✅ | ✅ |
-| A third tier, shown in the Information menu, and the game ends after one season last in the second division | | ✅ | ✅ |
-| Fairer league fixtures, and national cups that finish before the season ends | | ✅ | ✅ |
-| Real names of leagues, competitions, clubs, nations and grounds (2005-06) | | ✅ | ✅ |
-| Grounds of their real size, with more varied sponsor boards | | ✅ | ✅ |
-| LMAST Realism's crests, badges, match pictures and league logos on the disc | | ✅ | ✅ |
-| A sponsor and kit maker on every club's shirt, bigger sponsors for bigger clubs | | ✅ | ✅ |
-| Club eras: computer clubs change manager, tactics and kits every few seasons | | ✅ | ✅ |
-| Make your own player in the game's player editor at the start of a year ([legends](LEGENDS.md)) | | ✅ | ✅ |
-| The game's text in a modern font (Roboto Condensed) | | ✅ | ✅ |
-| A title-screen banner with the mod's version and edition | ✅ | ✅ | ✅ |
-| Harder economy (dearer facilities, smaller late-game income) | | | ✅ |
-| Balance changes (injuries, transfers, reputation, fans, merchandise, PR, camps, tours) | | | ✅ |
-| Saves | Your existing saves | Its own saves; new career | Its own saves; new career |
+| | **Lite** | **Classic** | **Full** | **Max** |
+|---|---|---|---|---|
+| Bug fixes and restored features | ✅ | ✅ | ✅ | ✅ |
+| Restored "two months" and "nine months" injury lines | ✅ | ✅ | ✅ | ✅ |
+| A third tier, shown in the Information menu, and the game ends after one season last in the second division | | | ✅ | ✅ |
+| Fairer league fixtures, and national cups that finish before the season ends | | | ✅ | ✅ |
+| Real names of leagues, competitions, clubs, nations and grounds (2005-06) | | ✅ | ✅ | ✅ |
+| Grounds of their real size, with more varied sponsor boards | | ✅ | ✅ | ✅ |
+| LMAST Realism's crests, badges, match pictures and league logos on the disc | | ✅ | ✅ | ✅ |
+| A sponsor and kit maker on every club's shirt, bigger sponsors for bigger clubs | | ✅ | ✅ | ✅ |
+| Club eras: computer clubs change manager, tactics and kits every few seasons | | ✅ | ✅ | ✅ |
+| Make your own player in the game's player editor at the start of a year ([legends](LEGENDS.md)) | | ✅ | ✅ | ✅ |
+| The game's text in a modern font (Roboto Condensed) | | ✅ | ✅ | ✅ |
+| A title-screen banner with the mod's version and edition | ✅ | ✅ | ✅ | ✅ |
+| Harder economy (dearer facilities, smaller late-game income) | | | | ✅ |
+| Balance changes (injuries, transfers, reputation, fans, merchandise, PR, camps, tours) | | | | ✅ |
+| Saves | Your existing saves | Your existing saves; they load on the original disc and back | Its own saves; new career | Its own saves; new career |
 
 - **Pick Lite** if you want the game as it was meant to be, with the
   bugs fixed, and you want to carry on with your current careers.
+- **Pick Classic** for the real clubs, names and grounds with the game
+  as it was otherwise: no third tier, the original economy, and saves
+  that load on the original disc and back, so your current careers
+  carry on too.
 - **Pick Full** for a deeper league system and the real clubs and
   grounds without changing the game's difficulty: the third tier and its
   harsher relegation, with the original economy.
@@ -55,8 +59,11 @@ change works, with what's been tested, is in LMAST-Reverse's
   economy and balance changes that punish mistakes.
 
 Full and Max keep their saves apart from the original game and from each
-other, so nothing gets mixed up. You can have all three: patch a copy of
-the disc for each.
+other, so nothing gets mixed up. Lite and Classic use the original
+game's saves. You can have all four: patch a copy of the disc for each.
+
+Classic is new and comes with the next release: the 0.7.0 download has
+Lite, Full and Max only.
 
 ## What you need
 

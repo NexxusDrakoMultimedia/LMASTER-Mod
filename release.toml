@@ -13,8 +13,8 @@ commit = "a7c0d78f05732489afabadb595e25e0545e401d3"
 upstream = "https://github.com/NexxusDrakoMultimedia/LMAST-Reverse"
 
 [realism]
-# The LMAST-Realism checkout whose pictures --mod realism (in lmaster-full
-# and lmaster-max) puts on the disc, and the commit a release must use.
+# The LMAST-Realism checkout whose pictures --mod realism (in lmaster-classic,
+# lmaster-full and lmaster-max) puts on the disc, and the commit a release must use.
 # patch_disc.py finds it beside LMAST-Reverse, so it must be there.
 path = "../LMAST-Realism"
 commit = "0f8831bf8e92cb8189676f4513a98947ac7b9233"
@@ -35,6 +35,12 @@ redump = "https://redump.info/disc/12334/"
 [[edition]]
 name = "Lite"
 mod = "lmaster-lite"
+
+[[edition]]
+name = "Classic"
+mod = "lmaster-classic"
+# The real names, grounds and kits change files the game keeps copies of.
+args = ["--copies", "--dat", "DAT"]
 
 [[edition]]
 name = "Full"

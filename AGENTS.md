@@ -12,7 +12,7 @@ The LMASTER Mod is a fan-made fix-and-restore mod for the PAL PS2 game
 *Let's Make a Soccer Team!* (SLES-54151). This repo is **packaging
 only**: it pins the commits of LMAST-Reverse (the mod's code) and
 LMAST-Realism (pictures) a release is built from, builds one xdelta patch
-per edition (Lite, Full, Max), checks them, and zips them with the
+per edition (Lite, Classic, Full, Max), checks them, and zips them with the
 player docs. It contains no game data, no mod code and no `.xdelta`.
 
 | Path | Holds |
