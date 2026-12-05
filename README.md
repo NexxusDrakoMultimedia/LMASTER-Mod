@@ -308,7 +308,8 @@ Condensed, keeps its own [Apache License 2.0](fonts/LICENSE-Apache-2.0.txt)
 release). The [0RWX](https://0rwx.com/) badges in [badges/](badges/) are
 public domain
 ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). The
-Nexxus Drako Multimedia logos in [logos/](logos/) are © Nexxus Drako
+Nexxus Drako Multimedia and Nexxus Drako Gaming logos in
+[logos/](logos/) are © Nexxus Drako
 Multimedia, all rights reserved: they are here only so the mod can
 show its sponsor Easter egg, and may not be reused.
 
