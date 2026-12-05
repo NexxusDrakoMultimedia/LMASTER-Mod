@@ -44,7 +44,7 @@ change works, with what's been tested, is in LMAST-Reverse's
 | A title-screen banner with the mod's version and edition | ✅ | ✅ | ✅ | ✅ |
 | Harder economy (dearer facilities, smaller late-game income) | | | | ✅ |
 | Balance changes (injuries, transfers, reputation, fans, merchandise, PR, camps, tours) | | | | ✅ |
-| Saves | Your existing saves | Your existing saves; they load on the original disc and back | Its own saves; new career | Its own saves; new career |
+| Saves | Your existing saves; they load on the original disc and back | Your existing saves; they load on the original disc and back | Its own saves; new career | Its own saves; new career |
 
 - **Pick Lite** if you want the game as it was meant to be, with the
   bugs fixed, and you want to carry on with your current careers.
@@ -63,7 +63,9 @@ other, so nothing gets mixed up. Lite and Classic use the original
 game's saves. You can have all four: patch a copy of the disc for each.
 
 Classic is new and comes with the next release: the 0.7.0 download has
-Lite, Full and Max only.
+Lite, Full and Max only. From that release on, Lite and Classic hold
+only changes that keep your saves as the original game has them, so a
+career moves between them and the original disc either way.
 
 ## What you need
 

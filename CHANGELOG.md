@@ -29,6 +29,18 @@ Please tell us how it goes.
   Classic careers use the original game's save folders, so they load on
   the original disc and back. *(needs extra testing)*
 
+### Changed
+
+- **Lite and Classic are defined by your saves.** From this version on,
+  they hold only changes that keep a career's save as the original game
+  has it, so a Lite or Classic career loads on the original disc, and an
+  original career loads on them. A fix that can't keep that promise goes
+  in Full and Max instead.
+- **The salesman's special training coach fix is now in Full and Max
+  only.** The original disc can't clear the coach's saved boost, so a
+  Lite career saved during his visit would have kept it there for good.
+  Lite keeps the boots' and headphones' fix.
+
 ## [0.7.0] - 2026-12-03
 
 Built from LMAST-Reverse commit
