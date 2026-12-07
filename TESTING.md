@@ -8,15 +8,15 @@ edition. The tools prove each patch writes the right bytes, but not that
 the game does what we think with them. Anyone with the game and PCSX2
 can help, and no code is needed.
 
-This list is for **LMASTER Mod 0.7.0**, built from LMAST-Reverse commit
-[`a7c0d78`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/commit/a7c0d78f05732489afabadb595e25e0545e401d3).
+This list is for **LMASTER Mod 0.8.0**, built from LMAST-Reverse commit
+[`617c750`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/commit/617c75039133e238900390fa60f8f27928daf4c5).
 Its checks come from that commit's own
-[`TESTING.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/a7c0d78f05732489afabadb595e25e0545e401d3/TESTING.md)
-and [`TODO.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/a7c0d78f05732489afabadb595e25e0545e401d3/TODO.md),
+[`TESTING.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/617c75039133e238900390fa60f8f27928daf4c5/TESTING.md)
+and [`TODO.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/617c75039133e238900390fa60f8f27928daf4c5/TODO.md),
 and the status column of its
-[`LMASTER_MOD.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/a7c0d78f05732489afabadb595e25e0545e401d3/DOC/LMASTER_MOD.md#status).
+[`LMASTER_MOD.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/617c75039133e238900390fa60f8f27928daf4c5/DOC/LMASTER_MOD.md#status).
 The mod's code and its full test history live there; this file picks out
-what the three editions players download still need.
+what the four editions players download still need.
 
 ## How to take part
 
@@ -26,7 +26,7 @@ what the three editions players download still need.
    - *Season*: part of a season or more.
    - *Career*: several seasons.
 
-   The checks marked **New in 0.7.0** matter most: nobody has played
+   The checks marked **New in 0.8.0** matter most: nobody has played
    them yet.
 2. **Patch your disc** as the [README](README.md) shows. Use a separate
    memory card for testing, so a test can't touch a career you care
@@ -46,8 +46,8 @@ what the three editions players download still need.
 
    ```text
    Check:      (the check's name from TESTING.md)
-   Edition:    Lite / Full / Max
-   Version:    0.7.0
+   Edition:    Lite / Classic / Full / Max
+   Version:    0.8.0
    Date:       YYYY-MM-DD
    Language:   English / French / German / Italian / Spanish
    What I did:
@@ -61,75 +61,75 @@ release; the CHANGELOG then drops its *(needs extra testing)* mark. If
 you'd like your name in [CONTRIBUTORS.md](CONTRIBUTORS.md), tell us the
 name to use.
 
-## All three editions (Lite, Full and Max)
+## All four editions (Lite, Classic, Full and Max)
 
-### New in 0.7.0
+### New in 0.8.0
+
+- [ ] *Short.* **Through balls for both sides.** Watch one match and
+      count the balls each club plays in behind the defence, in each
+      half. On the original disc one club in each half plays none (the
+      clubs swap at half-time); now both should.
+- [ ] *Short.* **Throw-ins stay in play.** At a throw-in near your own or
+      the computer's half, the player who receives it should no longer
+      dribble the ball straight out. Also say if wing play looks odd:
+      every dribble now stays 3 m inside the lines, so a player close to
+      a line can't run along it, and a run at the goal line stops a
+      little earlier. Say if a player freezes near the goal line.
+- [ ] *Short.* **The nearest team-mate chases an overhit pass.** When a
+      pass runs past its receiver, the team-mate closest to the ball
+      should go for it, not the receiver from the far side. Also watch
+      short passes, and two players near the same loose ball: say if
+      they swap back and forth.
+- [ ] *Short.* **Attack patterns.** Play a few matches against computer
+      clubs. Match setup should never hang, and say if a club seems to
+      repeat the same attacking move over and over.
+- [ ] *Short.* **Kit suppliers' fees in whole £20,000s.** On the Sponsor
+      screen, every kit supplier's fee should end in a whole £20,000
+      (€30,000 in euros). Main sponsors and sub-sponsors are seen.
+
+### From earlier versions
 
 - [ ] *Short.* **Computer clubs no longer tire all season.** Load a
       career save from spring (March to June), or play one to spring.
       Open a few computer clubs' players' details (from the Information
       screens or a match preview). On the original disc many show
       "fatigued", or "Seriously fatigued". Now none should show
-      "Seriously fatigued". Also say whether those clubs feel stronger in
-      spring matches than they used to. (In Max, see the stronger check
-      under "Max only".)
-- [ ] *Short.* **The coach's training plan.** Hire or keep a coach whose
-      training policy is man-marking, open the Training screen and let
-      the coach make the plan: it should show covering, pressing, speed
-      and stamina. With a condition-policy coach, it should show stamina
-      and conditioning. Say which coach and policy you had.
+      "Seriously fatigued". (Max keeps them fresher still, and that is
+      seen.)
+- [ ] *Short.* **The coach's training plan, man-marking.** Hire or keep a
+      coach whose training policy is man-marking, open the Training
+      screen and let the coach make the plan: it should show covering,
+      pressing, speed and stamina. (The condition policy's plan is seen.)
 - [ ] *Season.* **Computer managers' match policy.** When a computer
       club is behind or ahead late in a match, watch its tactic changes
       and substitutions. A manager who "acts boldly" should change more
       and take more players off than one who "rarely changes". Hard to
       judge by eye: say what you noticed, and which club it was.
-- [ ] *Short.* **A much stronger club.** Play a match with a much weaker
-      club against a far stronger one (for example a second-division
-      side against a top club in a cup). The stronger club should still
-      play sensibly: say how it played.
 - [ ] *Short.* **The crest editor's three fixed samples.** In the club
       editor's crest screen, pick samples 21, 23 and 24 (counting the
       first as 1) and step through the second layer's choices. Each
       should show a whole picture, with no blank or missing choices.
-- [ ] *Short.* **The "two months" and "nine months" injury lines**, now
-      in Lite too. When one of your players has a long injury, his
-      condition line should read "two months" or "nine months" where it
-      fits. Check in each language you play in.
-
-### From earlier versions
-
-- [ ] *Career.* **The travelling salesman's special training coach.** In
-      a career from season 8, when the coach visits: hire him, and check
-      that his "worked wonders" follow-up comes, then the "has waned"
-      message 8 turns after it. Your players' attack patterns should be
-      boosted in between. The Lead-Spike Boots (kick strength, tackle,
-      contact strength) and the Football Theory Headphones (mental
-      abilities) the same way.
-- [ ] *Short.* **Pressing at every level**, by eye: a club of
-      high-press players closes down harder than on the original disc.
-      The patch is confirmed in memory; whether it plays differently is
-      a judgement call.
+- [ ] *Short.* **The "two months" and "nine months" injury lines.** When
+      one of your players has a long injury, his condition line should
+      read "two months" or "nine months" where it fits. Check in each
+      language you play in.
+- [ ] *Career.* **The salesman's boots and headphones.** In a career from
+      season 8, when the salesman visits: the Lead-Spike Boots should
+      raise kick strength, tackle and contact strength, and the Football
+      Theory Headphones the mental abilities, as their text says.
 - [ ] *Season.* **PR events and the economy.** A PR event booked in a
       boom should succeed more often than in an average economy; in the
       original, a boom gave no bonus and an average economy took 10% off.
-- [ ] *Short.* **The widescreen patch** in each edition, with 0.7.0's
-      new file names: the picture is widened in a match, and menus and
-      the HUD keep their shape.
 - [ ] *Short.* **The title banner.** The title screen shows "LMASTER
       MOD" over the version and the edition's name in a navy and gold box
-      at the top left, with the logo untouched and the menu below as
-      before. Seen on a Lite disc in English; look in Full and Max, and
-      switch the language to French, German, Spanish or Italian once.
+      at the top left. Seen in English and German; look on a Classic
+      disc (it should read Classic), and in French, Spanish or Italian.
 - [ ] *Career.* **The moving advert board at the last ground.** In a
       career with the moving board bought and a level-4 stadium, the
       rotating electric boards show at home games, and buying the LCD
       board replaces them; a computer club's level-4 ground shows the
       plain boards, not LCD. The board shop may also refuse the moving
       board at level 4: say what it does.
-- [ ] *Short.* **The youth academy's second comment.** A youth
-      candidate's page reads "almost no charisma" up to "superb
-      charisma" under the summary, with no cut-off or stray spaces. Say
-      which screen it was, and try another language if you can.
 
 These can't easily be seen in the game, so a report is welcome if one
 happens to show:
@@ -143,9 +143,54 @@ happens to show:
 - **A European Club Cup exit in the last 16** earns popularity (the
   points are hidden).
 
-## Full and Max
+## Lite and Classic: your saves
 
-### New in 0.7.0
+### New in 0.8.0
+
+These matter most for Classic, which nobody has played yet. Use a
+separate memory card, and back it up first.
+
+- [ ] *Short.* **A Classic save on the original disc.** Start or play a
+      Classic career, save it, then load it on the original disc and play
+      on a few weeks, past a month's end if you can. Save again, and load
+      it back on Classic. Nothing should go wrong either way.
+- [ ] *Short.* **An original save on Classic.** Load a career from the
+      original game (mid-season is best) on a Classic disc and play on a
+      few weeks. Say what changed: the names, grounds and kits should
+      switch to the real ones.
+- [ ] *Short.* **A Lite save on the original disc.** As above, a Lite
+      career saved, loaded and played on the original disc, and back.
+- [ ] *Short.* **Camp Nou on Classic** shows 110,000, as in the original
+      game (Full and Max make the Special stadium 100,000).
+
+## Classic, Full and Max
+
+### New in 0.8.0
+
+- [ ] *Short.* **Modern badges.** Look at the position, staff, captain
+      and set-piece badges and the shirt numbers in the squad lists, a
+      player's detail page and the match tactics screen. They should be
+      in Roboto Condensed, sitting well in their boxes. A forward shows
+      ST, and a player's detail page shows his main position in detail
+      (LSB, RWB, SM, WG and so on). Look once in another language too:
+      French, Italian and Spanish have their own letters for the striker.
+      Say if a badge is blank, cut off or in the wrong place.
+- [ ] *Short.* **Money up to 12 digits** on the screens other than the
+      Club House (seen there): the finances, transfer and sponsor
+      screens. Large amounts should show whole, with nothing overlapping.
+- [ ] *Career.* **Sponsor eras.** Over two or three seasons, watch a few
+      sponsors' "Operation" line on the Sponsor screen: every three
+      seasons each one may move a step better or worse. The descriptions
+      no longer talk about how the company is doing.
+- [ ] *Short.* **Bigger grounds show bigger sponsors.** Compare the
+      advert boards at a big ground (a top club's) with a small one's: the
+      big ground should show big companies, and the small one small
+      companies. The rival's BIG-BANG boards should only show at its own
+      ground.
+- [ ] *Short.* **The adidas board** at every ground shows the original
+      adidas picture, with no other logo over it.
+
+### From earlier versions
 
 - [ ] *Short.* **The player editor with VPF Import on.** Set VPF Import
       to On in the game settings. With no edited player in your club, at
@@ -168,57 +213,15 @@ happens to show:
 - [ ] *Short.* **Legends.** Build a player named after a legend in the
       list (for example "franz beckenbauer" as a defender for Germany)
       and say whether he gets the legend's abilities.
-- [ ] *Season.* **The third tier in the Information menu.** Under
-      Competitions, each nation's third tier is the fifth entry. Over a
-      whole season, check: the tier's Match description (its structure
-      and rules, the winner going up to the second division by name, and
-      its last club going down); its League Table, Top Goal Scorers and
-      Ratings, with games played; England's, Italy's or the
-      Netherlands' play-off entry, which should show the play-off's
-      pages; and at the season's end, the All Clubs Ranking and club
-      ranks as before.
 - [ ] *Career.* **Sponsors follow the world ranking.** Play past the end
       of your first season. Find a computer club that moved far up or
       down the world ranking (Information, All Clubs Ranking). Its main
       sponsor should now suit its new place: a club near the top carries
       a big name. A save state in a match against it lets us read the
       exact sponsor.
-- [ ] *Short.* **Oliver Kahn.** Start a new career, and open Bayern's
-      squad (club info) and Germany's squad. The keeper should read
-      "Oliver Kahn" in full, where the original game shows "Cahwan". Say
-      which screens you looked at.
-
-### From earlier versions
-
-- [ ] *Season.* **The third tier's lower cups.** The German Club Cup's
-      seeded bracket, one first-round tie in the first week of December
-      and the other 7 clubs from the second round, played to its final;
-      another nation's lower cup the same way; and the round names on
-      the end of tournament screen.
-- [ ] *Season.* **Relegation follows this season's table.** At a
-      season's end, the warning before it and the drop both follow the
-      final table, not last season's.
-- [ ] *Season.* **A harsher end.** Finishing last in the second
-      division ends the game after that one season.
-- [ ] *Short.* **The third tier's text in French, German, Italian or
-      Spanish** (the English is tested): the advisor's introduction, the
-      Game Over help, the 2nd German League's rules screen and its
-      season-start news.
 - [ ] *Short.* **The real names in French, German, Italian or Spanish.**
       The news and rules texts that name a competition are hand-edited
       in those languages and haven't been seen in the game.
-- [ ] *Short.* **Full's own save folders.** A Full career saves to
-      `BESLES-54151-F000` and its VS data to `-V000` (Max's `-M` folder
-      is tested).
-- [ ] *Career.* **The Special stadium late in a career**: it holds
-      100,000, and fills when sold out.
-- [ ] *Short.* **The modern font.** Look through the screens for text
-      that is cut off, overlaps or sits badly: mainly the longest club,
-      player and stadium names in the lists and tables, the news pages,
-      the match screens (scoreboard, substitutions, results), the
-      text-heavy messages, and the pad buttons and euro sign, and for
-      stray specks beside letters. Seen working on the pre-match and
-      Select Hometown screens.
 - [ ] *Season.* **Computer clubs' sponsors and kit makers.** Every club
       shows a main sponsor and a supplier logo on its kit, each logo
       real and none blank, broken or oversized, two clubs differing, and
@@ -250,35 +253,69 @@ happens to show:
       114 clubs with generated kits (Milan, Barcelona, Ajax and others)
       shows proper home and away keeper kits in a match, and creating a
       club starts from kits that show the shirt number and an emblem.
+
+## Full and Max
+
+### New in 0.8.0
+
+- [ ] *Short, then Career.* **The Easter egg sponsors.** Nexxus Drako
+      Gaming may be offered to a club of low status, and Nexxus Drako
+      Multimedia to a club of higher status. When one is offered, check
+      its name, description, fee, category (Game for Gaming, Publication
+      for Multimedia) and logo on the Sponsor screen. Sign it, and check
+      the logo on your kit and the board at your own ground, the
+      discount (Multimedia: an audio room; Gaming: setting up a club base
+      in Oceania), and that the career saves and loads.
+- [ ] *Season.* **The lower cups' brackets.** In a German career, play
+      from December to April. The German Club Cup's bracket should read
+      as a tree, with each round on its own row, through to its final and
+      the round names on the end of tournament screen. Another nation's
+      lower cup the same way. Start a new career for this.
+- [ ] *Career.* **The salesman's special training coach.** In a career
+      from season 8, when the coach visits: hire him, and check that his
+      "worked wonders" follow-up comes, then the "has waned" message a
+      month (8 turns) after it. Your players' attack patterns should be
+      boosted in between.
+
+### From earlier versions
+
+- [ ] *Season.* **A harsher end.** Finishing last in the second
+      division ends the game after that one season.
+- [ ] *Short.* **The third tier's text in French, German, Italian or
+      Spanish** (the English is tested): the advisor's introduction, the
+      Game Over help, the 2nd German League's rules screen and its
+      season-start news.
+- [ ] *Short.* **Full's own save folders.** A Full career saves to
+      `BESLES-54151-F000` and its VS data to `-V000` (Max's `-M` folder
+      is tested).
+- [ ] *Career.* **The Special stadium late in a career**: it holds
+      100,000, and fills when sold out.
 - [ ] *Career.* **The third tier's clubs in the eras.** A third-tier club
       (the playoff clubs of the hidden tier) changes manager and kit
       like the rest, after its second change too.
-- [ ] *Short.* **LMAST Realism's club facilities screens, advertising
-      boards and league logos on the disc.** They show the pack's
-      pictures, with nothing garbled or missing: the facilities screens,
-      an advertising board in a match, and the logos on the six-nation
-      league screens.
 - [ ] *Season.* **Fairer fixtures further on.** On the Schedule screen,
       an English second-division club's home and away games alternate
       through a whole season (the first 16 games are seen), and so do
-      another rebuilt league's (a 22-club league, or VS).
+      another rebuilt league's (a 22-club league, or VS). A German
+      season isn't enough: its leagues aren't among the rebuilt ones.
 
 ## Max only
 
-### New in 0.7.0
+### New in 0.8.0
 
-- [ ] *Short.* **Computer clubs stay fresh all season.** As the spring
-      check under "All three editions", but in Max no computer player
-      should show any fatigue line at all. Say whether those clubs feel
-      stronger in spring matches.
+- [ ] *Short.* **A new club starts at the foot of the world ranking.**
+      Start a new career and open Information, All Clubs Ranking: your
+      club should be last (459th). After the first year end it should be
+      placed by its points.
 
 ### From earlier versions
 
 - [ ] *Season.* **Long injuries twice as common**, mostly for tired
       players: over a season, rotate one squad and run another into the
       ground, and compare.
-- [ ] *Short.* **Overseas bases** cost twice as much to set up, invest
-      in and keep up.
+- [ ] *Short.* **Overseas bases**: investing in a base and its upkeep
+      should cost twice as much as on the original disc (setting one up
+      is seen at twice the cost). Give the figures if you can.
 - [ ] *Short.* **Transfer fees by player rank.** On the Post Player
       screen the estimate for a player of the lowest ranks (0 to 5) is
       the original game's, and for ranks 6 to 11 about 1.5 times it: an
@@ -290,13 +327,15 @@ happens to show:
       brings bigger crowds and TV offers than a small one, and sells
       more merchandise at the top of the scale (lower merchandise income
       for a small fanbase is tested).
-- [ ] *Short.* **Training camps twice as dear, and tours three times**:
-      a tour to a region where your club is little known about breaks
-      even.
+- [ ] *Short.* **Tours three times as dear**: a tour to a region where
+      your club is little known about breaks even. (Camps at twice the
+      cost are seen.)
 - [ ] *Season.* **Reputation after a season.** Your club's reputation
       grows half as fast from a league finish and at the year's end (a
-      win's half is tested). The reputation is hidden, so a save state
-      from before and after the season's end is the evidence.
+      win's half is tested). It is hidden, but the world ranking follows
+      it: say your club's place in All Clubs Ranking after its first
+      season, and a save state from before and after the season's end
+      if you can.
 
 ## Match bugs from the original game
 
@@ -314,4 +353,6 @@ slot, the match and what was happening.
 - **The backwards sprint**: a player with the ball in the attacking
   third turns and sprints back towards his own goal.
 - **The throw-in out of play**: a throw-in goes to the player just in
-  front, who dribbles it straight out of play.
+  front, who dribbles it straight out of play. Every edition of 0.8.0
+  should stop this (see the throw-in check above): if it still happens,
+  save a state.

@@ -12,9 +12,9 @@ of the 2005-06 season. Full and Max add those and a hidden third tier
 below each second division, and Max also makes the economy and injuries
 more of a challenge. The full list is in [CHANGELOG.md](CHANGELOG.md). How each
 change works, with what's been tested, is in LMAST-Reverse's
-[LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/a7c0d78f05732489afabadb595e25e0545e401d3/DOC/LMASTER_MOD.md).
+[LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/617c75039133e238900390fa60f8f27928daf4c5/DOC/LMASTER_MOD.md).
 
-> **Version 0.7.0.** Some changes still need more testing in real games
+> **Version 0.8.0.** Some changes still need more testing in real games
 > (they're marked in the changelog). Keep a copy of your original disc
 > image and your memory card, and please tell us what you find (see
 > [Reporting a problem](#reporting-a-problem)).
@@ -38,10 +38,11 @@ change works, with what's been tested, is in LMAST-Reverse's
 | Grounds of their real size, with more varied sponsor boards | | ✅ | ✅ | ✅ |
 | LMAST Realism's crests, badges, match pictures and league logos on the disc | | ✅ | ✅ | ✅ |
 | A sponsor and kit maker on every club's shirt, bigger sponsors for bigger clubs | | ✅ | ✅ | ✅ |
-| Club eras: computer clubs change manager, tactics and kits every few seasons | | ✅ | ✅ | ✅ |
+| Club and sponsor eras: computer clubs change manager, tactics and kits, and sponsors their rating, every few seasons | | ✅ | ✅ | ✅ |
 | Make your own player in the game's player editor at the start of a year ([legends](LEGENDS.md)) | | ✅ | ✅ | ✅ |
-| The game's text in a modern font (Roboto Condensed) | | ✅ | ✅ | ✅ |
+| The game's text, badges and shirt numbers in a modern font (Roboto Condensed), and money up to 12 digits | | ✅ | ✅ | ✅ |
 | A title-screen banner with the mod's version and edition | ✅ | ✅ | ✅ | ✅ |
+| An Easter egg: two extra sponsors | | | ✅ | ✅ |
 | Harder economy (dearer facilities, smaller late-game income) | | | | ✅ |
 | Balance changes (injuries, transfers, reputation, fans, merchandise, PR, camps, tours) | | | | ✅ |
 | Saves | Your existing saves; they load on the original disc and back | Your existing saves; they load on the original disc and back | Its own saves; new career | Its own saves; new career |
@@ -62,9 +63,8 @@ Full and Max keep their saves apart from the original game and from each
 other, so nothing gets mixed up. Lite and Classic use the original
 game's saves. You can have all four: patch a copy of the disc for each.
 
-Classic is new and comes with the next release: the 0.7.0 download has
-Lite, Full and Max only. From that release on, Lite and Classic hold
-only changes that keep your saves as the original game has them, so a
+Classic is new in 0.8.0. From 0.8.0 on, Lite and Classic hold only
+changes that keep your saves as the original game has them, so a
 career moves between them and the original disc either way.
 
 ## What you need
@@ -79,7 +79,7 @@ career moves between them and the original disc either way.
    - Windows: **Delta Patcher** (recommended) or **xdelta UI**.
    - Mac or Linux: **xdelta3** (in most package managers, for example
      `brew install xdelta` or `sudo apt install xdelta3`).
-4. **This mod's files**: `LMASTER-Mod-0.7.0.zip` from the
+4. **This mod's files**: `LMASTER-Mod-0.8.0.zip` from the
    [Releases page](https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/releases).
    Unzip it anywhere.
 
@@ -115,8 +115,9 @@ it for future versions of the mod.
 
 1. Open Delta Patcher.
 2. **Original file:** choose your `.iso`.
-3. **XDelta patch:** choose `LMASTER-Mod-0.7.0-Lite.xdelta`,
-   `LMASTER-Mod-0.7.0-Full.xdelta` or `LMASTER-Mod-0.7.0-Max.xdelta`.
+3. **XDelta patch:** choose `LMASTER-Mod-0.8.0-Lite.xdelta`,
+   `LMASTER-Mod-0.8.0-Classic.xdelta`, `LMASTER-Mod-0.8.0-Full.xdelta`
+   or `LMASTER-Mod-0.8.0-Max.xdelta`.
 4. Click the cog icon and **untick "Backup original file"** if you
    already made a copy (it saves several GB). Click **Apply patch**.
 5. Wait. The disc is big, so this can take a minute or two. Delta
@@ -126,7 +127,7 @@ it for future versions of the mod.
 **With xdelta3 (Mac, Linux or Windows command line):**
 
 ```bash
-xdelta3 -d -s "original.iso" "LMASTER-Mod-0.7.0-Full.xdelta" "LMASTER Full.iso"
+xdelta3 -d -s "original.iso" "LMASTER-Mod-0.8.0-Full.xdelta" "LMASTER Full.iso"
 ```
 
 **"The file you are trying to patch is not the right one"** means your
@@ -158,17 +159,20 @@ an LMASTER career before 1.0.0: a later version may need a new one.
 
 - **Lite** uses the same saves as the original game. Your careers should
   carry on, now with the fixes, but back up the card first all the same.
-  From the next release, a Lite career also loads back on the original
-  disc: Lite holds only changes that keep the save as the original game
-  has it.
-- **Classic** (from the next release) works the same way: it uses the
-  original game's saves, your careers carry on, and a Classic career
-  loads back on the original disc.
+  A Lite career also loads back on the original disc: Lite holds only
+  changes that keep the save as the original game has it.
+- **Classic** works the same way: it uses the original game's saves,
+  your careers carry on, and a Classic career loads back on the original
+  disc.
 - **Full** and **Max** each have their own save slots on the memory
   card, so the original game, Full and Max never see each other's
   careers. **Both need a new career.** The third tier makes the save
   bigger, so careers from the original game, Lite or Classic won't load
   on them. Those careers stay safe on the card for the game they came from.
+  - Coming from 0.7.0: **Full and Max need a new career on 0.8.0.** The
+    new sponsors, the sponsor eras and the lower cups' new brackets
+    change what a career holds. Don't load a 0.7.0 Full or Max career on
+    0.8.0: it uses the same save slots and the game won't stop you.
   - Coming from 0.1.0: **Full and Max need a new career on 0.2.0.** The
     real names and grounds change the clubs' data, so don't load a
     0.1.0 career on 0.2.0, even though it uses the same save slots. The
@@ -193,12 +197,13 @@ the middle of the screen. The intro and event movies stay stretched.
 | Edition | Widescreen file |
 |---|---|
 | Lite | `SLES-54151_CF89B8C9.pnach` |
-| Full | `SLES-54151_474CF3FC.pnach` |
-| Max | `SLES-54151_100AE2BE.pnach` |
+| Classic | `SLES-54151_5C2C825F.pnach` |
+| Full | `SLES-54151_E346A117.pnach` |
+| Max | `SLES-54151_B406824D.pnach` |
 
 1. In PCSX2, open **Tools → Open Data Directory**, then the `patches`
    folder (create it if it isn't there).
-2. Copy the file for your edition into it. You can copy all three.
+2. Copy the file for your edition into it. You can copy all four.
 3. Right-click the patched game in PCSX2's game list, choose
    **Properties → Patches**, and tick **Widescreen 16:9**.
 4. Boot the game. PCSX2 switches to 16:9 by itself.
@@ -213,12 +218,12 @@ edition's new name; that patch only works on the original disc.
 - **PCSX2 sees each patched disc as a different game.** Your per-game
   settings and any other `.pnach` cheats or patches for the original
   won't load on it automatically. The original's code is `3CB245D5`;
-  Lite's is `CF89B8C9`, Full's `474CF3FC` and Max's `100AE2BE` (also in
-  `HASHES.txt`).
+  Lite's is `CF89B8C9`, Classic's `5C2C825F`, Full's `E346A117` and
+  Max's `B406824D` (also in `HASHES.txt`).
 - Some changes show up only at certain times. The season plan, for
   example, can only be set at the start of a season.
-- **Classic (from the next release), Full and Max have the crests,
-  badges, match pictures and league logos of the sister project
+- **Classic, Full and Max have the crests, badges, match pictures and
+  league logos of the sister project
   [LMAST-Realism](https://github.com/NexxusDrakoMultimedia/LMAST-Realism)
   on the disc**, so they show without PCSX2's texture replacement. Its
   kits and the opening film's pictures aren't on the disc: for those,
@@ -231,7 +236,7 @@ Found a bug, a crash, or something that doesn't look right? Please
 [open an issue](https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/issues)
 and tell us:
 
-- which edition (Lite, Classic, Full or Max) and version (0.7.0),
+- which edition (Lite, Classic, Full or Max) and version (0.8.0),
 - what you were doing, and what happened,
 - a screenshot if you can,
 - if you built your own disc with LMAST-Reverse's mod editor rather
@@ -318,4 +323,4 @@ show its sponsor Easter egg, and may not be reused.
 How releases are built and numbered: [docs/RELEASING.md](docs/RELEASING.md).
 The editions, groups and switches this release is built from are
 described in LMAST-Reverse's
-[LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/a7c0d78f05732489afabadb595e25e0545e401d3/DOC/LMASTER_MOD.md#the-switch-levels).
+[LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/617c75039133e238900390fa60f8f27928daf4c5/DOC/LMASTER_MOD.md#the-switch-levels).

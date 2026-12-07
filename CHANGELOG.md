@@ -8,9 +8,11 @@ Every change the LMASTER Mod makes to *Let's Make a Soccer Team!*
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and version numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-Each change says which editions have it. **Lite** has the fixes only;
-**Full** adds the third tier, fairer fixtures and restored content;
-**Max** adds the harder economy and balance changes on top of Full. (In
+Each change says which editions have it. **Lite** has the fixes and
+restored content only; **Classic** (from 0.8.0) adds the real names,
+grounds and pictures, with the original game's saves; **Full** adds the
+third tier and fairer fixtures, with saves of its own; **Max** adds the
+harder economy and balance changes on top of Full. (In
 the 0.1.0 betas there were two editions, and the beta's "Full" was
 today's Max.) A change marked *(needs extra testing)* is built and
 checked with tools, but hasn't been tried in enough real games yet.
@@ -18,28 +20,144 @@ Please tell us how it goes.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-08
+
+Built from LMAST-Reverse commit
+[`617c750`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/commit/617c75039133e238900390fa60f8f27928daf4c5).
+How each change works, and how it was tested, is in that commit's
+[LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/617c75039133e238900390fa60f8f27928daf4c5/DOC/LMASTER_MOD.md).
+Classic, Full and Max's pictures are from LMAST-Realism commit
+[`0f8831b`](https://github.com/NexxusDrakoMultimedia/LMAST-Realism/commit/0f8831bf8e92cb8189676f4513a98947ac7b9233),
+the same as 0.7.0.
+
+> **Full and Max need a new career.** Don't load a Full or Max career
+> from 0.7.0 or earlier on 0.8.0: the new sponsors, the sponsor eras
+> and the lower cups' new brackets change what a career holds. It uses
+> the same save slots and the game won't stop you, so delete old
+> careers once you've moved on. Lite careers carry on.
+
+**A fourth edition, Classic, and a new rule for Lite.** Classic sits
+between Lite and Full: everything in Lite, plus the real names and
+grounds, LMAST Realism's pictures, the modern font, club eras and the
+player editor, with the original game's saves. From this version on,
+Lite and Classic hold only changes that keep a career's save as the
+original game has it, so their careers load on the original disc and
+back. To keep that promise, the salesman's special coach fix moves out
+of Lite, to Full and Max. Full and Max's PCSX2 codes (CRCs) change and
+Classic has its own, so copy the new widescreen files (see the README);
+Lite's stays the same.
+
+**Your saves aren't guaranteed to work in this version.** Lite careers
+should carry on, and Classic should load your original and Lite
+careers, but none of this has been tried with an old save yet. Back
+up your memory card before you load a save you care about, and until
+1.0.0 don't get too attached to an LMASTER career: a later version may
+not load it.
+
 ### Added
 
-- **A fourth edition, Classic**, between Lite and Full. It has everything
-  in Lite, plus the real names of leagues, clubs, nations and grounds
-  (2005-06), grounds of their real size with sponsor boards, LMAST
-  Realism's pictures, the modern font, club eras with their kits and
-  sponsors, and the player editor. It leaves out the third tier, the
-  league and cup schedule changes, and the Special stadium at 100,000.
-  Classic careers use the original game's save folders, so they load on
-  the original disc and back. *(needs extra testing)*
+- **LMASTER Classic**, the fourth edition. It has everything in Lite,
+  plus the real names of leagues, clubs, nations and grounds (2005-06),
+  grounds of their real size with sponsor boards, LMAST Realism's
+  pictures, the modern font and badges, club and sponsor eras, and the
+  player editor. It leaves out the third tier, the league and cup
+  schedule changes, the Special stadium at 100,000 (Camp Nou keeps its
+  110,000) and the salesman's special coach. Classic careers use the
+  original game's save folders, so they load on the original disc and
+  back. *(needs extra testing: no Classic disc has been played yet)*
 
-### Changed
+### Added (Classic, Full and Max)
 
-- **Lite and Classic are defined by your saves.** From this version on,
-  they hold only changes that keep a career's save as the original game
-  has it, so a Lite or Classic career loads on the original disc, and an
-  original career loads on them. A fix that can't keep that promise goes
-  in Full and Max instead.
-- **The salesman's special training coach fix is now in Full and Max
-  only.** The original disc can't clear the coach's saved boost, so a
-  Lite career saved during his visit would have kept it there for good.
-  Lite keeps the boots' and headphones' fix.
+- **Modern badges.** The position, staff, captain and set-piece badges
+  and the shirt numbers are drawn in Roboto Condensed, in each
+  language's own letters. Forwards get a striker badge (ST), and a
+  player's detail page shows his main position in detail: LSB, RWB, LSM,
+  RWG and so on, or FB, WB, SM or WG when he plays both sides.
+  *(needs extra testing)*
+- **Money up to 12 digits.** Euro and pound amounts show up to
+  999,999,999,999, where the game stopped at 9,999,999,999. The money
+  itself was never capped, only its display. *(needs extra testing:
+  seen on the Club House screen; the other money screens not yet)*
+- **Sponsor eras.** Every three seasons each sponsor's operation rating
+  can move one step better or worse, a third of the sponsors each year,
+  so a bargain sponsor may not stay one. The sponsor descriptions drop
+  their sentence about how the company is doing. *(needs extra testing:
+  the first Sponsor screen was seen; the changes over seasons not yet)*
+
+### Added (Full and Max)
+
+- **An Easter egg: two new sponsors.** Nexxus Drako Multimedia, a big
+  company for clubs of higher status, and Nexxus Drako Gaming, a small
+  one, can be offered as your sponsors, with their own logos on the kit
+  and the Sponsor screen and boards at your own ground. Each gives a
+  discount as your sponsor (50% as main sponsor, 30% as a sub-sponsor):
+  Multimedia on an audio room, Gaming on setting up a club base in
+  Oceania. *(needs extra testing)*
+
+### Added (Max)
+
+- **A new club starts at the foot of the world ranking**, 459th, and
+  climbs from the first year end by its points. *(needs extra testing)*
+
+### Changed (Lite, Classic, Full and Max)
+
+- **Sponsor fees come in whole £20,000s** (€30,000s), a step the
+  negotiation's Bid input can reach, so you can always offer the fee
+  itself. No fee moves by more than £10,000. *(needs extra testing: seen
+  for main sponsors and sub-sponsors; kit suppliers not yet)*
+- **A dribble stays 3 m inside the lines**, so a throw-in's receiver no
+  longer pushes the ball straight out of play. This applies to every
+  dribble by both teams: a player within 3 m of a line can't run along
+  it, and a run at the goal line stops a little earlier.
+  *(needs extra testing)*
+- **The nearest team-mate chases an overhit pass.** A pass that runs
+  past its receiver is now chased by the outfield team-mate who reaches
+  it first, not always by the receiver from across the pitch. This
+  applies to both teams. *(needs extra testing)*
+
+### Changed (Lite and Classic)
+
+- **Lite and Classic are defined by your saves.** They hold only changes
+  that keep a career's save as the original game has it, so a Lite or
+  Classic career loads on the original disc, and an original career
+  loads on them. A fix that can't keep that promise goes in Full and Max
+  instead.
+
+### Changed (Classic, Full and Max)
+
+- **Bigger grounds show bigger sponsors.** Each ground's advert boards
+  come from sponsors that suit its size, so a 100,000 ground shows the
+  biggest companies and a small ground the small ones. The rival's
+  BIG-BANG boards no longer appear at other clubs' grounds.
+  *(needs extra testing)*
+- **The adidas board is back to the original picture.** In 0.7.0, LMAST
+  Realism's Nexxus Drako Multimedia board was drawn over it at every
+  ground. In Full and Max that board now belongs to the Easter egg
+  sponsor, at your own ground.
+
+### Changed (Full and Max)
+
+- **The lower cups' brackets read as trees.** The brackets of the third
+  tier's cups drew as a tangle of crossing lines; the seeds now sit left
+  to right, and each round has its own row. *(needs extra testing: the trees were
+  seen; the rounds' own rows and the finals not yet)*
+
+### Removed (Lite)
+
+- **The salesman's special training coach fix** moves to Full and Max.
+  The original game can't clear the boost his training sets, so a Lite
+  career saved during it would keep the boost there for good. Lite keeps
+  the fix for the boots and the headphones.
+
+### Fixed (Lite, Classic, Full and Max)
+
+- **Both sides play through balls.** In each half one club never played
+  a ball in behind the defence: a bug skipped them for whichever side
+  the game counts second. *(needs extra testing)*
+- **Computer clubs vary their attack patterns.** A check meant to stop a
+  club holding the same attack pattern twice never worked, and a club
+  with too few patterns could hang the match setup. *(needs extra
+  testing: one match was watched)*
 
 ## [0.7.0] - 2026-12-03
 
@@ -720,7 +838,8 @@ The first testing release. Built from LMAST-Reverse commit
     TV offers. A small one brings less.
   - Merchandise stock costs more to make, so it earns smaller profits.
 
-[Unreleased]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.5.0...v0.5.1

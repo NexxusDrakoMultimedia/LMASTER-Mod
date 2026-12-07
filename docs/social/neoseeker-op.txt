@@ -1,24 +1,25 @@
 [div align=center][b][size=4]LMASTER Mod[/size][/b]
 [i]A fan-made fix-and-restore mod for Let's Make a Soccer Team! on PlayStation 2 (European release)[/i]
 
-[b]Current version: 0.7.0[/b] (2026-12-03)
+[b]Current version: 0.8.0[/b] (2026-12-08)
 [link name=Download]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/releases/latest[/link], [link name=Changelog]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/blob/main/CHANGELOG.md[/link], [link name=Full instructions (README)]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod#readme[/link], [link name=Report a problem]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/issues[/link][/div]
 
 [b][size=3]What is it?[/size][/b]
 
-LMASTER fixes bugs [i]Let's Make a Soccer Team![/i] shipped with and brings back features that were switched off or cut. The Full and Max editions go further: a hidden third tier below each second division, the real names and grounds of the 2005-06 season, the crests and pictures of LMAST-Realism, a sponsor and kit maker on every club's shirt, computer clubs that change manager and kit every few seasons, the game's own player editor, and (in Max) a tougher economy.
+LMASTER fixes bugs [i]Let's Make a Soccer Team![/i] shipped with and brings back features that were switched off or cut. The Classic edition adds the real names and grounds of the 2005-06 season, the crests and pictures of LMAST-Realism, a sponsor and kit maker on every club's shirt, computer clubs that change manager and kit every few seasons, and the game's own player editor, with your existing saves. Full and Max add a hidden third tier below each second division, and Max a tougher economy.
 
 It comes as small patch files you apply to your own disc image of the game. The mod contains none of the game's files.
 
 [b][size=3]Which edition do I want?[/size][/b]
 
 [ul]
-[li][b]Lite[/b]: the game as it was meant to be: every bug fix and restored cut feature, and nothing that changes the balance or the schedules. Uses your existing saves, so your careers should carry on.
-[li][b]Full[/b]: everything in Lite, plus a deeper league system and the real clubs and grounds, with the game's original difficulty and economy. Its own saves; needs a new career.
+[li][b]Lite[/b]: the game as it was meant to be: every bug fix and restored cut feature, and nothing that changes the balance or the schedules. Uses your existing saves, so your careers should carry on, and they still load on the original disc.
+[li][b]Classic[/b]: everything in Lite, plus the real clubs, names and grounds, with the game as it was otherwise: no third tier, the original economy, and your existing saves, which still load on the original disc.
+[li][b]Full[/b]: everything in Classic, plus a deeper league system, with the game's original difficulty and economy. Its own saves; needs a new career.
 [li][b]Max[/b]: everything in Full, plus a harder economy and balance changes that punish mistakes. Its own saves; needs a new career.
 [/ul]
 
-You can have all three: patch a copy of the disc for each. Full and Max keep their saves apart from the original game and from each other.
+You can have all four: patch a copy of the disc for each. Lite and Classic use the original game's saves; Full and Max keep theirs apart from the original game and from each other.
 
 [b][size=3]Highlights[/size][/b]
 
@@ -28,21 +29,28 @@ You can have all three: patch a copy of the disc for each. Full and Max keep the
 [li]Training camps train what they say, and sit in the right towns.
 [li]Drills have the right names, coaches' training plans match their policy, and season tickets sell by club status.
 [li]Pressing counts at every level, your rival's manager matches the rival's style, and computer managers' match policy counts.
+[li]Both sides play through balls, throw-ins no longer go straight out of play, and the nearest team-mate chases an overhit pass.
 [li]Computer clubs no longer tire all season, and take off their tired and injured players.
-[li]The travelling salesman's training coach, boots and headphones do what they promise, and players imported from Virtua Pro Football no longer arrive as part-time goalkeepers.
+[li]The travelling salesman's boots and headphones do what they promise, sponsor fees come in whole £20,000s, and players imported from Virtua Pro Football no longer arrive as part-time goalkeepers.
 [li]The restored "Renew Mobile Site" PR event and "two months" and "nine months" injury lines, and fixes to wrong texts, crests, injuries and popularity.
+[/ul]
+
+[b]Classic, Full and Max[/b]
+[ul]
+[li][b]Real names[/b] of leagues, competitions, clubs, nations and national teams as of 2005-06, in all five languages.
+[li][b]Real grounds[/b]: every club at its 2005-06 stadium, with its real name and about its real size. Your stadium is named after you.
+[li][b]Realism's pictures on the disc[/b]: the club crests, competition badges, league logos and match pictures of LMAST-Realism, with no texture pack needed.
+[li][b]Sponsors and kit makers[/b] on every club's shirt, bigger sponsors for bigger clubs and bigger grounds, and the game's text, badges and shirt numbers in a modern font.
+[li][b]Club eras[/b]: every computer club changes manager every three seasons (a third of them each year), with his own formations and tactics, and changes kit with each new era. Sponsors' ratings change by era too. Your club and the rival are never touched.
+[li][b]The player editor[/b]: make your own player at the start of a year, as in the Japanese release, with legends and 2,077 names the commentator can say.
 [/ul]
 
 [b]Full and Max[/b]
 [ul]
 [li][b]A third tier[/b] in every nation, played out of sight, with promotion and relegation, and its own pages in the Information menu. Finish last in the second division and it's game over.
-[li][b]Real names[/b] of leagues, competitions, clubs, nations and national teams as of 2005-06, in all five languages.
-[li][b]Real grounds[/b]: every club at its 2005-06 stadium, with its real name and about its real size. Your stadium is named after you.
-[li][b]Realism's pictures on the disc[/b]: the club crests, competition badges, league logos and match pictures of LMAST-Realism, with no texture pack needed.
-[li][b]Sponsors and kit makers[/b] on every club's shirt, bigger sponsors for bigger clubs, and the game's text in a modern font.
-[li][b]Club eras[/b]: every computer club changes manager every three seasons (a third of them each year), with his own formations and tactics, and changes kit with each new era. Your club and the rival are never touched.
-[li][b]The player editor[/b]: make your own player at the start of a year, as in the Japanese release, with legends and 2,077 names the commentator can say.
-[li]Fairer league fixtures, national cups that finish before the season ends, and more varied sponsor boards.
+[li]Fairer league fixtures, and national cups that finish before the season ends.
+[li]The salesman's special training coach teaches what he promises.
+[li]An Easter egg: two extra sponsors to find.
 [/ul]
 
 [b]Max only[/b]
@@ -82,7 +90,7 @@ If the patcher says the file isn't the right one, your disc image doesn't match:
 [li]Savestates don't carry over between the original and a patched disc. Save to the memory card in-game.
 [li]PCSX2 sees each patched disc as a different game, so per-game settings and other patches for the original won't load on it automatically.
 [li]Real PS2s: the patched image is a normal PS2 disc image, so it should work on a modded PS2 in principle, but that isn't tested or supported. Tell us if you try!
-[li]Full and Max carry the crests, badges, league logos and match pictures of the sister project [link name=LMAST-Realism]https://github.com/NexxusDrakoMultimedia/LMAST-Realism[/link] on the disc. Its kits still come from the Realism pack in PCSX2, and LMASTER's real names match them.
+[li]Classic, Full and Max carry the crests, badges, league logos and match pictures of the sister project [link name=LMAST-Realism]https://github.com/NexxusDrakoMultimedia/LMAST-Realism[/link] on the disc. Its kits still come from the Realism pack in PCSX2, and LMASTER's real names match them.
 [/ul]
 
 [b][size=3]Reporting a problem[/size][/b]
