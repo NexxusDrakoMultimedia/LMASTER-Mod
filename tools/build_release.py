@@ -318,12 +318,17 @@ def build_edition(ed, version, vanilla, vanilla_exe, repo, build, out_dir, keep,
     out_log = out
     if "realism skipped" in out:
         fail("%s left LMAST-Realism's pictures out" % ed["name"])
-    # modern-font and title-banner draw with Roboto Condensed, which patch_disc.py
-    # finds in the system's fonts; an edition without it would leave them out.
-    for switch in ("modern-font", "title-banner"):
+    # modern-font, title-banner and modern-badges draw with Roboto Condensed, which
+    # patch_disc.py finds in this repo's fonts folder or the system's fonts, and
+    # nexxus-sponsors needs this repo's logos folder; an edition without them would
+    # leave the switch out, with only a note.
+    for switch in ("modern-font", "title-banner", "modern-badges"):
         if "%s skipped" % switch in out:
             fail("%s left %s out: install Roboto Condensed (RobotoCondensed[wght].ttf)"
                  % (ed["name"], switch))
+    if "nexxus-sponsors skipped" in out:
+        fail("%s left nexxus-sponsors out: LMAST-Reverse found no logos (this repo's logos "
+             "folder, beside it)" % ed["name"])
     crc = re.search(r"PCSX2 CRC of the executable ([0-9A-F]{8})", out)
     built = hashes(iso, tag + ".iso")
     run([py, "SRC/vcdiff.py", "make", vanilla, iso, patch], repo, log)

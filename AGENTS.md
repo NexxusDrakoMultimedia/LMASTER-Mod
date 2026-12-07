@@ -64,8 +64,9 @@ refuses to run unless the disc is the Redump dump, the LMAST-Reverse and
 LMAST-Realism clones sit at the commits `release.toml` pins and are
 clean, `VERSION` is valid semver, `CHANGELOG.md` has a section for it,
 `TESTING.md` names the same version and commit, and no edition includes a
-test-only switch. It also fails when `modern-font`, `title-banner` or
-`realism` is skipped for a missing file. It passes `VERSION` to
+test-only switch. It also fails when `modern-font`, `title-banner`,
+`modern-badges`, `nexxus-sponsors` or `realism` is skipped for a
+missing file. It passes `VERSION` to
 `patch_disc.py` as `--version`, which the title banner shows.
 
 There is no test suite: the build is the check. For a doc-only change,
