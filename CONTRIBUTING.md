@@ -115,7 +115,8 @@ The font the title banner and `modern-font` draw with is already in
    Redump dump, the LMAST-Reverse and LMAST-Realism clones are at the pinned
    commits and clean, `VERSION` is a valid semantic version,
    `CHANGELOG.md` has a section for it, `TESTING.md` names the same
-   version and commit, and no edition includes a test-only switch. For
+   version and commit, the testing sheet `TESTING.html` names the same
+   version, and no edition includes a test-only switch. For
    each edition on each disc it builds the disc, makes the patch, applies it again
    and compares the result.
 4. If you changed a doc or the README, check every link and anchor you

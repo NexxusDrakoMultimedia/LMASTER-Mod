@@ -40,6 +40,7 @@ Writes build/ (scratch, git-ignored) and dist/ (git-ignored):
             LMASTER-Mod-<version>-Japan-Full.xdelta   one per edition
             manifest-japan-<edition>.json             one per edition
         README.md  CHANGELOG.md  TESTING.md  LEGENDS.md  LICENSE
+        TESTING.html the testing sheet: TESTING.md's checks to tick in a browser
         HASHES.txt   the discs players need, and what each patch makes
         SHA256SUMS   sha256sum -c format, for the files in the folder
     dist/LMASTER-Mod-<version>.zip         that folder, zipped
@@ -67,7 +68,8 @@ SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
                     r"(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)"
                     r"(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?"
                     r"(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$")
-PLAYER_DOCS = ("README.md", "CHANGELOG.md", "TESTING.md", "LEGENDS.md", "LICENSE")
+PLAYER_DOCS = ("README.md", "CHANGELOG.md", "TESTING.md", "TESTING.html", "LEGENDS.md",
+               "LICENSE")
 VANILLA_CRC = "3CB245D5"
 # PCSX2's copy of the widescreen patch (the same writes as PNACH/'s, with
 # PCSX2's game title and author); its // comments are stripped on release.
@@ -160,6 +162,15 @@ def check_testing(version, cfg):
     if "/commit/%s" % cfg["source"]["commit"] not in text:
         fail("TESTING.md doesn't name LMAST-Reverse %s; update it before releasing"
              % cfg["source"]["commit"][:7])
+    # TESTING.html, the testing sheet, is rewritten from TESTING.md for each
+    # version; its title names the version it was made for.
+    path = os.path.join(ROOT, "TESTING.html")
+    if not os.path.isfile(path):
+        fail("TESTING.html is missing; make the testing sheet before releasing")
+    with open(path, encoding="utf-8") as f:
+        if "<title>LMASTER %s testing</title>" % version not in f.read():
+            fail("TESTING.html isn't for version %s; update the testing sheet before releasing"
+                 % version)
 
 
 def check_source(cfg, allow_dirty):

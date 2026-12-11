@@ -27,7 +27,8 @@ what the four editions players download still need.
    - *Career*: several seasons.
 
    The checks marked **New in 0.9.0** matter most: nobody has played
-   them yet.
+   them yet. `TESTING.html` in the release zip has the same checks as a
+   sheet you tick in your browser, which writes the report for you.
 2. **Patch your disc** as the [README](README.md) shows. Use a separate
    memory card for testing, so a test can't touch a career you care
    about. Saves aren't guaranteed to work from one version to the next:

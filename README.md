@@ -309,7 +309,9 @@ and tell us:
 Reports that a change works are just as useful, especially for the ones
 marked *(needs extra testing)* in the [changelog](CHANGELOG.md).
 [TESTING.md](TESTING.md) lists what each edition still needs tested,
-and what to look for.
+and what to look for. `TESTING.html` in the zip is the same list as a
+sheet: open it in your browser, pick your edition and disc, tick each
+check as you play, and copy the report it writes for you.
 
 ---
 

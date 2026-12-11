@@ -13,9 +13,10 @@ For the maintainer. Players want the [README](../README.md).
 | `release.toml` | the LMAST-Reverse and LMAST-Realism commits to build from, the two vanilla discs' hashes (PAL and Japanese, `[[disc]]`), and the editions with their `patch_disc.py --mod` groups |
 | `CHANGELOG.md` | what each release changes, in players' words ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)) |
 | `TESTING.md` | what each edition still needs tested in PCSX2, for the current version |
+| `TESTING.html` | the testing sheet: `TESTING.md`'s checks as a page testers tick in a browser, by edition and disc, with a report to copy; also published as an artifact |
 | `LEGENDS.md` | the player editor's 100 legends and how to make one, for players |
 | `tools/build_release.py` | builds, checks, hashes and zips a release |
-| `README.md`, `CHANGELOG.md`, `TESTING.md`, `LEGENDS.md`, `LICENSE` | copied into every release zip |
+| `README.md`, `CHANGELOG.md`, `TESTING.md`, `TESTING.html`, `LEGENDS.md`, `LICENSE` | copied into every release zip |
 | `docs/social/` | the opening posts of the mod's Discord and Neoseeker threads |
 
 The mod's code lives in LMAST-Reverse; this repo only decides **which
@@ -80,6 +81,18 @@ CHANGELOG section and a line in the README's saves section.
    checks that have been confirmed since, add one for each new
    *(needs extra testing)* change, and file each under the editions
    that have it (the switch-level table in `LMASTER_MOD.md` says which).
+
+   Then rewrite **`TESTING.html`**, the testing sheet, from the new
+   `TESTING.md`: every check, under the same editions and disc, with
+   "New in" marking the version's new ones, and the version in its
+   `<title>` (`LMASTER <version> testing`), its headings, its report and
+   its storage keys (`lmaster-<version>-...`), so marks from an older
+   sheet don't carry over. The build refuses to run if its title names
+   another version. Publish it as a new artifact titled
+   `LMASTER <version> testing`, declaring the `artifact` capability (it
+   saves testers' marks to the page), and give the user its link to
+   share. The same file goes in the zip, where marks stay in the
+   tester's browser.
 5. **Update the README**: the version (it appears in file names
    throughout), any step that changes, and each edition's PCSX2 CRC in the
    widescreen table and "Things to know", and the Japanese editions' in
@@ -114,7 +127,8 @@ CHANGELOG section and a line in the README's saves section.
    It refuses to build if either disc isn't its Redump dump, LMAST-Reverse
    isn't at the pinned commit or has uncommitted changes, `VERSION` isn't
    a valid semantic version, `CHANGELOG.md` has no section for it,
-   `TESTING.md` names another version or commit, or an edition includes
+   `TESTING.md` names another version or commit, `TESTING.html` is
+   missing or for another version, or an edition includes
    a test-only switch (`skip-tutorial`, `launcher`). For each edition it builds the disc,
    makes the patch, re-applies the patch and checks the result matches
    the built disc, and, if `xdelta3` is installed, applies it with

@@ -22,6 +22,7 @@ and zips them with the player docs. It contains no game data, no mod code and no
 | `release.toml` | the LMAST-Reverse and LMAST-Realism commits to build from, the two vanilla discs' hashes (`[[disc]]`: PAL, then Japanese), and the editions with their `patch_disc.py --mod` groups |
 | `CHANGELOG.md` | what each release changes, in players' words (Keep a Changelog) |
 | `TESTING.md` | what each edition still needs tested in PCSX2, for the current version |
+| `TESTING.html` | the testing sheet: `TESTING.md`'s checks to tick in a browser, by edition and disc; shipped in the zip and published as an artifact each version |
 | `LEGENDS.md` | the player editor's 100 legends and how to make one, for players |
 | `README.md` | the players' guide: editions, patching, saves, widescreen, reporting |
 | `CREDITS.md`, `CONTRIBUTORS.md` | credits |
@@ -64,7 +65,8 @@ The build takes about twenty minutes, so run it in the background. It
 refuses to run unless each disc is its Redump dump, the LMAST-Reverse and
 LMAST-Realism clones sit at the commits `release.toml` pins and are
 clean, `VERSION` is valid semver, `CHANGELOG.md` has a section for it,
-`TESTING.md` names the same version and commit, and no edition includes a
+`TESTING.md` names the same version and commit, `TESTING.html`'s title
+names the same version, and no edition includes a
 test-only switch. It also fails when `modern-font`, `title-banner`,
 `modern-badges`, `nexxus-sponsors` or `realism` is skipped for a
 missing file. It passes `VERSION` to
@@ -107,7 +109,8 @@ matters in two places:
 
 `docs/RELEASING.md` has the full steps. In short: pin the commits, set
 `VERSION`, add the CHANGELOG section, bring `TESTING.md` up to date,
-update the README, build, test in PCSX2, commit, tag, publish, announce.
+rewrite the testing sheet `TESTING.html` from it, update the README,
+build, test in PCSX2, commit, tag, publish, announce.
 
 - **Numbering** (SemVer, read for a game mod): MAJOR for a save break,
   MINOR for new fixes or gameplay, PATCH for a correction with nothing
@@ -122,6 +125,12 @@ update the README, build, test in PCSX2, commit, tag, publish, announce.
   untested rows of `DOC/LMASTER_MOD.md` at the pinned commit, never from
   memory. Add a check for each new *(needs extra testing)* change, filed
   under the editions that have it, and drop checks confirmed since.
+- **`TESTING.html`**, the testing sheet, is rewritten from `TESTING.md`
+  every version (the user's standing request, 2026-12-12): the same
+  checks, the version in its title, headings, report and storage keys.
+  It ships in the zip, and is published as a new artifact titled
+  `LMASTER <version> testing` with the `artifact` capability declared.
+  An artifact starts private; sharing it is the user's step.
 - **Don't tag, push, publish or post** unless the user asks. Each is
   public. Pushing a tag and creating the release are separate asks from
   committing.

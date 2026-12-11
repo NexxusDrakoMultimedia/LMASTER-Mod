@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Copyright (C) 2026 Nexxus Drako Multimedia -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LMASTER 0.9.0 testing</title>
+<meta name="claude:search" content="An interactive testing sheet for version 0.9.0 of a fan-made PS2 football management game mod, covering its Lite, Classic, Full and Max editions on the European and Japanese discs. Testers pick their edition and disc, mark each in-game check as works, partly or broken, add notes and copy a ready-made bug report. It looks like a team sheet on a striped pitch-green band, with a scoreboard of coloured squares, one per check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#14201a,#e9f1ec);--mute:light-dark(#4d5d54,#a9bbb1);--line:light-dark(#d5ded8,#2a3a31);--card:light-dark(#ffffff,#16221b);--pitch:light-dark(#1d7a3e,#145a2d);--pitch2:light-dark(#22894a,#186636);--chalk:#f4fbf6;--ok:light-dark(#1d7a3e,#4fcf7e);--part:#f5c400;--bad:#e0322b;--todo:light-dark(#e9efeb,#24332a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;line-height:1.05}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.top{background:repeating-linear-gradient(90deg,var(--pitch) 0 80px,var(--pitch2) 80px 160px);color:var(--chalk)}
+.wrap{max-width:1100px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(34px,5vw,52px);margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;max-width:60ch;opacity:.92}
+.tally{display:flex;gap:18px;flex-wrap:wrap}
+.tally div{text-align:center}
+.big{font-size:clamp(36px,5vw,48px);font-weight:700;display:block;font-variant-numeric:tabular-nums}
+.tally small{font-size:14px;opacity:.9}
+.eds{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}
+.eds span{font-size:15px;margin-right:4px;min-width:4.2em}
+.ed{font:700 20px "Barlow Condensed",Barlow,sans-serif;min-height:44px;padding:0 20px;border-radius:6px;border:2px solid var(--chalk);background:rgba(0,0,0,.15);color:var(--chalk);cursor:pointer}
+.ed[aria-pressed=true]{background:var(--chalk);color:#14201a}
+.board{margin-top:16px;border:2px solid var(--chalk);border-radius:6px;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:6px}
+.cell{height:26px;border-radius:3px;background:rgba(255,255,255,.18);border:0;padding:0;cursor:pointer}
+.cell.ok{background:var(--chalk)}.cell.part{background:var(--part)}.cell.bad{background:var(--bad)}
+.cell:focus-visible,.ed:focus-visible{outline:3px solid var(--part);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.bar label{font-size:15px}
+.bar input[type=text],.bar select{font:16px Barlow,sans-serif;padding:9px 12px;border-radius:6px;border:2px solid var(--chalk);background:rgba(0,0,0,.18);color:var(--chalk);min-height:44px}
+.bar input[type=text]{width:14em}
+.bar select option{color:#14201a;background:#fff}
+.bar input::placeholder{color:rgba(244,251,246,.75)}
+.chip{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--chalk);background:transparent;color:var(--chalk);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--chalk);color:#14201a}
+.chip:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--part);outline-offset:2px}
+.save{font-size:14px;opacity:.9;margin-left:auto}
+.warn{background:var(--part);color:#1c1a05;padding:12px max(5vw,16px)}
+.warn p{max-width:1100px;margin:0 auto}
+.warn p+p{margin-top:6px}
+h2{font-size:32px;margin:28px 0 4px}
+.hint{color:var(--mute);margin:0 0 12px}
+.check{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--todo);border-radius:6px;padding:16px 18px;margin:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px}
+.check.ok{border-left-color:var(--ok)}.check.part{border-left-color:var(--part)}.check.bad{border-left-color:var(--bad)}
+.check h3{margin:0;font-size:19px;line-height:1.25}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}
+.tag{font-size:13px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--todo);color:var(--ink)}
+.tag.new{background:var(--pitch);color:var(--chalk)}
+.steps{margin:0;color:var(--ink)}
+.look{margin:6px 0 0;color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-self:start;justify-content:end}
+.seg button{font:600 14px Barlow,sans-serif;min-height:44px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true].s-ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.seg button[aria-pressed=true].s-part{background:var(--part);color:#1c1a05;border-color:var(--part)}
+.seg button[aria-pressed=true].s-bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.seg button[aria-pressed=true].s-todo{background:var(--todo)}
+.notes{grid-column:1/-1}
+textarea{width:100%;font:16px/1.45 Barlow,sans-serif;padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;resize:vertical}
+.meta{font-size:13px;color:var(--mute);margin-top:4px}
+.watch{columns:2 20em;padding-left:1.2em}
+.report{background:var(--todo);border-radius:6px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Consolas,monospace;max-height:420px;overflow:auto}
+.act{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:0;background:var(--pitch);color:var(--chalk);cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+a{color:inherit}
+@media(max-width:600px){.check{grid-template-columns:1fr}.seg{justify-content:start}.save{margin-left:0;width:100%}.ed{flex:1 1 40%}}
+@media(prefers-reduced-motion:no-preference){.cell,.check{transition:background .25s,border-color .25s}}
+</style>
+</head>
+<body>
+<header class="top band">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h1 id="title">LMASTER 0.9.0 testing sheet</h1>
+    <p class="sub">Every check the four editions still need in PCSX2, on the European and Japanese discs. Pick your edition and disc, play a check, mark what you saw.</p>
+   </div>
+   <div class="tally" id="tally"></div>
+  </div>
+  <div class="eds" role="group" aria-label="Edition you are testing">
+   <span>Edition</span>
+   <button class="ed" data-ed="lite" aria-pressed="false">Lite</button>
+   <button class="ed" data-ed="classic" aria-pressed="false">Classic</button>
+   <button class="ed" data-ed="full" aria-pressed="false">Full</button>
+   <button class="ed" data-ed="max" aria-pressed="false">Max</button>
+  </div>
+  <div class="eds" role="group" aria-label="Disc you are testing">
+   <span>Disc</span>
+   <button class="ed" data-disc="eu" aria-pressed="false">European</button>
+   <button class="ed" data-disc="jp" aria-pressed="false">Japanese</button>
+  </div>
+  <div class="board" id="board" aria-label="One square per check of this edition and disc, coloured by its result"></div>
+  <div class="bar">
+   <label for="who">Tester</label>
+   <input type="text" id="who" placeholder="The name to credit you by" autocomplete="nickname">
+   <label for="lang">Language</label>
+   <select id="lang"><option>English</option><option>French</option><option>German</option><option>Italian</option><option>Spanish</option><option>Japanese</option></select>
+   <button class="chip" data-f="all" aria-pressed="true">All checks</button>
+   <button class="chip" data-f="new" aria-pressed="false">New in 0.9.0</button>
+   <button class="chip" data-f="short" aria-pressed="false">Short only</button>
+   <button class="chip" data-f="todo" aria-pressed="false">Still to test</button>
+   <span class="save" id="save">Loading…</span>
+  </div>
+ </div>
+</header>
+<div class="warn">
+ <p><b>Nobody has loaded a 0.8.0 career on 0.9.0 yet.</b> Back up your memory card first and tell us how it goes. A new Max career is the best way to play Max's new rules.</p>
+ <p><b>Saves aren't guaranteed to work in this version.</b> Use a separate memory card for testing, back up any save you care about, and don't get too attached to an LMASTER career before 1.0.0.</p>
+</div>
+<main class="band"><div class="wrap">
+ <div id="sections"></div>
+ <h2>If you happen to see these</h2>
+ <p class="hint">Every edition. Hidden or rare, so they can't be checked on purpose. A note or save state is welcome if one shows.</p>
+ <ul class="watch">
+  <li>Long injuries (the 18-month type) never start as short as a light knock.</li>
+  <li>Injuries to players aged 35 and over at full tiredness look like other heavy injuries.</li>
+  <li>Overseas popularity no longer jumps tenfold in one region.</li>
+  <li>A European Club Cup exit in the last 16 earns popularity.</li>
+ </ul>
+ <h2>Match bugs from the original game</h2>
+ <p class="hint">Any edition, or the original disc. When one happens, pause and save a state to its own slot straight away, and note the slot, the match and what was happening.</p>
+ <ul class="watch">
+  <li><b>The stuck ball:</b> a player stands still with the ball, or it sits dead in open play. Save while it's still stuck.</li>
+  <li><b>The wrong receiver</b> on a switch of play from wing to wing.</li>
+  <li><b>The backwards sprint</b> with the ball in the attacking third.</li>
+  <li><b>The throw-in out of play:</b> the receiver dribbles it straight out. Every edition stops this since 0.8.0, so if it still happens, save a state.</li>
+ </ul>
+ <h2>Your report</h2>
+ <p class="hint">Every check you've marked, in any edition and on either disc, in the report template. Copy it into a GitHub issue or the <a href="https://discord.gg/7DNrGye9TZ">LMAST/SFCC English Fan Discord</a>, with any screenshots or save states.</p>
+ <div class="act"><button class="btn" id="copy">Copy report</button><button class="btn alt" id="reset">Clear every mark</button><span id="copied" class="hint" aria-live="polite"></span></div>
+ <pre class="report" id="report"></pre>
+ <p class="hint">Issues: <a href="https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/issues">github.com/NexxusDrakoMultimedia/LMASTER-Mod/issues</a>. The full list with every detail: TESTING.md in the release zip.</p>
+</div></main>
+<script type="application/json" id="state">{"marks":{}}</script>
+<script>
+{
+const SRC = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+// h id, t title, len, n new in 0.9.0, steps, look, ed editions (optional), d disc only (optional)
+const S = (h, t, len, n, steps, look, ed, d) => ({h, t, len, n, steps, look, ed, d});
+const EDS = {lite: "Lite", classic: "Classic", full: "Full", max: "Max"};
+const DISCS = {eu: "European", jp: "Japanese"};
+const CFM = ["classic", "full", "max"], FM = ["full", "max"];
+const SECTIONS = [
+ {id: "jp", title: "The Japanese disc", hint: "New in 0.9.0. Each edition makes the same changes as on the European disc, so the checks further down apply here too. Only Full's third tier has been tried so far. You don't need to read Japanese except for the last check.", ed: ["lite", "classic", "full", "max"], d: "jp", checks: [
+  S("jpcareer", "A career past the opening playoffs", "Season", 1, "Start a career, play through the playoffs into the first season and a few weeks of it, then save and load.", "Nothing freezes, garbles or looks wrong. A save state helps if something does.", ["max"]),
+  S("jpbanner", "The title banner", "Short", 1, "Look at the title screen through the opening zoom.", "\"LMASTER MOD\" over the version and edition, in a navy and gold box in the sky at the top left, readable, with the logo, the menu and the stadium as before. Say whether the box moves or flashes, and whether its colours look right."),
+  S("jpintro", "The intro screens and the credits", "Short", 1, "Watch the screens before the title, and the credits roll after an ending if you reach one.", "The intro names the LMASTER Mod, in English, with the original SEGA logo screen kept. The roll lists LMAST Reverse's contributors after the original credits."),
+  S("jpfont", "The modern font", "Short", 1, "Look at the title menu, a few menus of a career and a match.", "The kana and kanji in the new, thinner face, the letters and numbers in Roboto Condensed, nothing cut off and no stray dots. Say if a sign looks wrong (the euro and pound signs, the voiced half-width katakana).", CFM),
+  S("jpbadges", "Modern badges", "Short", 1, "Look at a player's detail page and a squad list.", "SB, OM and CAP in the new letters, and the detailed position badges as on the European disc.", CFM),
+  S("jpnames", "The real names in katakana", "Short", 1, "Look at the club names in the league table, the schedule and your own club, a ground's name and the competitions' names.", "The new names show and fit, with no garbling or cut-off text.", CFM),
+  S("jprealism", "Realism's pictures", "Short", 1, "Look at the club crests (the club ranking, the squad screen), the match pictures and a ground's facilities screen.", "They are Realism's, with no half-transparent logos or garbling.", CFM),
+  S("jperas", "Club and kit eras", "Season", 1, "Look at a computer club's squad screen and kit in a match, then again after a season or so.", "A new manager name and tactics; a sponsor and a kit maker's logo on the shirt (a blank sponsor is worth reporting); new kits after a season.", CFM),
+  S("jptier", "The third tier at a season's end", "Season", 1, "Play a season to its end.", "One club moves each way between the second division and the hidden third tier, and the third tier stays hidden.", FM),
+  S("jpegg", "The Easter egg", "Season", 1, "Watch the Sponsor screen over a few turns, then sign Nexxus Drako Gaming as main sponsor if it comes.", "It shows now and then with its logo and its name in Latin letters. Signed, its logo is on the kit and your ground's boards in a home match, with no other board changed.", FM),
+  S("jptext", "For readers of Japanese: the new text", "Short", 1, "Read the katakana real names and, in Full or Max, the third tier's rules text. Claude wrote them and nobody on the project reads Japanese.", "Spelling, grammar, tone and fit. Say what to change.", CFM)]},
+ {id: "all", title: "All four editions", hint: "Fixes Lite, Classic, Full and Max all have.", ed: ["lite", "classic", "full", "max"], checks: [
+  S("credits", "The credits roll after a real ending", "Career", 1, "Win the 1st Division or the Champions League and watch the roll.", "After SEGA's credits it goes on to LMAST Reverse, the contributors, LMASTER Special Thanks and the Ko-fi supporters, then ends as before. (The lines are seen through a test menu.)"),
+  S("english", "Leftover English in French, German, Italian and Spanish", "Short", 1, "In those languages, look at the exhibition match and the custom league and cup names, and in German the Golden Club Cup and the club world cups.", "Everything the mod adds reads in your language, apart from the intro screens and the credits roll's headings, which stay English.", null, "eu"),
+  S("patterns", "Attack patterns", "Short", 0, "Play a few matches against computer clubs.", "Match setup never hangs. Say if a club seems to repeat the same attacking move over and over. (One match was watched.)"),
+  S("kitfee", "Kit suppliers' fees in whole £20,000s", "Short", 0, "Open the Sponsor screen and read every kit supplier's fee.", "Each ends in a whole £20,000 (€30,000 in euros). Main sponsors and sub-sponsors are seen."),
+  S("youth", "A youth candidate's second comment", "Short", 0, "At the youth academy, read a candidate's two lines. German is the most useful: one German line was wrong in the original game.", "The second line speaks of his charisma and agrees with the first.", null, "eu"),
+  S("fresh", "Computer clubs no longer tire all season", "Short", 0, "From a spring save (March to June), open a few computer clubs' players' details, from the Information screens or a match preview.", "None shows \"Seriously fatigued\". On the original disc many do."),
+  S("plan", "The coach's training plan, man-marking", "Short", 0, "Keep or hire a coach with the man-marking training policy, open the Training screen and let him make the plan.", "The plan shows covering, pressing, speed and stamina."),
+  S("policy", "Computer managers' match policy", "Season", 0, "When a computer club is behind or ahead late in a match, watch its tactic changes and substitutions.", "A manager who acts boldly changes more and takes more players off than one who rarely changes. Say which club."),
+  S("crest", "The crest editor's three fixed samples", "Short", 0, "In the club editor's crest screen, pick samples 21, 23 and 24 (counting the first as 1) and step through the second layer's choices.", "Every choice shows a whole picture, none blank or missing."),
+  S("lines", "The two months and nine months injury lines", "Season", 0, "When one of your players has a long injury, read his condition line. Check each language you play in.", "It reads \"two months\" or \"nine months\" where it fits."),
+  S("boots", "The salesman's boots and headphones", "Career", 0, "From season 8, when the salesman visits, buy the Lead-Spike Boots and the Football Theory Headphones.", "The boots raise kick strength, tackle and contact strength; the headphones the mental abilities, as their text says."),
+  S("pr", "PR events and the economy", "Season", 0, "Book PR events in a boom and in an average economy.", "A boom succeeds more often than an average economy."),
+  S("banner", "The title banner", "Short", 0, "Look at the title screen, then switch the language to French, Spanish or Italian once.", "\"LMASTER MOD\" over 0.9.0 and the edition's name in a navy and gold box at the top left. On a Classic disc it reads Classic.", null, "eu"),
+  S("boards", "The moving advert board at the last ground", "Career", 0, "With the moving board bought and a level-4 stadium, play home games, then buy the LCD board.", "The rotating boards show, then the LCD board replaces them. A computer club's level-4 ground shows plain boards. Say if the shop refuses the moving board.")]},
+ {id: "saves", title: "Your saves", hint: "Lite and Classic use the original game's saves. Use a separate memory card, and back it up first.", ed: ["lite", "classic"], checks: [
+  S("csave", "A Classic save on the original disc", "Short", 0, "Play a Classic career and save it. Load it on the original disc and play on a few weeks, past a month's end if you can. Save again and load it back on Classic.", "Nothing goes wrong either way.", ["classic"]),
+  S("osave", "An original save on Classic", "Short", 0, "Load a career from the original game (mid-season is best) on a Classic disc and play on a few weeks.", "The names, grounds and kits switch to the real ones. Say what changed.", ["classic"]),
+  S("lsave", "A Lite save on the original disc", "Short", 0, "Play a Lite career and save it. Load it on the original disc, play on a few weeks, save, and load it back on Lite.", "Nothing goes wrong either way.", ["lite"]),
+  S("campnou", "Camp Nou on Classic", "Short", 0, "Look at Camp Nou's capacity.", "It shows 110,000, as in the original game.", ["classic"])]},
+ {id: "cfm", title: "Classic, Full and Max", hint: "The real names, the eras, the player editor and the new look.", ed: CFM, checks: [
+  S("implegend", "Legends for imported players", "Short", 1, "You need a Virtua Pro Football save with an edit player named as a legend (for example beckenbauer), of the legend's nation and in his position group (LEGENDS.md). At a year start with no edit player in your club, take the offer, answer Yes to loading a VPF player and load him. Load a player who matches no legend too.", "The legend's abilities, height, weight and skills, with his VPF name and looks kept. The player who matches no legend comes in as before. Say who you loaded.", null, "eu"),
+  S("edlang", "The player editor in French, German, Italian and Spanish", "Short", 1, "Go through the editor in one of those languages, and look at a player's comments (a weak short pass, a fast sprint) in his profile.", "No label reads badly, says \"dummy\" or runs past its box. The translations are drafts: say what to change.", null, "eu"),
+  S("badgelang", "Modern badges in each language", "Short", 0, "In French, German, Italian and Spanish, look at the badges and shirt numbers in the squad lists, a player's detail page and the match tactics screen.", "The letters read right and sit inside their boxes; the Italian TQ reads TQ. (English is seen, with a forward as FW.)", null, "eu"),
+  S("badgesave", "Modern badges on Classic", "Short", 0, "Save a Classic career, load it on the original disc, and load it back on Classic.", "It saves and loads both ways (the badges store nothing in a save).", ["classic"]),
+  S("money", "Money up to 12 digits", "Short", 0, "Look at large amounts on the finances, transfer and sponsor screens.", "They show whole, with nothing overlapping. (The Club House is seen.)"),
+  S("speras", "Sponsor eras", "Career", 0, "Over two or three seasons, watch a few sponsors' Operation line on the Sponsor screen.", "Every three seasons each one may move a step better or worse. The descriptions no longer talk about how the company is doing."),
+  S("bigboards", "Bigger grounds show bigger sponsors", "Short", 0, "Compare the advert boards at a top club's ground with a small club's.", "Big companies at the big ground, small ones at the small ground. The rival's BIG-BANG boards show only at its own ground."),
+  S("adidas", "The adidas board", "Short", 0, "Look at the adidas board at a few grounds.", "It shows the original adidas picture, with no other logo over it."),
+  S("vpf", "The player editor with VPF Import on", "Short", 0, "Set VPF Import to On. With no edited player in your club, reach a year start (top division, or past two seasons). Try with and without a Virtua Pro Football save on the card. Play from a memory-card save, not a save state.", "The game offers to make a player; Yes loads a VPF player and No builds one from scratch.", null, "eu"),
+  S("labels", "The player editor's English", "Short", 0, "Go through every screen of the editor in English.", "No label reads \"dummy\" or runs past its box (look at Commentary and the sleeves' Auto, Short and Long).", null, "eu"),
+  S("callname", "The commentator says your player's name", "Short", 0, "Pick a spoken name in the editor, then play a match and listen.", "He says the name. If he says it differently from how the list spells it, write both."),
+  S("legend", "Legends", "Short", 0, "Build a player named after a legend in LEGENDS.md, with the legend's nation and position group (for example Beckenbauer, Germany, defender).", "He gets the legend's abilities. Say which legend."),
+  S("rank", "Sponsors follow the world ranking", "Career", 0, "Play past your first season, then find a computer club that moved far up or down the All Clubs Ranking. A save state in a match against it helps.", "Its main sponsor suits its new place: a club near the top carries a big name."),
+  S("names", "The real names in other languages", "Short", 0, "In French, German, Italian or Spanish, read news and rules texts that name a competition.", "The names read properly in the sentence.", null, "eu"),
+  S("sponsors", "Computer clubs' sponsors and kit makers", "Season", 0, "Look at clubs in other leagues, especially Italian, Spanish and Dutch ones (Milan, Barcelona, Ajax), and again after a season.", "Each kit shows a real sponsor and supplier logo, none blank or broken; sponsors change after a season. Say which generated kits look wrong and what they should be."),
+  S("managers", "Club eras: managers", "Career", 0, "Play into the third season, with a save state in a match against a computer club now and then.", "A third of clubs change manager each year from 2007-08, with new tactics; your club, the rival and national teams keep theirs. No freeze, and save and load works."),
+  S("kits", "Club eras: kits", "Career", 0, "Compare a club that hasn't changed era with one after its second or third change.", "A new maker's design, new away colours, numbers and emblems that show, and the right supplier logo."),
+  S("keeper", "Keeper kits and club-creation kits", "Short", 0, "Play a match against Milan, Barcelona or Ajax, and create a club.", "Proper home and away keeper kits; club creation starts with a shirt number and an emblem.")]},
+ {id: "full", title: "Full and Max", hint: "The bigger changes Full and Max share. Start a new career for these.", ed: FM, checks: [
+  S("egg", "The Easter egg sponsors", "Career", 0, "Watch the Sponsor screen for Nexxus Drako Gaming (a small club's offer) or Nexxus Drako Multimedia (a big club's; on Max your world position decides). Check the name, description, fee, category, logo and discount line, then sign it.", "Gaming is a Game sponsor, Multimedia a Publication. Once signed, the discount works (Multimedia: an audio room; Gaming: a club base in Oceania), and the career saves and loads past a year end. (Gaming's logo on your kit and both boards at your ground are seen.)"),
+  S("brackets", "The lower cups' brackets", "Season", 0, "In a new German career, play from December to April. Then another nation's lower cup the same way.", "The German Club Cup's bracket reads as a tree, each round on its own row, through to its final, with the right round names on the end of tournament screen."),
+  S("coach", "The salesman's special training coach", "Career", 0, "From season 8, when the coach visits: hire him.", "His \"worked wonders\" follow-up comes, then \"has waned\" 8 turns later, with your players' attack patterns boosted between."),
+  S("harsh", "A harsher end", "Season", 0, "Finish last in the second division.", "The game ends after that one season."),
+  S("tiertext", "The third tier's text in other languages", "Short", 0, "In French, German, Italian or Spanish, read the advisor's introduction, the Game Over help, the 2nd German League's rules and its season-start news.", "Each reads properly, nothing cut off.", null, "eu"),
+  S("folders", "Full's own save folders", "Short", 0, "Save a Full career and its VS data, then look at the memory card.", "The career is in BESLES-54151-F000 and the VS data in BESLES-54151-V000.", ["full"], "eu"),
+  S("special", "The Special stadium late in a career", "Career", 0, "Build the Special stadium.", "It holds 100,000 and fills when sold out."),
+  S("t3eras", "The third tier's clubs in the eras", "Career", 0, "Follow a third-tier club through its era changes.", "It changes manager and kit like the rest, after its second change too."),
+  S("fixtures", "Fairer fixtures further on", "Season", 0, "Follow an English second-division club's Schedule screen through a season, and another rebuilt league's (a 22-club league, or VS).", "Home and away games keep alternating all season. A German season isn't enough.")]},
+ {id: "max", title: "Max only", hint: "The harder economy and the balance changes. A new career suits these best.", ed: ["max"], checks: [
+  S("cascade", "An off year costs reputation", "Season", 1, "Reputation is hidden, so save states tell us most: one before and one after a loss, and one before and one after a year end. Watch the rival's Information screen when your club falls.", "Losses cost more, and each year end takes some away. The rival's \"World-class\" (or better) text stays when your club falls."),
+  S("floor", "Promoted clubs hold on better", "Career", 1, "Just after a year end, look at the bottom clubs of a first division of one of the six nations highest in the UEFA ranking. Over a few seasons, note how often a promoted club goes straight back down.", "They show a higher standing on their Information screen than on the original disc, and fewer promoted clubs go straight back down."),
+  S("growth", "Players reach their full potential", "Career", 1, "Train a young player for a season or two. Save states before and after a training week help. Late in a career, play the top clubs.", "He keeps improving past where the original game stops him, and a rapid improvement can take an ability past his ceiling. The top clubs play noticeably stronger late in a career."),
+  S("offers", "Sponsor offers by your world rank", "Career", 1, "Note the offers in your first season, then after the first year end note your world position (World Ranking screen) and the sponsors offered. Watch a few offers.", "The first season looks like the original game. Later, a higher place brings more of the dearer sponsors, sub-sponsors as well, and the same sponsors don't keep coming back in the same order."),
+  S("worldrank", "Your world rank in place of your reputation", "Career", 1, "Use your scouts and the Transfer List in the first season, then again once your club has a world position. Try a PR event once you're in the top 105.", "First season as the original game. Later, a club high in the ranking finds stars through its scouts while its reputation is still low, and can talk to them (a star from the rival refuses for ten seasons, and so does one from a club with under 20 players). A top-105 club gets the PR events' top-club bonus."),
+  S("stars", "The stars on the Transfer List", "Career", 1, "With a club among the biggest (world positions 1 to 83), watch the Transfer List over a few weeks. Look at a new small club's list too.", "The best free agents, the stars out of contract in the news, show and can be signed: say whether often enough. A new small club sees only modest players."),
+  S("injuries", "Long injuries twice as common", "Season", 0, "Over a season, rotate one squad and run another into the ground.", "Long injuries are more common, mostly for tired players."),
+  S("bases", "Overseas bases", "Short", 0, "Invest in an overseas base and keep it.", "Investing and upkeep each cost twice the original. Give the figures if you can. (Setting one up is seen.)"),
+  S("fees", "Transfer fees by player rank", "Short", 0, "Look at estimates on the Post Player screen, and any fee over £120M.", "Ranks 0 to 5 show the original fee, 6 to 11 about 1.5 times it; fees up to about £246M show correctly."),
+  S("fanbase", "The fanbase's crowds and TV offers", "Season", 0, "Compare a big-fanbase club with a small one.", "Bigger crowds, TV offers and top-end merchandise sales for the big fanbase."),
+  S("tours", "Tours three times as dear", "Short", 0, "Book a tour to a region where your club is little known.", "It costs three times the original and about breaks even. (Camps are seen.)"),
+  S("rep", "Reputation after a season", "Season", 0, "Save states from just before and just after a season's end.", "Reputation grows half as fast from a league finish. The world ranking follows points from final places, not reputation.")]}];
+const fits = (x, ed, disc) => (!x.ed || x.ed.includes(ed)) && (!x.d || x.d === disc);
+const forEd = (ed, disc) => SECTIONS.filter(s => fits(s, ed, disc)).map(s => ({...s, checks: s.checks.filter(c => fits(c, ed, disc))}));
+const TITLE = {};
+SECTIONS.forEach(s => s.checks.forEach(c => TITLE[c.h] = c.t));
+const STATUS = [["todo", "To test"], ["ok", "Works"], ["part", "Partly"], ["bad", "Broken"]];
+const WORD = {todo: "Not tested", ok: "Works", part: "Partly works", bad: "Doesn't work"};
+const KEY = "lmaster-0.9.0-marks";
+let state = {marks: {}};
+try { state = JSON.parse(document.getElementById("state").textContent) || state; } catch (e) {}
+state.marks = state.marks || {};
+let filter = "all", art = null, timer = null, me = "", ed = "max", disc = "eu", lang = "English";
+try { me = localStorage.getItem("lmaster-tester") || ""; ed = localStorage.getItem("lmaster-0.9.0-edition") || ed; disc = localStorage.getItem("lmaster-0.9.0-disc") || disc; lang = localStorage.getItem("lmaster-language") || lang; } catch (e) {}
+if (!EDS[ed]) ed = "max";
+if (!DISCS[disc]) disc = "eu";
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const k = h => disc + "/" + ed + "/" + h;
+const mark = key => state.marks[key] || {s: "todo", note: "", who: "", date: "", lang: ""};
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const $ = id => document.getElementById(id);
+function shown(c) {
+ if (filter === "new") return c.n;
+ if (filter === "short") return c.len === "Short";
+ if (filter === "todo") return mark(k(c.h)).s === "todo";
+ return true;
+}
+function render() {
+ const secs = forEd(ed, disc), all = secs.flatMap(s => s.checks);
+ document.querySelectorAll("[data-ed]").forEach(b => b.setAttribute("aria-pressed", b.dataset.ed === ed));
+ document.querySelectorAll("[data-disc]").forEach(b => b.setAttribute("aria-pressed", b.dataset.disc === disc));
+ $("title").textContent = "LMASTER " + EDS[ed] + " 0.9.0 testing sheet" + (disc === "jp" ? " (Japanese disc)" : "");
+ const n = {todo: 0, ok: 0, part: 0, bad: 0};
+ all.forEach(c => n[mark(k(c.h)).s]++);
+ $("tally").innerHTML = [["ok", "works"], ["part", "partly"], ["bad", "broken"], ["todo", "to test"]].map(([x, l]) => `<div><span class="big">${n[x]}</span><small>${l}</small></div>`).join("");
+ $("board").innerHTML = all.map(c => { const lab = esc(c.t + ": " + WORD[mark(k(c.h)).s]); return `<button class="cell ${mark(k(c.h)).s}" data-go="${c.h}" title="${lab}" aria-label="${lab}"></button>`; }).join("");
+ $("sections").innerHTML = secs.map(s => {
+  const list = s.checks.filter(shown);
+  if (!list.length) return "";
+  return `<h2>${esc(s.title)}</h2><p class="hint">${esc(s.hint)}</p>` + list.map(c => {
+   const m = mark(k(c.h));
+   return `<article class="check ${m.s}" id="c-${c.h}">
+    <div><h3>${esc(c.t)}</h3><div class="tags">${c.n ? '<span class="tag new">New in 0.9.0</span>' : ""}<span class="tag">${c.len}</span></div>
+    <p class="steps">${esc(c.steps)}</p><p class="look"><b>Look for:</b> ${esc(c.look)}</p></div>
+    <div class="seg" role="group" aria-label="Result">${STATUS.map(([x, l]) => `<button class="s-${x}" data-h="${c.h}" data-s="${x}" aria-pressed="${m.s === x}">${l}</button>`).join("")}</div>
+    <div class="notes"><textarea id="n-${c.h}" data-h="${c.h}" rows="2" placeholder="What you did and what you saw">${esc(m.note)}</textarea>
+    ${m.date ? `<div class="meta">Marked ${esc(WORD[m.s].toLowerCase())} on ${EDS[ed]}, ${DISCS[disc]} disc${m.who ? ", by " + esc(m.who) : ""}${m.lang ? ", in " + esc(m.lang) : ""}, on ${esc(m.date)}</div>` : ""}</div></article>`;
+  }).join("");
+ }).join("") || '<p class="hint">Nothing left under this filter. Well played.</p>';
+ $("report").textContent = report() || "Mark a check above and your report appears here.";
+}
+function report() {
+ return Object.keys(state.marks).filter(key => { const m = mark(key); return m.s !== "todo" || m.note; }).sort().map(key => {
+  const [d, e, h] = key.split("/"), m = mark(key);
+  return ["Check:      " + (TITLE[h] || h), "Edition:    " + (EDS[e] || e), "Version:    0.9.0", "Disc:       " + (DISCS[d] || d), "Date:       " + (m.date || today()), "Language:   " + (m.lang || lang), "Tester:     " + (m.who || me || ""), "Result:     " + WORD[m.s], "What I saw: " + (m.note || "")].join("\n");
+ }).join("\n\n");
+}
+function setSave(t) { $("save").textContent = t; }
+function queue() {
+ if (!art) { try { localStorage.setItem(KEY, JSON.stringify(state)); setSave("Saved in this browser only"); } catch (e) { setSave("Not saved: this view can't store marks"); } return; }
+ setSave("Saving…");
+ clearTimeout(timer);
+ timer = setTimeout(async () => {
+  const json = JSON.stringify(state).replace(/</g, "\\u003c");
+  const html = SRC.replace(/(<script type="application\/json" id="state">)[\s\S]*?(<\/script>)/, (_, a, b) => a + json + b);
+  try { await art.publish(html); setSave("Saved for everyone"); }
+  catch (e) { setSave(/conflict/i.test(String(e && (e.code || e.message || e))) ? "Someone saved at the same time: mark it again" : "Read-only: your marks aren't saved"); }
+ }, 1500);
+}
+function allFilter() { if (filter !== "all") { filter = "all"; document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === "all")); } }
+document.addEventListener("click", e => {
+ const b = e.target.closest("button");
+ if (!b) return;
+ if (b.dataset.ed) { ed = b.dataset.ed; try { localStorage.setItem("lmaster-0.9.0-edition", ed); } catch (x) {} render(); return; }
+ if (b.dataset.disc) { disc = b.dataset.disc; if (disc === "jp" && lang !== "Japanese") { lang = "Japanese"; $("lang").value = lang; } try { localStorage.setItem("lmaster-0.9.0-disc", disc); } catch (x) {} render(); return; }
+ if (b.dataset.f) { filter = b.dataset.f; document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); return; }
+ if (b.dataset.go) { allFilter(); render(); const el = $("c-" + b.dataset.go); if (el) { el.scrollIntoView({behavior: "smooth", block: "center"}); el.querySelector("button")?.focus({preventScroll: true}); } return; }
+ if (b.dataset.s) {
+  const h = b.dataset.h, m = mark(k(h));
+  state.marks[k(h)] = {...m, s: b.dataset.s, who: me, lang, date: b.dataset.s === "todo" ? "" : today()};
+  render(); $("c-" + h)?.querySelector(`[data-s="${b.dataset.s}"]`)?.focus(); queue(); return;
+ }
+ if (b.id === "copy") {
+  navigator.clipboard.writeText(report()).then(() => $("copied").textContent = "Copied.", () => $("copied").textContent = "Copy didn't work here: select the text below instead.");
+ }
+ if (b.id === "reset") { if (b.dataset.sure) { state.marks = {}; delete b.dataset.sure; b.textContent = "Clear every mark"; render(); queue(); } else { b.dataset.sure = "1"; b.textContent = "Click again to clear every mark, in every edition and disc"; } }
+});
+document.addEventListener("change", e => {
+ const t = e.target;
+ if (t.id === "who") { me = t.value.trim(); try { localStorage.setItem("lmaster-tester", me); } catch (x) {} render(); return; }
+ if (t.id === "lang") { lang = t.value; try { localStorage.setItem("lmaster-language", lang); } catch (x) {} return; }
+ if (t.dataset && t.dataset.h && t.tagName === "TEXTAREA") { const key = k(t.dataset.h), m = mark(key); state.marks[key] = {...m, note: t.value, who: m.who || me, lang: m.lang || lang, date: m.date || today()}; render(); queue(); }
+});
+$("who").value = me;
+$("lang").value = lang;
+render();
+setSave("Connecting…");
+(window.claude && window.claude.use ? window.claude.use("artifact") : Promise.resolve(null)).then(a => {
+ art = a;
+ if (!art) {
+  try { const local = JSON.parse(localStorage.getItem(KEY) || "null"); if (local && local.marks && !Object.keys(state.marks).length) { state = local; render(); } } catch (e) {}
+  setSave("Marks are kept in this browser only");
+ } else setSave("Marks save to this page for everyone");
+}, () => setSave("Marks are kept in this browser only"));
+}
+</script>
+</body>
+</html>
