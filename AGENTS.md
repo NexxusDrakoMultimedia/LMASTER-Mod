@@ -9,16 +9,17 @@ Instructions for any AI assistant working on this repo, such as ChatGPT
 ## What this repo is
 
 The LMASTER Mod is a fan-made fix-and-restore mod for the PAL PS2 game
-*Let's Make a Soccer Team!* (SLES-54151). This repo is **packaging
-only**: it pins the commits of LMAST-Reverse (the mod's code) and
-LMAST-Realism (pictures) a release is built from, builds one xdelta patch
-per edition (Lite, Classic, Full, Max), checks them, and zips them with the
-player docs. It contains no game data, no mod code and no `.xdelta`.
+*Let's Make a Soccer Team!* (SLES-54151) and its Japanese release, *Pro
+Soccer Club o Tsukurou! Europe Championship* (SLPM-66316). This repo is
+**packaging only**: it pins the commits of LMAST-Reverse (the mod's code)
+and LMAST-Realism (pictures) a release is built from, builds one xdelta
+patch per edition (Lite, Classic, Full, Max) for each disc, checks them,
+and zips them with the player docs. It contains no game data, no mod code and no `.xdelta`.
 
 | Path | Holds |
 |---|---|
 | `VERSION` | the release's version, one line |
-| `release.toml` | the LMAST-Reverse and LMAST-Realism commits to build from, the vanilla disc's hashes, and the editions with their `patch_disc.py --mod` groups |
+| `release.toml` | the LMAST-Reverse and LMAST-Realism commits to build from, the two vanilla discs' hashes (`[[disc]]`: PAL, then Japanese), and the editions with their `patch_disc.py --mod` groups |
 | `CHANGELOG.md` | what each release changes, in players' words (Keep a Changelog) |
 | `TESTING.md` | what each edition still needs tested in PCSX2, for the current version |
 | `LEGENDS.md` | the player editor's 100 legends and how to make one, for players |
@@ -54,13 +55,13 @@ there, not here.
 Python 3.11+ (standard library only). Run from the repo root.
 
 ```bash
-python tools/build_release.py "<path to the Redump .iso>"                 # build, check, zip
-python tools/build_release.py "<iso>" --keep-isos                          # also keep the built discs in build/
+python tools/build_release.py "<PAL .iso>" "<Japanese .iso>"             # build, check, zip
+python tools/build_release.py "<PAL .iso>" "<Japanese .iso>" --keep-isos # also keep the built discs in build/
 git log --format="%(trailers:key=Co-Authored-By,valueonly)" | sort | uniq -c   # co-author counts
 ```
 
-The build takes about ten minutes, so run it in the background. It
-refuses to run unless the disc is the Redump dump, the LMAST-Reverse and
+The build takes about twenty minutes, so run it in the background. It
+refuses to run unless each disc is its Redump dump, the LMAST-Reverse and
 LMAST-Realism clones sit at the commits `release.toml` pins and are
 clean, `VERSION` is valid semver, `CHANGELOG.md` has a section for it,
 `TESTING.md` names the same version and commit, and no edition includes a
@@ -184,8 +185,9 @@ update the README, build, test in PCSX2, commit, tag, publish, announce.
   don't start a second build while one is running.
 - The build clears `build/`, so keep drafts (release notes, posts) out
   of it, or write them after the build finishes.
-- The disc image used to build is the user's own Redump dump, kept in
-  the LMAST-Reverse folder.
+- The disc images used to build are the user's own Redump dumps (PAL
+  and Japanese), kept in the LMAST-Reverse folder. The Japanese
+  editions' `modern-font` also needs Noto Sans JP installed.
 - PCSX2 picks a widescreen patch by the disc's CRC from the filename,
   `SLES-54151_<CRC>.pnach`, so the old CRC's file stops applying when a
   release changes it.

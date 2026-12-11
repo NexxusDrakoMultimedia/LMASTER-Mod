@@ -108,15 +108,15 @@ The font the title banner and `modern-font` draw with is already in
 3. If you changed the build, run it for real:
 
    ```bash
-   python tools/build_release.py "<path to the Redump .iso>"
+   python tools/build_release.py "<PAL Redump .iso>" "<Japanese Redump .iso>"
    ```
 
-   It takes about ten minutes. It checks that the disc is the Redump
-   dump, the LMAST-Reverse and LMAST-Realism clones are at the pinned
+   It takes about twenty minutes. It checks that each disc is its
+   Redump dump, the LMAST-Reverse and LMAST-Realism clones are at the pinned
    commits and clean, `VERSION` is a valid semantic version,
    `CHANGELOG.md` has a section for it, `TESTING.md` names the same
    version and commit, and no edition includes a test-only switch. For
-   each edition it builds the disc, makes the patch, applies it again
+   each edition on each disc it builds the disc, makes the patch, applies it again
    and compares the result.
 4. If you changed a doc or the README, check every link and anchor you
    touched, and that nothing still names an old version, commit or CRC.

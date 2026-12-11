@@ -20,18 +20,43 @@ path = "../LMAST-Realism"
 commit = "0f8831bf8e92cb8189676f4513a98947ac7b9233"
 upstream = "https://github.com/NexxusDrakoMultimedia/LMAST-Realism"
 
-[vanilla]
-# The only disc image the patches apply to: Redump disc 12334, SLES-54151 v1.01.
+# One table per disc the patches apply to, in the order tools/build_release.py
+# takes their images. Each edition is built once for each disc. `label` goes in
+# the patch's name (none for PAL, so its names stay as before), `dat` is the
+# LMAST-Reverse folder its files were extracted to (an edition's "{dat}"), and
+# `widescreen` says whether LMAST-Reverse's PNACH/ has a widescreen patch for it.
+[[disc]]
+# Redump disc 12334, SLES-54151 v1.01.
+id = "pal"
+title = "PAL"
+label = ""
 name = "Let's Make a Soccer Team! (Europe, Australia) (En,Fr,De,Es,It).iso"
 size = 3548184576
 crc32 = "1c34e97e"
 md5 = "adadf32f4fd418b60632813b011c3388"
 sha1 = "78771805294c924b68fe4aa01ad52f70229abb9d"
 redump = "https://redump.info/disc/12334/"
+dat = "DAT"
+widescreen = true
+
+[[disc]]
+# Redump disc 30266, SLPM-66316 v1.05 (Verified on redump.info, 2026-12-11).
+id = "japan"
+title = "Japanese"
+label = "Japan"
+name = "Pro Soccer Club o Tsukurou! Europe Championship (Japan).iso"
+size = 3772416000
+crc32 = "c36152a8"
+md5 = "3eb68601f49da3f915a0634836d2e68f"
+sha1 = "b3a2636b406a93740fe9f5917453e01381298d7e"
+redump = "https://redump.info/disc/30266/"
+dat = "DAT_JP"
+widescreen = false
 
 # One table per edition. `mod` is the patch_disc.py --mod value, and `args`
 # any other patch_disc.py options it needs, run from the LMAST-Reverse
-# checkout. Test-only switches (skip-tutorial, launcher) must never appear here.
+# checkout; "{dat}" becomes the disc's `dat` folder. Test-only switches
+# (skip-tutorial, launcher) must never appear here.
 [[edition]]
 name = "Lite"
 mod = "lmaster-lite"
@@ -40,15 +65,15 @@ mod = "lmaster-lite"
 name = "Classic"
 mod = "lmaster-classic"
 # The real names, grounds and kits change files the game keeps copies of.
-args = ["--copies", "--dat", "DAT"]
+args = ["--copies", "--dat", "{dat}"]
 
 [[edition]]
 name = "Full"
 mod = "lmaster-full"
 # The third tier rewrites archive entries and their PRELOAD copies.
-args = ["--copies", "--dat", "DAT"]
+args = ["--copies", "--dat", "{dat}"]
 
 [[edition]]
 name = "Max"
 mod = "lmaster-max"
-args = ["--copies", "--dat", "DAT"]
+args = ["--copies", "--dat", "{dat}"]

@@ -10,7 +10,7 @@ For the maintainer. Players want the [README](../README.md).
 | File | Holds |
 |---|---|
 | `VERSION` | the release's version, one line |
-| `release.toml` | the LMAST-Reverse and LMAST-Realism commits to build from, the vanilla disc's hashes, and the editions with their `patch_disc.py --mod` groups |
+| `release.toml` | the LMAST-Reverse and LMAST-Realism commits to build from, the two vanilla discs' hashes (PAL and Japanese, `[[disc]]`), and the editions with their `patch_disc.py --mod` groups |
 | `CHANGELOG.md` | what each release changes, in players' words ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)) |
 | `TESTING.md` | what each edition still needs tested in PCSX2, for the current version |
 | `LEGENDS.md` | the player editor's 100 legends and how to make one, for players |
@@ -78,23 +78,35 @@ CHANGELOG section and a line in the README's saves section.
    that have it (the switch-level table in `LMASTER_MOD.md` says which).
 5. **Update the README**: the version (it appears in file names
    throughout), any step that changes, and each edition's PCSX2 CRC in the
-   widescreen table and "Things to know". The CRCs change whenever an
+   widescreen table and "Things to know". The first release with the
+   Japanese editions also needs the README to cover that disc: which disc
+   it is (Redump 30266), its four patches, and that it has no widescreen
+   patch. The CRCs change whenever an
    edition changes the game's program; take them from `HASHES.txt` after
    a first build, then build again.
 6. **Build:**
 
    ```bash
-   python tools/build_release.py "<path to the Redump .iso>"
+   python tools/build_release.py "<PAL Redump .iso>" "<Japanese Redump .iso>"
    ```
+
+   One image per `[[disc]]` of `release.toml`, in its order: the PAL
+   disc, then the Japanese one. Every edition is built for each, so a
+   release has eight patches; the Japanese ones carry `Japan` in their
+   names (`LMASTER-Mod-<version>-Japan-Full.xdelta`), and their
+   editions build with `--dat DAT_JP` (each disc's `dat`).
 
    The title banner, `modern-font` and `modern-badges` draw with Roboto
    Condensed, which `patch_disc.py` finds in this repo's `fonts` folder
-   (Apache License 2.0, with its licence beside it), and `nexxus-sponsors`
+   (Apache License 2.0, with its licence beside it). On the Japanese disc
+   `modern-font` also draws the kana and kanji with Noto Sans JP
+   (`NotoSansJP[wght].ttf`), which it finds among the system's fonts
+   (Windows: the installed fonts), so install it before a build. `nexxus-sponsors`
    takes its pictures from this repo's `logos` folder. The build refuses
    to run an edition that leaves any of them out, and passes `VERSION` on
    as the banner's version.
 
-   It refuses to build if the disc isn't the Redump dump, LMAST-Reverse
+   It refuses to build if either disc isn't its Redump dump, LMAST-Reverse
    isn't at the pinned commit or has uncommitted changes, `VERSION` isn't
    a valid semantic version, `CHANGELOG.md` has no section for it,
    `TESTING.md` names another version or commit, or an edition includes
@@ -105,11 +117,13 @@ CHANGELOG section and a line in the README's saves section.
    testing in PCSX2. The log is `build/build.log`.
 
    Each edition also gets `manifest-<edition>.json` in the release
-   folder, made by LMAST-Reverse's `SRC/manifest.py` with no date, so
+   folder (`manifest-japan-<edition>.json` for the Japanese disc), made by LMAST-Reverse's `SRC/manifest.py` with no date, so
    building the release again gives the same file: the switches the
    edition turns on, the seed, the tools commit, every write of the
    build with the switch that made it, the patch's SHA-256, the disc it
-   applies to and the executable's PCSX2 CRC. The build checks each
+   applies to and the executable's PCSX2 CRC. Only the PAL editions get a
+   widescreen patch: LMAST-Reverse's `PNACH/` has none for the Japanese
+   disc. The build checks each
    against the edition in `release.toml` and the pinned commit, checks
    that every write names its switch, puts the `manifest.py changes`
    report into `build/build.log`, and refuses to run if the pinned
@@ -117,7 +131,8 @@ CHANGELOG section and a line in the README's saves section.
    LMAST-Reverse `0808c3c`). `python SRC/manifest.py show <file>` in
    LMAST-Reverse prints what an edition changes from the retail game, and
    `changes <file>` what each switch wrote.
-7. **Test** every edition in PCSX2: boot, start a career, save, load.
+7. **Test** every edition in PCSX2, on both discs: boot, start a career,
+   save, load.
 8. **Commit and tag:**
 
    ```bash

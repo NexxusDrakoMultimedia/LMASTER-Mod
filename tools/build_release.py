@@ -1,19 +1,24 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Nexxus Drako Multimedia
-"""Build an LMASTER Mod release: one xdelta patch per edition, checked,
-hashed and zipped with the player docs.
+"""Build an LMASTER Mod release: one xdelta patch per edition and disc,
+checked, hashed and zipped with the player docs.
 
-For each edition in release.toml it runs LMAST-Reverse's patch_disc.py on
-the vanilla Redump image, makes a VCDIFF (xdelta3-format) patch with
-vcdiff.py, applies that patch again to a scratch image and checks the
-result matches the built disc byte for byte (by SHA-1), then records the
+release.toml names the discs (the PAL release and the Japanese release,
+each a Redump image) and the editions. For each disc and each edition it
+runs LMAST-Reverse's patch_disc.py on the vanilla image, makes a VCDIFF
+(xdelta3-format) patch with vcdiff.py, applies that patch again to a
+scratch image and checks the result matches the built disc byte for byte (by SHA-1), then records the
 patched disc's hashes. If xdelta3 is on PATH, the patch is also applied
 with it, so a release is known to work in the patchers players use.
 
-It also writes LMAST-Reverse's widescreen patch for each edition under the
-edition's own PCSX2 CRC, after checking that none of the patch's writes is
-at or next to a byte the edition changed in SLES_541.51, and a build
-manifest for each edition (LMAST-Reverse's SRC/manifest.py): the switches
+For a disc with `widescreen = true` (PAL; LMAST-Reverse's PNACH/ has no
+patch for the Japanese release) it also writes LMAST-Reverse's widescreen
+patch for each edition under the edition's own PCSX2 CRC, after checking
+that none of the patch's writes is at or next to a byte the edition
+changed in SLES_541.51.
+
+For every edition of every disc it writes a build manifest
+(LMAST-Reverse's SRC/manifest.py): the switches
 the edition turns on, the seed, the tools commit, every write of the build
 with the switch that made it, the patch's SHA-256, the disc it applies to
 and the executable's PCSX2 CRC, with no date so that building the release
@@ -23,16 +28,18 @@ the one the build found, and every write must name its switch; its
 `manifest.py changes` report goes into build/build.log.
 
 Usage (from this repo's root):
-    python tools/build_release.py <vanilla.iso> [--keep-isos] [--allow-dirty]
+    python tools/build_release.py <pal.iso> <japan.iso> [--keep-isos] [--allow-dirty]
+One image per [[disc]] of release.toml, in its order.
 
 Writes build/ (scratch, git-ignored) and dist/ (git-ignored):
     dist/LMASTER-Mod-<version>/            the folder players get
-        LMASTER-Mod-<version>-Full.xdelta
-        LMASTER-Mod-<version>-Lite.xdelta
-        widescreen/SLES-54151_<CRC>.pnach   one per edition, comments stripped
-        manifest-<edition>.json             one per edition, see SRC/manifest.py
+        LMASTER-Mod-<version>-Full.xdelta         PAL, one per edition
+        LMASTER-Mod-<version>-Japan-Full.xdelta   the Japanese release, one per edition
+        widescreen/SLES-54151_<CRC>.pnach   one per PAL edition, comments stripped
+        manifest-<edition>.json             one per PAL edition, see SRC/manifest.py
+        manifest-japan-<edition>.json       one per Japanese edition
         README.md  CHANGELOG.md  TESTING.md  LEGENDS.md  LICENSE
-        HASHES.txt   the disc players need, and what each patch makes
+        HASHES.txt   the discs players need, and what each patch makes
         SHA256SUMS   sha256sum -c format, for the files in the folder
     dist/LMASTER-Mod-<version>.zip         that folder, zipped
     dist/LMASTER-Mod-<version>.zip.sha256
@@ -120,6 +127,13 @@ def load_config():
         bad = set(ed["mod"].split(",")) & set(TEST_SWITCHES)
         if bad:
             fail("edition %s includes test-only switch %s" % (ed["name"], ", ".join(bad)))
+    discs = cfg.get("disc") or []
+    if not discs:
+        fail("release.toml names no [[disc]]")
+    for key in ("id", "label"):
+        values = [d[key] for d in discs]
+        if len(set(values)) != len(values):
+            fail("two [[disc]] tables share the %s %r" % (key, values))
     return cfg, version
 
 
@@ -171,14 +185,13 @@ def check_realism(cfg, repo, allow_dirty):
     return head
 
 
-def check_vanilla(path, cfg):
-    print("Checking the vanilla disc %s" % path)
-    want = cfg["vanilla"]
-    got = hashes(path, "the vanilla disc")
+def check_vanilla(path, disc):
+    print("Checking the vanilla %s disc %s" % (disc["title"], path))
+    got = hashes(path, "the vanilla %s disc" % disc["title"])
     for key in ("size", "crc32", "md5", "sha1"):
-        if got[key] != want[key]:
-            fail("vanilla disc %s is %s, Redump's is %s: not the Redump dump (%s)"
-                 % (key, got[key], want[key], want["redump"]))
+        if got[key] != disc[key]:
+            fail("vanilla %s disc %s is %s, Redump's is %s: not the Redump dump (%s)"
+                 % (disc["title"], key, got[key], disc[key], disc["redump"]))
     return got
 
 
@@ -268,12 +281,20 @@ def write_widescreen(vanilla_exe, iso, crc, repo, out_dir):
         name, len(writes), len(changed))
 
 
-def make_manifest(ed, version, repo, build, out_dir, tag, patch, patch_disc_out, source, crc, log):
-    """Write manifest-<edition>.json beside the edition's patch with LMAST-Reverse's
+def disc_tag(disc, ed):
+    """The edition's name with the disc's label, as file names carry it:
+    "Full" for PAL, "Japan-Full" for the Japanese release."""
+    return "-".join(p for p in (disc["label"], ed["name"]) if p)
+
+
+def make_manifest(ed, disc, version, repo, build, out_dir, tag, patch, patch_disc_out, source,
+                  crc, log):
+    """Write manifest-<edition>.json (manifest-japan-<edition>.json for the
+    Japanese release) beside the edition's patch with LMAST-Reverse's
     manifest.py, then check it: it must hold exactly the edition's `mod` (and
     `--version`), name the pinned commit unless `source["commit"]` is None
     (--allow-dirty), and carry the executable CRC the build found."""
-    path = os.path.join(out_dir, "manifest-%s.json" % ed["name"].lower())
+    path = os.path.join(out_dir, "manifest-%s.json" % disc_tag(disc, ed).lower())
     # manifest.py reads the executable's CRC from patch_disc.py's own output.
     log_path = os.path.join(build, tag + ".patch_disc.txt")
     with open(log_path, "w", encoding="utf-8") as f:
@@ -289,27 +310,30 @@ def make_manifest(ed, version, repo, build, out_dir, tag, patch, patch_disc_out,
     os.remove(log_path)
     with open(path, encoding="utf-8") as f:
         m = json.load(f)
+    name = disc_tag(disc, ed)
     got = m.get("executable_crc")
     if got != crc:
-        fail("%s's manifest names executable CRC %s, the build found %s" % (ed["name"], got, crc))
+        fail("%s's manifest names executable CRC %s, the build found %s" % (name, got, crc))
     # The writes let a bug report's manifest say which switch touched a file
     # (manifest.py changes); every one must be there and credited to a switch.
     writes = m.get("writes") or []
     if not writes:
-        fail("%s's manifest lists no writes" % ed["name"])
+        fail("%s's manifest lists no writes" % name)
     if any(not w.get("switch") for w in writes):
-        fail("%s's manifest has writes with no switch" % ed["name"])
+        fail("%s's manifest has writes with no switch" % name)
     run([py, "SRC/manifest.py", "changes", path], repo, log)   # into build.log
     return len(writes)
 
 
-def build_edition(ed, version, vanilla, vanilla_exe, repo, build, out_dir, keep, log, source):
-    tag = "%s-%s-%s" % (PROJECT, version, ed["name"])
+def build_edition(ed, disc, version, vanilla, vanilla_exe, repo, build, out_dir, keep, log, source):
+    name = disc_tag(disc, ed)
+    tag = "%s-%s-%s" % (PROJECT, version, name)
     iso = os.path.join(build, tag + ".iso")
     patch = os.path.join(out_dir, tag + ".xdelta")
     check = os.path.join(build, tag + ".check.iso")
-    args = ed.get("args", [])
-    print("\n== %s (--mod %s) ==" % (ed["name"], " ".join([ed["mod"]] + args)))
+    args = [a.replace("{dat}", disc["dat"]) for a in ed.get("args", [])]
+    print("\n== %s, %s disc (--mod %s) ==" % (ed["name"], disc["title"],
+                                              " ".join([ed["mod"]] + args)))
     py = sys.executable
     # --version is what the title banner shows; without it the banner would
     # name no version.
@@ -317,19 +341,24 @@ def build_edition(ed, version, vanilla, vanilla_exe, repo, build, out_dir, keep,
                "--version", version] + args, repo, log)
     out_log = out
     if "realism skipped" in out:
-        fail("%s left LMAST-Realism's pictures out" % ed["name"])
+        fail("%s left LMAST-Realism's pictures out" % name)
     # modern-font, title-banner and modern-badges draw with Roboto Condensed, which
-    # patch_disc.py finds in this repo's fonts folder or the system's fonts, and
-    # nexxus-sponsors needs this repo's logos folder; an edition without them would
-    # leave the switch out, with only a note.
+    # patch_disc.py finds in this repo's fonts folder or the system's fonts (on the
+    # Japanese release modern-font also draws the kana and kanji with Noto Sans JP,
+    # found in the same places), and nexxus-sponsors needs this repo's logos folder;
+    # an edition without them would leave the switch out, with only a note.
+    fonts = "Roboto Condensed (RobotoCondensed[wght].ttf)"
+    if disc["id"] == "japan":
+        fonts += " and Noto Sans JP (NotoSansJP[wght].ttf)"
     for switch in ("modern-font", "title-banner", "modern-badges"):
         if "%s skipped" % switch in out:
-            fail("%s left %s out: install Roboto Condensed (RobotoCondensed[wght].ttf)"
-                 % (ed["name"], switch))
+            fail("%s left %s out: install %s" % (name, switch, fonts))
     if "nexxus-sponsors skipped" in out:
         fail("%s left nexxus-sponsors out: LMAST-Reverse found no logos (this repo's logos "
-             "folder, beside it)" % ed["name"])
+             "folder, beside it)" % name)
     crc = re.search(r"PCSX2 CRC of the executable ([0-9A-F]{8})", out)
+    if not crc and not disc["widescreen"]:
+        fail("%s: patch_disc.py printed no PCSX2 CRC for the executable" % name)
     built = hashes(iso, tag + ".iso")
     run([py, "SRC/vcdiff.py", "make", vanilla, iso, patch], repo, log)
     out = run([py, "SRC/vcdiff.py", "apply", vanilla, patch, check], repo, log)
@@ -339,34 +368,39 @@ def build_edition(ed, version, vanilla, vanilla_exe, repo, build, out_dir, keep,
     print("  patch re-applied: result matches the built disc")
     x3 = xdelta3_check(vanilla, patch, built["sha1"], check, log)
     pcsx2_crc = crc.group(1) if crc else VANILLA_CRC
-    n = make_manifest(ed, version, repo, build, out_dir, tag, patch, out_log, source,
+    n = make_manifest(ed, disc, version, repo, build, out_dir, tag, patch, out_log, source,
                       crc.group(1) if crc else None, log)
-    print("  manifest-%s.json made and checked (%d writes)" % (ed["name"].lower(), n))
-    ws = write_widescreen(vanilla_exe, iso, pcsx2_crc, repo, out_dir)
-    print("  " + ws)
+    print("  manifest-%s.json made and checked (%d writes)" % (name.lower(), n))
+    if disc["widescreen"]:
+        ws = write_widescreen(vanilla_exe, iso, pcsx2_crc, repo, out_dir)
+    else:
+        ws = "none (LMAST-Reverse has no widescreen patch for the %s disc)" % disc["title"]
+    print("  " + ws if disc["widescreen"] else "  widescreen " + ws)
     if not keep:
         os.remove(iso)
-    return {"edition": ed, "patch": patch, "result": built, "xdelta3": x3,
+    return {"edition": ed, "disc": disc, "patch": patch, "result": built, "xdelta3": x3,
             "pcsx2_crc": pcsx2_crc, "widescreen": ws}
 
 
-def write_hashes(path, version, vanilla, results, head, realism, cfg):
-    v = cfg["vanilla"]
+def write_hashes(path, version, vanillas, results, head, realism, cfg):
+    """`vanillas` holds each disc's hashes, in release.toml's order."""
     lines = ["LMASTER Mod %s" % version, "",
              "Built from LMAST-Reverse commit %s" % head,
              "(%s/commit/%s)" % (cfg["source"]["upstream"], head)]
     if realism:
         lines += ["with LMAST-Realism commit %s" % realism,
                   "(%s/commit/%s)" % (cfg["realism"]["upstream"], realism)]
-    lines += ["",
-             "THE DISC YOU NEED (before patching)",
-             "  %s" % v["name"], "  Redump: %s" % v["redump"]]
-    lines += ["  %-8s %s" % (k, vanilla[k] if k != "size" else "{:,} bytes".format(vanilla[k]))
-              for k in ("size", "crc32", "md5", "sha1")]
+    lines += ["", "THE DISCS YOU NEED (before patching): the one your patch is for"]
+    for disc, vanilla in zip(cfg["disc"], vanillas):
+        lines += ["", "  %s disc: %s" % (disc["title"], disc["name"]),
+                  "  Redump: %s" % disc["redump"]]
+        lines += ["  %-8s %s" % (k, vanilla[k] if k != "size" else "{:,} bytes".format(vanilla[k]))
+                  for k in ("size", "crc32", "md5", "sha1")]
     for r in results:
         res = r["result"]
-        lines += ["", "%s EDITION: what %s makes" % (r["edition"]["name"].upper(),
-                                                     os.path.basename(r["patch"]))]
+        lines += ["", "%s EDITION, %s DISC: what %s makes" % (
+            r["edition"]["name"].upper(), r["disc"]["title"].upper(),
+            os.path.basename(r["patch"]))]
         lines += ["  %-8s %s" % (k, res[k] if k != "size" else "{:,} bytes".format(res[k]))
                   for k in ("size", "crc32", "md5", "sha1")]
         lines.append("  PCSX2 CRC %s" % r["pcsx2_crc"])
@@ -405,17 +439,24 @@ def zip_folder(folder):
 def main(argv):
     args = [a for a in argv[1:] if not a.startswith("--")]
     flags = {a for a in argv[1:] if a.startswith("--")}
-    if len(args) != 1 or flags - {"--keep-isos", "--allow-dirty"}:
+    if not args or flags - {"--keep-isos", "--allow-dirty"}:
         print(__doc__)
         return 2
-    vanilla_path = os.path.abspath(args[0])
     cfg, version = load_config()
+    discs = cfg["disc"]
+    if len(args) != len(discs):
+        fail("release.toml names %d discs (%s): give one image for each, in that order"
+             % (len(discs), ", ".join(d["title"] for d in discs)))
+    vanilla_paths = [os.path.abspath(a) for a in args]
     check_changelog(version)
     check_testing(version, cfg)
     repo, head = check_source(cfg, "--allow-dirty" in flags)
     realism = check_realism(cfg, repo, "--allow-dirty" in flags)
-    vanilla = check_vanilla(vanilla_path, cfg)
-    vanilla_exe = executable(vanilla_path, repo)
+    vanillas = [check_vanilla(p, d) for p, d in zip(vanilla_paths, discs)]
+    # Only a disc with a widescreen patch needs its executable, to check the
+    # patch against the bytes each edition changes.
+    vanilla_exes = [executable(p, repo) if d["widescreen"] else None
+                    for p, d in zip(vanilla_paths, discs)]
     manifest_py = os.path.join(repo, "SRC", "manifest.py")
     if not os.path.isfile(manifest_py):
         fail("LMAST-Reverse at the pinned commit has no SRC/manifest.py (release manifests)")
@@ -426,9 +467,9 @@ def main(argv):
                  "(each write's switch); pin 0808c3c or later")
     # What manifest.py records and checks: the disc, and the pinned commit (not with
     # --allow-dirty, which builds from tools manifest.py marks as uncommitted).
-    redump = cfg["vanilla"]["redump"].rstrip("/").rsplit("/", 1)[-1]
-    source = {"sha1": vanilla["sha1"], "redump": redump,
-              "commit": None if "--allow-dirty" in flags else head}
+    sources = [{"sha1": v["sha1"], "redump": d["redump"].rstrip("/").rsplit("/", 1)[-1],
+                "commit": None if "--allow-dirty" in flags else head}
+               for d, v in zip(discs, vanillas)]
 
     build = os.path.join(ROOT, "build")
     out_dir = os.path.join(ROOT, "dist", "%s-%s" % (PROJECT, version))
@@ -441,11 +482,14 @@ def main(argv):
     with open(os.path.join(build, "build.log"), "w", encoding="utf-8") as log:
         log.write("LMASTER Mod %s from LMAST-Reverse %s%s\n\n"
                   % (version, head, ", LMAST-Realism %s" % realism if realism else ""))
-        results = [build_edition(ed, version, vanilla_path, vanilla_exe, repo, build, out_dir,
-                                 "--keep-isos" in flags, log, source) for ed in cfg["edition"]]
+        results = [build_edition(ed, disc, version, path, exe, repo, build, out_dir,
+                                 "--keep-isos" in flags, log, source)
+                   for disc, path, exe, source in zip(discs, vanilla_paths, vanilla_exes, sources)
+                   for ed in cfg["edition"]]
     for name in PLAYER_DOCS:
         shutil.copy2(os.path.join(ROOT, name), out_dir)
-    write_hashes(os.path.join(out_dir, "HASHES.txt"), version, vanilla, results, head, realism, cfg)
+    write_hashes(os.path.join(out_dir, "HASHES.txt"), version, vanillas, results, head, realism,
+                 cfg)
     write_sha256sums(out_dir)
     zpath = zip_folder(out_dir)
     print("\nDone in %.0f min: %s" % ((time.time() - start) / 60, os.path.relpath(zpath, ROOT)))
