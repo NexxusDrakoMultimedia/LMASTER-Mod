@@ -82,12 +82,12 @@ CHANGELOG section and a line in the README's saves section.
    that have it (the switch-level table in `LMASTER_MOD.md` says which).
 5. **Update the README**: the version (it appears in file names
    throughout), any step that changes, and each edition's PCSX2 CRC in the
-   widescreen table and "Things to know". The first release with the
-   Japanese editions also needs the README to cover that disc: which disc
-   it is (Redump 30266), its four patches, and that it has no widescreen
-   patch. The CRCs change whenever an
-   edition changes the game's program; take them from `HASHES.txt` after
-   a first build, then build again.
+   widescreen table and "Things to know", and the Japanese editions' in
+   "The Japanese release". The first release with the Japanese editions
+   also removes that section's "New in the next version" note, and the
+   same words in `TESTING.md`'s Japanese section. The CRCs change
+   whenever an edition changes the game's program; take them from
+   `HASHES.txt` after a first build, then build again.
 6. **Build:**
 
    ```bash

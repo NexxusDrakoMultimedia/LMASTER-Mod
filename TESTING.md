@@ -48,8 +48,9 @@ what the four editions players download still need.
    Check:      (the check's name from TESTING.md)
    Edition:    Lite / Classic / Full / Max
    Version:    0.8.0
+   Disc:       European / Japanese
    Date:       YYYY-MM-DD
-   Language:   English / French / German / Italian / Spanish
+   Language:   English / French / German / Italian / Spanish / Japanese
    What I did:
    What I saw:
    Screenshots or save state:
@@ -336,6 +337,71 @@ separate memory card, and back it up first.
       it: say your club's place in All Clubs Ranking after its first
       season, and a save state from before and after the season's end
       if you can.
+
+## The Japanese release
+
+New in the next version: patches for the Japanese release, *Pro Soccer
+Club o Tsukurou! Europe Championship* (see the README's [Japanese
+release](README.md#the-japanese-release)). Each edition makes the same
+changes there as on the European disc, so every check above applies to
+it too. Only one has been tried in the game on the Japanese disc so far:
+Full's third tier boots, starts a career, reaches the opening playoffs
+with the same teams as on the European disc, and saves and loads
+(Nexxus's report, 2026-11-12). The checks below are for the Japanese
+disc only. They come from LMAST-Reverse at commit
+[`93757d8`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/93757d8/TESTING.md#the-japanese-release).
+You don't need to read Japanese for any of them except the last.
+
+- [ ] *Season.* **A career past the opening playoffs (Max).** Start a
+      career, play through the playoffs into the first season and a few
+      weeks of it, then save and load. Report anything that freezes,
+      garbles or looks wrong, with a save state if you can.
+- [ ] *Short.* **The title banner (every edition).** On the title
+      screen: "LMASTER MOD" over the version and edition, in a navy and
+      gold box in the sky at the top left, readable, with the logo, the
+      menu and the stadium as before. Say whether the box moves or
+      flashes during the opening zoom, and whether its colours look
+      right.
+- [ ] *Short.* **The intro screens and the credits (every edition).**
+      The screens before the title should name the LMASTER Mod, in
+      English, with the original SEGA logo screen kept. The credits roll
+      after an ending should list LMAST-Reverse's contributors after the
+      original credits.
+- [ ] *Short.* **The modern font (Classic, Full and Max).** Look at the
+      title menu, a few menus of a career and a match: the kana and kanji
+      in the new, thinner face, the letters and numbers in Roboto
+      Condensed, nothing cut off at the edge and no stray dots beside the
+      letters. Say if a sign looks wrong (the euro and pound signs, the
+      voiced half-width katakana).
+- [ ] *Short.* **The real names in katakana (Classic, Full and Max).**
+      Look at the club names in the league table, the schedule and your
+      own club, a ground's name and the competitions' names: the new
+      names should show and fit, with no garbling or cut-off text.
+- [ ] *Short.* **Realism's pictures (Classic, Full and Max).** The club
+      crests (the club ranking, the squad screen), the match pictures and
+      a ground's facilities screen should be Realism's, with no
+      half-transparent logos or garbling.
+- [ ] *Season.* **Club and kit eras (Classic, Full and Max).** A computer
+      club's manager should differ from the original game's (a new name,
+      and tactics in its squad screen or the match). In a match, a
+      computer club's kit should show a sponsor and a kit maker's logo on
+      the shirt; a blank sponsor is worth reporting. After a season or so,
+      clubs should change to new kits.
+- [ ] *Season.* **The third tier at a season's end (Full and Max).**
+      Play a season to its end: one club should move each way between
+      the second division and the hidden third tier, as on the European
+      disc, and the third tier itself should stay hidden.
+- [ ] *Season.* **The Easter egg (Full and Max).** Over a few turns on
+      the Sponsor screen, Nexxus Drako Gaming should now and then be
+      among the offers, with its logo and its name in Latin letters.
+      Signed as main sponsor, its logo should show on the kit and on
+      your ground's boards in a home match, with no other board changed.
+- [ ] *Short.* **For readers of Japanese: the new text.** The katakana
+      real names and the third tier's rules text were written by Claude,
+      and nobody on the project reads Japanese. Read them for spelling,
+      grammar, tone and fit, and say what to change. The rules text is
+      listed in LMAST-Reverse's
+      [`TESTING.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/93757d8/TESTING.md#the-third-tiers-rules-text-in-japanese-in-need-of-a-checker).
 
 ## Match bugs from the original game
 

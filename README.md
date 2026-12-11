@@ -69,8 +69,9 @@ career moves between them and the original disc either way.
 
 ## What you need
 
-1. **Your own copy of the game** as a disc image (`.iso`). The European
-   release only: *Let's Make a Soccer Team!*, SLES-54151. This mod
+1. **Your own copy of the game** as a disc image (`.iso`): the European
+   release, *Let's Make a Soccer Team!*, SLES-54151, or the Japanese
+   release (see [The Japanese release](#the-japanese-release)). This mod
    contains no game files. You must make the disc image from a game you
    own.
 2. **The PCSX2 emulator** ([pcsx2.net](https://pcsx2.net)). The mod is
@@ -99,7 +100,8 @@ How to check on Windows: right-click an empty spot in the folder that
 holds your `.iso`, choose **Open in Terminal**, and type
 `Get-FileHash -Algorithm MD5 *.iso`. Or use any hashing program (if you
 have 7-Zip, right-click the file and choose **CRC SHA**). These values
-are also in `HASHES.txt`.
+are also in `HASHES.txt`. The Japanese release's values are in [The
+Japanese release](#the-japanese-release).
 
 **Is your image a `.cso`, `.zso` or `.chd`?** Those are compressed and
 can't be patched. Turn it back into an `.iso` first (for a CHD: `chdman
@@ -117,7 +119,8 @@ it for future versions of the mod.
 2. **Original file:** choose your `.iso`.
 3. **XDelta patch:** choose `LMASTER-Mod-0.8.0-Lite.xdelta`,
    `LMASTER-Mod-0.8.0-Classic.xdelta`, `LMASTER-Mod-0.8.0-Full.xdelta`
-   or `LMASTER-Mod-0.8.0-Max.xdelta`.
+   or `LMASTER-Mod-0.8.0-Max.xdelta`. For the Japanese release, choose
+   the file of the same edition in the `Japan` folder.
 4. Click the cog icon and **untick "Backup original file"** if you
    already made a copy (it saves several GB). Click **Apply patch**.
 5. Wait. The disc is big, so this can take a minute or two. Delta
@@ -230,13 +233,64 @@ edition's new name; that patch only works on the original disc.
   use the Realism pack in PCSX2 as before. Lite has none of Realism's
   pictures.
 
+## The Japanese release
+
+> **New in the next version.** 0.8.0 has patches for the European disc
+> only.
+
+LMASTER also patches the Japanese release, *Pro Soccer Club o
+Tsukurou! Europe Championship* (SLPM-66316). Its four patches are in
+the `Japan` folder of the zip, one for each edition, named like
+`LMASTER-Mod-<version>-Japan-Full.xdelta`. Each edition makes the same
+changes as on the European disc. Patch and play just as in Steps 1 to
+3, with the Japanese disc image and these values.
+
+**The disc image** is the one listed by
+[Redump](https://redump.info/disc/30266/) (SLPM-66316, version 1.05).
+It must be **3,772,416,000 bytes**, and its fingerprint must match one
+of these:
+
+| Fingerprint | Value |
+|---|---|
+| CRC-32 | `c36152a8` |
+| MD5 | `3eb68601f49da3f915a0634836d2e68f` |
+| SHA-1 | `b3a2636b406a93740fe9f5917453e01381298d7e` |
+
+**What's different on the Japanese disc:**
+
+- The game is in Japanese. In Classic, Full and Max the clubs, nations,
+  competitions and grounds get their real names in katakana, and in
+  Full and Max the third tier's rules are written in Japanese. Claude
+  wrote both, and nobody on the project reads Japanese, so they're
+  unchecked. If you read Japanese, please tell us what's wrong
+  ([TESTING.md](TESTING.md#the-japanese-release)).
+- The modern font draws the kana and kanji in Noto Sans JP, and the
+  letters and numbers in Roboto Condensed.
+- LMASTER's own screens (the intro, the title banner and the credits)
+  are in English.
+- **There is no widescreen patch** for the Japanese disc.
+- The Japanese game has no *Virtua Pro Football* import. It already
+  offers its player editor at the start of a year, in every edition.
+- Saves work as on the European disc. Lite and Classic use the original
+  Japanese game's saves. Full and Max each have their own save slots,
+  and each needs a new career.
+- PCSX2 sees each patched disc as a different game. Lite's code is
+  `7D5DFE9E`, Classic's `F9607D30`, Full's `278696F3` and Max's
+  `70C6B5A9` (also in `HASHES.txt`).
+
+Only Full's third tier has been tried in the game on the Japanese disc
+so far: a career starts, reaches the opening playoffs, saves and loads.
+Every other change on it is checked with tools only, so treat all of it
+as *(needs extra testing)*.
+
 ## Reporting a problem
 
 Found a bug, a crash, or something that doesn't look right? Please
 [open an issue](https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/issues)
 and tell us:
 
-- which edition (Lite, Classic, Full or Max) and version (0.8.0),
+- which edition (Lite, Classic, Full or Max), version (0.8.0) and disc
+  (European or Japanese),
 - what you were doing, and what happened,
 - a screenshot if you can,
 - if you built your own disc with LMAST-Reverse's mod editor rather
@@ -265,6 +319,8 @@ and what to look for.
   contains none of the game's files.
 - Widescreen patch from LMAST-Reverse.
 - Disc fingerprints from [Redump](https://redump.info/).
+- On the Japanese disc, the kana and kanji are drawn with Noto Sans JP
+  ([SIL Open Font License 1.1](https://openfontlicense.org/)).
 
 See [CREDITS.md](CREDITS.md) for more.
 
