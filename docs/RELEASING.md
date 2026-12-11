@@ -33,7 +33,7 @@ Patches go on the GitHub release.
 | MAJOR | saves from the last version no longer work, or an edition's save folders change | 1.0.0 → 2.0.0 |
 | MINOR | new fixes, restorations or gameplay changes; old saves still load | 0.1.0 → 0.2.0 |
 | PATCH | a correction to an existing change, nothing new | 0.1.0 → 0.1.1 |
-| `-beta.N` | a testing build before that version is final; bump N for each new test build | 0.1.0-beta.1 → 0.1.0-beta.2 → 0.1.0 |
+| `-beta.N` | 0.1.0 only (see below): a testing build before that version was final, N bumped for each new test build | 0.1.0-beta.1 → 0.1.0-beta.2 → 0.1.0 |
 
 While the major number is 0 the mod is still in testing, and any
 release may change things. 1.0.0 is the first release you'd call
@@ -44,10 +44,14 @@ Japanese release (SLPM-66316) too (Nexxus's choice, 2026-11-01; the
 work is in LMAST-Reverse's `TODO.md` section 8). Until then a change that would be MAJOR (a save break, new
 save folders) bumps MINOR instead: 0.1.0 → 0.2.0, never 1.0.0. Git tags are the version with a `v`: `v0.1.0-beta.1`.
 
-Until a version is final, each new test build of it only bumps the
-`-beta.N` number, whatever it adds or breaks: semver treats pre-releases
-as unstable. So 0.1.0-beta.3 can follow beta.2 even with new features
-and a save break. A save break still gets a warning at the top of its
+`-beta.N` versions were used only up to 0.1.0 (0.1.0-beta.1 to
+beta.3). Since then every release is treated as unstable, as any 0.x
+version is, so there are no `-beta` versions: test builds of the next
+version are shared privately and aren't tagged or published, and only
+the final build gets the version's tag and GitHub release. While betas
+were used, each new test build only bumped the `-beta.N` number,
+whatever it added or broke, so 0.1.0-beta.3 followed beta.2 with new
+features and a save break. A save break gets a warning at the top of its
 CHANGELOG section and a line in the README's saves section.
 
 ## Making a release
