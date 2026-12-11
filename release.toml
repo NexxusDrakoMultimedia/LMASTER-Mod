@@ -9,7 +9,7 @@
 # to this repo's root, and the commit a release must be built from. Bump
 # the commit when a new release picks up newer LMAST-Reverse code.
 lmast_reverse = "../LMAST-Reverse"
-commit = "617c75039133e238900390fa60f8f27928daf4c5"
+commit = "cf4c73c00e216b44f0f959bd5c55e7d1d8d4e740"
 upstream = "https://github.com/NexxusDrakoMultimedia/LMAST-Reverse"
 
 [realism]

@@ -4,7 +4,8 @@
 # Changelog
 
 Every change the LMASTER Mod makes to *Let's Make a Soccer Team!*
-(PAL, SLES-54151), listed against the original game ("vanilla").
+(PAL, SLES-54151, and from 0.9.0 the Japanese release, SLPM-66316),
+listed against the original game ("vanilla").
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and version numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -20,14 +21,119 @@ Please tell us how it goes.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-12
+
+Built from LMAST-Reverse commit
+[`cf4c73c`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/commit/cf4c73c00e216b44f0f959bd5c55e7d1d8d4e740).
+How each change works, and how it was tested, is in that commit's
+[LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/cf4c73c00e216b44f0f959bd5c55e7d1d8d4e740/DOC/LMASTER_MOD.md).
+Classic, Full and Max's pictures are from LMAST-Realism commit
+[`0f8831b`](https://github.com/NexxusDrakoMultimedia/LMAST-Realism/commit/0f8831bf8e92cb8189676f4513a98947ac7b9233),
+the same as 0.8.0.
+
+**The Japanese release, and a harder Max.** Every edition now also
+comes as a patch for the Japanese disc. Max gets five new balance
+changes, and an off year now costs reputation, so a bad season can
+drag the next one down. Every edition gets new intro screens and the
+mod's own credits after an ending. Classic, Full and Max's PCSX2 codes
+(CRCs) change, so copy their new widescreen files (see the README);
+Lite's stays the same.
+
+**Your saves aren't guaranteed to work in this version.** Nobody has
+loaded a 0.8.0 career on 0.9.0 yet. Lite and Classic still hold only
+changes that keep a career's save as the original game has it. Back
+up your memory card before you load a save you care about, and until
+1.0.0 don't get too attached to an LMASTER career: a later version may
+not load it.
+
 ### Added
 
 - **The Japanese release.** Each edition (Lite, Classic, Full and Max) also
   comes as a patch for the Japanese disc, *Pro Soccer Club o Tsukurou! Europe
   Championship* (SLPM-66316, the Redump dump), in the release's `Japan` folder
   as `LMASTER-Mod-<version>-Japan-<edition>.xdelta`. There is no widescreen patch
-  for it. The real names in katakana are a preview, not yet checked by a
-  reader of Japanese. *(needs extra testing)*
+  for it, and no legends for imported players: the Japanese game has no
+  *Virtua Pro Football* import. The real names in katakana are a preview, not
+  yet checked by a reader of Japanese. *(needs extra testing)*
+
+### Added (Lite, Classic, Full and Max)
+
+- **New intro screens.** The four screens before the title name the
+  LMASTER Mod, with its logo, an Acknowledgement of Country and queer by
+  design with their flags, the disclaimer, the AI usage line and the
+  mod's credits. The SEGA, adidas and FIFPro lines of the original
+  screens stay. The new lines are in English in every language.
+- **The mod's credits after an ending.** When you win the 1st Division
+  or the Champions League, the credits roll goes on after SEGA's credits
+  with LMAST Reverse's contributors, special thanks and Nexxus Drako
+  Multimedia's Ko-fi supporters. *(needs extra testing: the lines were
+  seen through a test menu; a roll after a real ending not yet)*
+
+### Added (Classic, Full and Max)
+
+- **Legends for imported players** (European disc only). A *Virtua Pro
+  Football* player loaded in the player editor whose name, nation and
+  position match a legend's becomes that legend: he gets the legend's
+  abilities, height, weight and skills, and keeps his VPF name and
+  looks. The community chose how this works in a Discord poll.
+  *(needs extra testing)*
+
+### Added (Max)
+
+- **Sponsor offers follow your world ranking.** Once your club has a
+  world ranking position, it decides how big the companies offering to
+  sponsor you are, for main sponsors and sub-sponsors alike. The offer
+  list is also shuffled properly, so the same sponsors don't keep coming
+  back in the same order. *(needs extra testing)*
+- **Your world ranking opens doors.** Once your club is ranked, its
+  world position stands in for its reputation when your scouts search,
+  when a player decides whether to join you, for which players the
+  Transfer List shows, and for the top-club bonus of PR events (the top
+  105). A club high in the ranking can find stars before its reputation
+  catches up. *(needs extra testing)*
+- **Only the biggest clubs see the stars on the Transfer List.** The
+  best free agents, the stars out of contract in the news, now show for
+  the biggest clubs (world positions 1 to 83), and small clubs see fewer
+  good players than before. *(needs extra testing)*
+- **Promoted clubs hold on better.** The weakest clubs in the first
+  divisions of the six best-ranked nations keep a higher club rank, so a
+  promoted club is less likely to go straight back down. Your club and
+  the rival keep their own rank. *(needs extra testing)*
+- **Players can reach their full potential.** Your players can now grow
+  to their full ceiling instead of stopping at 87% of it, and a rapid
+  improvement can take them past it. To keep up, the top clubs play
+  stronger late in a career. *(needs extra testing)*
+
+### Changed (Classic, Full and Max)
+
+- **A forward's badge reads FW again**, as the game's text calls the
+  position everywhere. 0.8.0 drew a striker badge (ST) instead.
+- **The player editor in French, German, Italian and Spanish.** Its
+  labels no longer read "dummy" in those languages. The translations
+  are drafts, so tell us if one reads badly or runs past its box.
+  *(needs extra testing)*
+
+### Changed (Max)
+
+- **An off year costs reputation.** Reputation was already half as
+  quick to earn. Now every loss costs twice as much as before, each year
+  end takes some away, and the rival keeps its standing when yours
+  falls. *(needs extra testing: the slower gains are seen; the losses,
+  the year end and the rival not yet)*
+
+### Fixed (Lite, Classic, Full and Max)
+
+- **Leftover English in French, German, Italian and Spanish.** The
+  exhibition match and custom league and cup names, the German names
+  of the Golden Club Cup and the club world cups, and some Spanish
+  sponsor and PR messages are translated. Every text the mod adds is now
+  in all five languages, apart from the intro screens and the credits
+  roll's headings, which stay English. *(needs extra testing)*
+
+### Fixed (Classic, Full and Max)
+
+- **A shirt number 4 on its own sits in the middle of its badge.** It
+  sat right of centre in 0.8.0.
 
 ## [0.8.0] - 2026-12-08
 
@@ -847,7 +953,8 @@ The first testing release. Built from LMAST-Reverse commit
     TV offers. A small one brings less.
   - Merchandise stock costs more to make, so it earns smaller profits.
 
-[Unreleased]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.5.1...v0.6.0

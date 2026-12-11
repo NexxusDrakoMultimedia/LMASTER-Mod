@@ -8,13 +8,13 @@ edition. The tools prove each patch writes the right bytes, but not that
 the game does what we think with them. Anyone with the game and PCSX2
 can help, and no code is needed.
 
-This list is for **LMASTER Mod 0.8.0**, built from LMAST-Reverse commit
-[`617c750`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/commit/617c75039133e238900390fa60f8f27928daf4c5).
+This list is for **LMASTER Mod 0.9.0**, built from LMAST-Reverse commit
+[`cf4c73c`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/commit/cf4c73c00e216b44f0f959bd5c55e7d1d8d4e740).
 Its checks come from that commit's own
-[`TESTING.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/617c75039133e238900390fa60f8f27928daf4c5/TESTING.md)
-and [`TODO.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/617c75039133e238900390fa60f8f27928daf4c5/TODO.md),
+[`TESTING.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/cf4c73c00e216b44f0f959bd5c55e7d1d8d4e740/TESTING.md)
+and [`TODO.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/cf4c73c00e216b44f0f959bd5c55e7d1d8d4e740/TODO.md),
 and the status column of its
-[`LMASTER_MOD.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/617c75039133e238900390fa60f8f27928daf4c5/DOC/LMASTER_MOD.md#status).
+[`LMASTER_MOD.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/cf4c73c00e216b44f0f959bd5c55e7d1d8d4e740/DOC/LMASTER_MOD.md#status).
 The mod's code and its full test history live there; this file picks out
 what the four editions players download still need.
 
@@ -26,7 +26,7 @@ what the four editions players download still need.
    - *Season*: part of a season or more.
    - *Career*: several seasons.
 
-   The checks marked **New in 0.8.0** matter most: nobody has played
+   The checks marked **New in 0.9.0** matter most: nobody has played
    them yet.
 2. **Patch your disc** as the [README](README.md) shows. Use a separate
    memory card for testing, so a test can't touch a career you care
@@ -47,7 +47,7 @@ what the four editions players download still need.
    ```text
    Check:      (the check's name from TESTING.md)
    Edition:    Lite / Classic / Full / Max
-   Version:    0.8.0
+   Version:    0.9.0
    Disc:       European / Japanese
    Date:       YYYY-MM-DD
    Language:   English / French / German / Italian / Spanish / Japanese
@@ -64,32 +64,35 @@ name to use.
 
 ## All four editions (Lite, Classic, Full and Max)
 
-### New in 0.8.0
+### New in 0.9.0
 
-- [ ] *Short.* **Through balls for both sides.** Watch one match and
-      count the balls each club plays in behind the defence, in each
-      half. On the original disc one club in each half plays none (the
-      clubs swap at half-time); now both should.
-- [ ] *Short.* **Throw-ins stay in play.** At a throw-in near your own or
-      the computer's half, the player who receives it should no longer
-      dribble the ball straight out. Also say if wing play looks odd:
-      every dribble now stays 3 m inside the lines, so a player close to
-      a line can't run along it, and a run at the goal line stops a
-      little earlier. Say if a player freezes near the goal line.
-- [ ] *Short.* **The nearest team-mate chases an overhit pass.** When a
-      pass runs past its receiver, the team-mate closest to the ball
-      should go for it, not the receiver from the far side. Also watch
-      short passes, and two players near the same loose ball: say if
-      they swap back and forth.
-- [ ] *Short.* **Attack patterns.** Play a few matches against computer
-      clubs. Match setup should never hang, and say if a club seems to
-      repeat the same attacking move over and over.
-- [ ] *Short.* **Kit suppliers' fees in whole £20,000s.** On the Sponsor
-      screen, every kit supplier's fee should end in a whole £20,000
-      (€30,000 in euros). Main sponsors and sub-sponsors are seen.
+- [ ] *Career.* **The credits roll after a real ending.** Win the 1st
+      Division or the Champions League and watch the roll: after SEGA's
+      credits it should go on to "LMAST Reverse", the contributors,
+      "LMASTER Special Thanks" and the Ko-fi supporters, then end as
+      before. Say which language you played in. (The lines are seen
+      through a test menu.)
+- [ ] *Short.* **Leftover English in French, German, Italian and
+      Spanish.** In those languages, look at the exhibition match and the
+      custom league and cup names (Liga mit 4 Teams and so on), and in
+      German the Golden Club Cup and the club world cups. Say if any text
+      the mod adds still shows in English (the intro screens and the
+      credits roll's headings stay English).
 
 ### From earlier versions
 
+- [ ] *Short.* **Attack patterns.** Play a few matches against computer
+      clubs. Match setup should never hang, and say if a club seems to
+      repeat the same attacking move over and over. (One match was
+      watched.)
+- [ ] *Short.* **Kit suppliers' fees in whole £20,000s.** On the Sponsor
+      screen, every kit supplier's fee should end in a whole £20,000
+      (€30,000 in euros). Main sponsors and sub-sponsors are seen.
+- [ ] *Short.* **A youth candidate's second comment.** At the youth
+      academy, a candidate's second line should speak of his charisma,
+      and agree with the first. Say which language you played in: one
+      German line was wrong in the original game, so German is the most
+      useful.
 - [ ] *Short.* **Computer clubs no longer tire all season.** Load a
       career save from spring (March to June), or play one to spring.
       Open a few computer clubs' players' details (from the Information
@@ -146,10 +149,10 @@ happens to show:
 
 ## Lite and Classic: your saves
 
-### New in 0.8.0
+### From earlier versions
 
-These matter most for Classic, which nobody has played yet. Use a
-separate memory card, and back it up first.
+These matter most for Classic, whose saves nobody has tried on the
+original disc yet. Use a separate memory card, and back it up first.
 
 - [ ] *Short.* **A Classic save on the original disc.** Start or play a
       Classic career, save it, then load it on the original disc and play
@@ -166,16 +169,37 @@ separate memory card, and back it up first.
 
 ## Classic, Full and Max
 
-### New in 0.8.0
+### New in 0.9.0
 
-- [ ] *Short.* **Modern badges.** Look at the position, staff, captain
-      and set-piece badges and the shirt numbers in the squad lists, a
-      player's detail page and the match tactics screen. They should be
-      in Roboto Condensed, sitting well in their boxes. A forward shows
-      ST, and a player's detail page shows his main position in detail
-      (LSB, RWB, SM, WG and so on). Look once in another language too:
-      French, Italian and Spanish have their own letters for the striker.
-      Say if a badge is blank, cut off or in the wrong place.
+- [ ] *Short.* **Legends for imported players** (European disc). You
+      need a *Virtua Pro Football* save on the memory card with an edit
+      player named as a legend (for example "beckenbauer"), of the
+      legend's nation and in his position group (the list is in
+      [LEGENDS.md](LEGENDS.md)). At a year start with no edit player in
+      your club, take the offer, answer Yes to loading a VPF player and
+      load him. He should join with the legend's abilities, height,
+      weight and skills, and keep his VPF name and looks. Load a player
+      who matches no legend too: he should come in as before. Say which
+      player you loaded and what his page showed.
+- [ ] *Short.* **The player editor in French, German, Italian and
+      Spanish.** While in the editor, say if a label reads badly, still
+      says "dummy" or runs past its box. The translations are drafts. Also
+      look at the player's comments (a weak short pass, a fast sprint) in
+      his profile.
+
+### From earlier versions
+
+- [ ] *Short.* **Modern badges in each language.** Look at the position,
+      staff, captain and set-piece badges and the shirt numbers in the
+      squad lists, a player's detail page and the match tactics screen,
+      in French, German, Italian and Spanish: the letters should read
+      right and sit inside their boxes, and the Italian TQ should read
+      TQ. (English is seen: the shirt numbers, the detail page's
+      positions with a forward as FW, and the squad, transfer, scout and
+      tactics lists.)
+- [ ] *Short.* **Modern badges on Classic.** A Classic career saves and
+      loads on the original disc and back (the badges store nothing in a
+      save).
 - [ ] *Short.* **Money up to 12 digits** on the screens other than the
       Club House (seen there): the finances, transfer and sponsor
       screens. Large amounts should show whole, with nothing overlapping.
@@ -190,9 +214,6 @@ separate memory card, and back it up first.
       ground.
 - [ ] *Short.* **The adidas board** at every ground shows the original
       adidas picture, with no other logo over it.
-
-### From earlier versions
-
 - [ ] *Short.* **The player editor with VPF Import on.** Set VPF Import
       to On in the game settings. With no edited player in your club, at
       a year start (week 1, July; you must be in the top division or past
@@ -204,9 +225,7 @@ separate memory card, and back it up first.
       editor glitches the player. (With VPF Import off it is tested.)
 - [ ] *Short.* **The player editor's English.** While in the editor, say
       if any label reads "dummy", or runs past its box (look at
-      "Commentary", and the sleeves' "Auto", "Short" and "Long"). In French,
-      German, Italian and Spanish many labels still read "dummy": that
-      is known.
+      "Commentary", and the sleeves' "Auto", "Short" and "Long").
 - [ ] *Short.* **The commentator says your player's name.** Pick a
       spoken name in the editor, play a match and listen. 252 of the
       2,077 names were checked by ear; if the commentator says a name
@@ -257,16 +276,18 @@ separate memory card, and back it up first.
 
 ## Full and Max
 
-### New in 0.8.0
+### From earlier versions
 
 - [ ] *Short, then Career.* **The Easter egg sponsors.** Nexxus Drako
-      Gaming may be offered to a club of low status, and Nexxus Drako
-      Multimedia to a club of higher status. When one is offered, check
-      its name, description, fee, category (Game for Gaming, Publication
-      for Multimedia) and logo on the Sponsor screen. Sign it, and check
-      the logo on your kit and the board at your own ground, the
-      discount (Multimedia: an audio room; Gaming: setting up a club base
-      in Oceania), and that the career saves and loads.
+      Gaming may be offered to a small club, and Nexxus Drako Multimedia
+      to a big one (on Max, your world position decides). When one is
+      offered, check its name, description, fee, category (Game for
+      Gaming, Publication for Multimedia), logo and discount line on the
+      Sponsor screen. Sign it, and check the discount itself
+      (Multimedia: an audio room; Gaming: setting up a club base in
+      Oceania), and that the career saves and loads past a year end.
+      (Gaming's logo on your kit and both boards at your ground are
+      seen.)
 - [ ] *Season.* **The lower cups' brackets.** In a German career, play
       from December to April. The German Club Cup's bracket should read
       as a tree, with each round on its own row, through to its final and
@@ -277,9 +298,6 @@ separate memory card, and back it up first.
       "worked wonders" follow-up comes, then the "has waned" message a
       month (8 turns) after it. Your players' attack patterns should be
       boosted in between.
-
-### From earlier versions
-
 - [ ] *Season.* **A harsher end.** Finishing last in the second
       division ends the game after that one season.
 - [ ] *Short.* **The third tier's text in French, German, Italian or
@@ -302,12 +320,44 @@ separate memory card, and back it up first.
 
 ## Max only
 
-### New in 0.8.0
+### New in 0.9.0
 
-- [ ] *Short.* **A new club starts at the foot of the world ranking.**
-      Start a new career and open Information, All Clubs Ranking: your
-      club should be last (459th). After the first year end it should be
-      placed by its points.
+- [ ] *Season.* **An off year costs reputation.** Reputation is hidden,
+      so save states tell us most: one before and one after a loss, and
+      one before and one after a year end. When your club falls, the
+      rival's "World-class" (or better) text on its Information screen
+      should stay.
+- [ ] *Career.* **Promoted clubs hold on better.** Just after a year end,
+      the bottom clubs of the first division of one of the six nations
+      highest in the UEFA ranking should show a higher standing on their
+      Information screen than on the original disc. Over a few seasons,
+      note how often a promoted club goes straight back down.
+- [ ] *Career.* **Players reach their full potential.** A young player
+      trained for a season or two should keep improving past where the
+      original game stops him, and a rapid improvement can take an
+      ability past his ceiling. Save states before and after a training
+      week help. Late in a career, the top clubs should play noticeably
+      stronger than on the original disc.
+- [ ] *Career.* **Sponsor offers by your world rank.** In the first
+      season, before your club has a world position, the offers should
+      look like the original game's. After the first year end, note your
+      world position (World Ranking screen) and the sponsors offered: a
+      higher place should bring more of the dearer sponsors,
+      sub-sponsors as well. Over a few offers, the same sponsors should
+      not keep coming back in the same order.
+- [ ] *Career.* **Your world rank in place of your reputation.** In the
+      first season the scouts and the Transfer List should find what the
+      original game finds. Once your club has a world position, a club
+      high in the ranking should find stars through its scouts while its
+      reputation is still low, and be able to talk to them (a star from
+      the rival refuses for your first ten seasons, and so does one from
+      a club with under 20 players). A club in the top 105 should get
+      the PR events' top-club bonus.
+- [ ] *Career.* **The stars on the Transfer List.** For a club among the
+      biggest (world positions 1 to 83), the best free agents, the stars
+      out of contract in the news, should show on the Transfer List and
+      can be signed: say whether the list of 30 shows them often enough.
+      A new small club should see only modest players.
 
 ### From earlier versions
 
@@ -332,15 +382,14 @@ separate memory card, and back it up first.
       your club is little known about breaks even. (Camps at twice the
       cost are seen.)
 - [ ] *Season.* **Reputation after a season.** Your club's reputation
-      grows half as fast from a league finish and at the year's end (a
-      win's half is tested). It is hidden, but the world ranking follows
-      it: say your club's place in All Clubs Ranking after its first
-      season, and a save state from before and after the season's end
-      if you can.
+      grows half as fast from a league finish (a win's half is tested).
+      It is hidden, and the world ranking follows points from final
+      places instead, so a save state from just before and just after a
+      season's end tells us most.
 
 ## The Japanese release
 
-New in the next version: patches for the Japanese release, *Pro Soccer
+New in 0.9.0: patches for the Japanese release, *Pro Soccer
 Club o Tsukurou! Europe Championship* (see the README's [Japanese
 release](README.md#the-japanese-release)). Each edition makes the same
 changes there as on the European disc, so every check above applies to
@@ -349,7 +398,7 @@ Full's third tier boots, starts a career, reaches the opening playoffs
 with the same teams as on the European disc, and saves and loads
 (Nexxus's report, 2026-11-12). The checks below are for the Japanese
 disc only. They come from LMAST-Reverse at commit
-[`93757d8`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/93757d8/TESTING.md#the-japanese-release).
+[`cf4c73c`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/cf4c73c00e216b44f0f959bd5c55e7d1d8d4e740/TESTING.md#the-japanese-release).
 You don't need to read Japanese for any of them except the last.
 
 - [ ] *Season.* **A career past the opening playoffs (Max).** Start a
@@ -373,6 +422,9 @@ You don't need to read Japanese for any of them except the last.
       Condensed, nothing cut off at the edge and no stray dots beside the
       letters. Say if a sign looks wrong (the euro and pound signs, the
       voiced half-width katakana).
+- [ ] *Short.* **Modern badges (Classic, Full and Max).** On a player's
+      detail page and a squad list: SB, OM and CAP in the new letters, and
+      the detailed position badges as on the European disc.
 - [ ] *Short.* **The real names in katakana (Classic, Full and Max).**
       Look at the club names in the league table, the schedule and your
       own club, a ground's name and the competitions' names: the new
@@ -401,7 +453,7 @@ You don't need to read Japanese for any of them except the last.
       and nobody on the project reads Japanese. Read them for spelling,
       grammar, tone and fit, and say what to change. The rules text is
       listed in LMAST-Reverse's
-      [`TESTING.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/93757d8/TESTING.md#the-third-tiers-rules-text-in-japanese-in-need-of-a-checker).
+      [`TESTING.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/cf4c73c00e216b44f0f959bd5c55e7d1d8d4e740/TESTING.md#the-third-tiers-rules-text-in-japanese-in-need-of-a-checker).
 
 ## Match bugs from the original game
 
@@ -419,6 +471,6 @@ slot, the match and what was happening.
 - **The backwards sprint**: a player with the ball in the attacking
   third turns and sprints back towards his own goal.
 - **The throw-in out of play**: a throw-in goes to the player just in
-  front, who dribbles it straight out of play. Every edition of 0.8.0
-  should stop this (see the throw-in check above): if it still happens,
-  save a state.
+  front, who dribbles it straight out of play. Every edition stops this
+  since 0.8.0 (seen in career matches): if it still happens, save a
+  state.
