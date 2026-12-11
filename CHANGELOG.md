@@ -24,8 +24,8 @@ Please tell us how it goes.
 
 - **The Japanese release.** Each edition (Lite, Classic, Full and Max) also
   comes as a patch for the Japanese disc, *Pro Soccer Club o Tsukurou! Europe
-  Championship* (SLPM-66316, the Redump dump), named
-  `LMASTER-Mod-<version>-Japan-<edition>.xdelta`. There is no widescreen patch
+  Championship* (SLPM-66316, the Redump dump), in the release's `Japan` folder
+  as `LMASTER-Mod-<version>-Japan-<edition>.xdelta`. There is no widescreen patch
   for it. The real names in katakana are a preview, not yet checked by a
   reader of Japanese. *(needs extra testing)*
 

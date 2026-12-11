@@ -33,11 +33,12 @@ One image per [[disc]] of release.toml, in its order.
 
 Writes build/ (scratch, git-ignored) and dist/ (git-ignored):
     dist/LMASTER-Mod-<version>/            the folder players get
-        LMASTER-Mod-<version>-Full.xdelta         PAL, one per edition
-        LMASTER-Mod-<version>-Japan-Full.xdelta   the Japanese release, one per edition
+        LMASTER-Mod-<version>-Full.xdelta   PAL, one per edition
         widescreen/SLES-54151_<CRC>.pnach   one per PAL edition, comments stripped
         manifest-<edition>.json             one per PAL edition, see SRC/manifest.py
-        manifest-japan-<edition>.json       one per Japanese edition
+        Japan/                              the Japanese release (its disc's `folder`)
+            LMASTER-Mod-<version>-Japan-Full.xdelta   one per edition
+            manifest-japan-<edition>.json             one per edition
         README.md  CHANGELOG.md  TESTING.md  LEGENDS.md  LICENSE
         HASHES.txt   the discs players need, and what each patch makes
         SHA256SUMS   sha256sum -c format, for the files in the folder
@@ -130,7 +131,13 @@ def load_config():
     discs = cfg.get("disc") or []
     if not discs:
         fail("release.toml names no [[disc]]")
-    for key in ("id", "label"):
+    for d in discs:
+        # The folder inside the release that holds the disc's patches and
+        # manifests: "" for the top (PAL), "Japan" for the Japanese release.
+        folder = d.get("folder")
+        if not isinstance(folder, str) or folder.strip("/\\") != folder or ".." in folder:
+            fail("[[disc]] %s needs a plain `folder` (\"\" for the release's top)" % d["id"])
+    for key in ("id", "label", "folder"):
         values = [d[key] for d in discs]
         if len(set(values)) != len(values):
             fail("two [[disc]] tables share the %s %r" % (key, values))
@@ -382,8 +389,19 @@ def build_edition(ed, disc, version, vanilla, vanilla_exe, repo, build, out_dir,
             "pcsx2_crc": pcsx2_crc, "widescreen": ws}
 
 
+def disc_folder(out_dir, disc):
+    """The folder in the release for the disc's patches, manifests and
+    widescreen patches (its `folder`, "" for the release folder itself), made
+    if it isn't there."""
+    path = os.path.join(out_dir, disc["folder"]) if disc["folder"] else out_dir
+    os.makedirs(path, exist_ok=True)
+    return path
+
+
 def write_hashes(path, version, vanillas, results, head, realism, cfg):
-    """`vanillas` holds each disc's hashes, in release.toml's order."""
+    """`vanillas` holds each disc's hashes, in release.toml's order. Each
+    patch is named by its path in the release folder (Japan/...)."""
+    top = os.path.dirname(path)
     lines = ["LMASTER Mod %s" % version, "",
              "Built from LMAST-Reverse commit %s" % head,
              "(%s/commit/%s)" % (cfg["source"]["upstream"], head)]
@@ -400,7 +418,7 @@ def write_hashes(path, version, vanillas, results, head, realism, cfg):
         res = r["result"]
         lines += ["", "%s EDITION, %s DISC: what %s makes" % (
             r["edition"]["name"].upper(), r["disc"]["title"].upper(),
-            os.path.basename(r["patch"]))]
+            os.path.relpath(r["patch"], top).replace(os.sep, "/"))]
         lines += ["  %-8s %s" % (k, res[k] if k != "size" else "{:,} bytes".format(res[k]))
                   for k in ("size", "crc32", "md5", "sha1")]
         lines.append("  PCSX2 CRC %s" % r["pcsx2_crc"])
@@ -482,8 +500,8 @@ def main(argv):
     with open(os.path.join(build, "build.log"), "w", encoding="utf-8") as log:
         log.write("LMASTER Mod %s from LMAST-Reverse %s%s\n\n"
                   % (version, head, ", LMAST-Realism %s" % realism if realism else ""))
-        results = [build_edition(ed, disc, version, path, exe, repo, build, out_dir,
-                                 "--keep-isos" in flags, log, source)
+        results = [build_edition(ed, disc, version, path, exe, repo, build,
+                                 disc_folder(out_dir, disc), "--keep-isos" in flags, log, source)
                    for disc, path, exe, source in zip(discs, vanilla_paths, vanilla_exes, sources)
                    for ed in cfg["edition"]]
     for name in PLAYER_DOCS:

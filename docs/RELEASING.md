@@ -96,9 +96,10 @@ CHANGELOG section and a line in the README's saves section.
 
    One image per `[[disc]]` of `release.toml`, in its order: the PAL
    disc, then the Japanese one. Every edition is built for each, so a
-   release has eight patches; the Japanese ones carry `Japan` in their
-   names (`LMASTER-Mod-<version>-Japan-Full.xdelta`), and their
-   editions build with `--dat DAT_JP` (each disc's `dat`).
+   release has eight patches. The Japanese ones go in a `Japan` folder of
+   the release (each disc's `folder`) and carry `Japan` in their names
+   (`Japan/LMASTER-Mod-<version>-Japan-Full.xdelta`), and their editions
+   build with `--dat DAT_JP` (each disc's `dat`).
 
    The title banner, `modern-font` and `modern-badges` draw with Roboto
    Condensed, which `patch_disc.py` finds in this repo's `fonts` folder
@@ -121,7 +122,7 @@ CHANGELOG section and a line in the README's saves section.
    testing in PCSX2. The log is `build/build.log`.
 
    Each edition also gets `manifest-<edition>.json` in the release
-   folder (`manifest-japan-<edition>.json` for the Japanese disc), made by LMAST-Reverse's `SRC/manifest.py` with no date, so
+   folder (`Japan/manifest-japan-<edition>.json` for the Japanese disc), made by LMAST-Reverse's `SRC/manifest.py` with no date, so
    building the release again gives the same file: the switches the
    edition turns on, the seed, the tools commit, every write of the
    build with the switch that made it, the patch's SHA-256, the disc it

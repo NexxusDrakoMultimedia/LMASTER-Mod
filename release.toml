@@ -25,11 +25,14 @@ upstream = "https://github.com/NexxusDrakoMultimedia/LMAST-Realism"
 # the patch's name (none for PAL, so its names stay as before), `dat` is the
 # LMAST-Reverse folder its files were extracted to (an edition's "{dat}"), and
 # `widescreen` says whether LMAST-Reverse's PNACH/ has a widescreen patch for it.
+# `folder` is where its patches and manifests go in the release ("" for the top,
+# so PAL's stay where they were; the Japanese ones get a folder of their own).
 [[disc]]
 # Redump disc 12334, SLES-54151 v1.01.
 id = "pal"
 title = "PAL"
 label = ""
+folder = ""
 name = "Let's Make a Soccer Team! (Europe, Australia) (En,Fr,De,Es,It).iso"
 size = 3548184576
 crc32 = "1c34e97e"
@@ -44,6 +47,7 @@ widescreen = true
 id = "japan"
 title = "Japanese"
 label = "Japan"
+folder = "Japan"
 name = "Pro Soccer Club o Tsukurou! Europe Championship (Japan).iso"
 size = 3772416000
 crc32 = "c36152a8"
