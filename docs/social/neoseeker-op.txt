@@ -1,14 +1,14 @@
 [div align=center][b][size=4]LMASTER Mod[/size][/b]
-[i]A fan-made fix-and-restore mod for Let's Make a Soccer Team! on PlayStation 2 (European release)[/i]
+[i]A fan-made fix-and-restore mod for Let's Make a Soccer Team! on PlayStation 2 (European and Japanese releases)[/i]
 
-[b]Current version: 0.8.0[/b] (2026-12-08)
+[b]Current version: 0.9.0[/b] (2026-12-12)
 [link name=Download]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/releases/latest[/link], [link name=Changelog]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/blob/main/CHANGELOG.md[/link], [link name=Full instructions (README)]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod#readme[/link], [link name=Report a problem]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/issues[/link][/div]
 
 [b][size=3]What is it?[/size][/b]
 
-LMASTER fixes bugs [i]Let's Make a Soccer Team![/i] shipped with and brings back features that were switched off or cut. The Classic edition adds the real names and grounds of the 2005-06 season, the crests and pictures of LMAST-Realism, a sponsor and kit maker on every club's shirt, computer clubs that change manager and kit every few seasons, and the game's own player editor, with your existing saves. Full and Max add a hidden third tier below each second division, and Max a tougher economy.
+LMASTER fixes bugs [i]Let's Make a Soccer Team![/i] shipped with and brings back features that were switched off or cut. The Classic edition adds the real names and grounds of the 2005-06 season, the crests and pictures of LMAST-Realism, a sponsor and kit maker on every club's shirt, computer clubs that change manager and kit every few seasons, and the game's own player editor, with your existing saves. Full and Max add a hidden third tier below each second division, and Max is the hard edition, made to punish mistakes.
 
-It comes as small patch files you apply to your own disc image of the game. The mod contains none of the game's files.
+It comes as small patch files you apply to your own disc image of the game: the European release, or from 0.9.0 the Japanese one, [i]Pro Soccer Club o Tsukurou! Europe Championship[/i]. The mod contains none of the game's files.
 
 [b][size=3]Which edition do I want?[/size][/b]
 
@@ -16,7 +16,7 @@ It comes as small patch files you apply to your own disc image of the game. The 
 [li][b]Lite[/b]: the game as it was meant to be: every bug fix and restored cut feature, and nothing that changes the balance or the schedules. Uses your existing saves, so your careers should carry on, and they still load on the original disc.
 [li][b]Classic[/b]: everything in Lite, plus the real clubs, names and grounds, with the game as it was otherwise: no third tier, the original economy, and your existing saves, which still load on the original disc.
 [li][b]Full[/b]: everything in Classic, plus a deeper league system, with the game's original difficulty and economy. Its own saves; needs a new career.
-[li][b]Max[/b]: everything in Full, plus a harder economy and balance changes that punish mistakes. Its own saves; needs a new career.
+[li][b]Max[/b]: the hard edition. Everything in Full, plus a harder economy and balance changes: money is tight, reputation is slow to earn and quick to lose, and a bad season can drag the next one down with it. Its own saves; needs a new career.
 [/ul]
 
 You can have all four: patch a copy of the disc for each. Lite and Classic use the original game's saves; Full and Max keep theirs apart from the original game and from each other.
@@ -33,6 +33,7 @@ You can have all four: patch a copy of the disc for each. Lite and Classic use t
 [li]Computer clubs no longer tire all season, and take off their tired and injured players.
 [li]The travelling salesman's boots and headphones do what they promise, sponsor fees come in whole £20,000s, and players imported from Virtua Pro Football no longer arrive as part-time goalkeepers.
 [li]The restored "Renew Mobile Site" PR event and "two months" and "nine months" injury lines, and fixes to wrong texts, crests, injuries and popularity.
+[li]New intro screens, and the mod's own credits after an ending.
 [/ul]
 
 [b]Classic, Full and Max[/b]
@@ -42,7 +43,7 @@ You can have all four: patch a copy of the disc for each. Lite and Classic use t
 [li][b]Realism's pictures on the disc[/b]: the club crests, competition badges, league logos and match pictures of LMAST-Realism, with no texture pack needed.
 [li][b]Sponsors and kit makers[/b] on every club's shirt, bigger sponsors for bigger clubs and bigger grounds, and the game's text, badges and shirt numbers in a modern font.
 [li][b]Club eras[/b]: every computer club changes manager every three seasons (a third of them each year), with his own formations and tactics, and changes kit with each new era. Sponsors' ratings change by era too. Your club and the rival are never touched.
-[li][b]The player editor[/b]: make your own player at the start of a year, as in the Japanese release, with legends and 2,077 names the commentator can say.
+[li][b]The player editor[/b]: make your own player at the start of a year, as in the Japanese release, with legends and 2,077 names the commentator can say. On the European disc you can also bring one in from [i]Virtua Pro Football[/i], and a legend's name gives him the legend's abilities.
 [/ul]
 
 [b]Full and Max[/b]
@@ -56,7 +57,8 @@ You can have all four: patch a copy of the disc for each. Lite and Classic use t
 [b]Max only[/b]
 [ul]
 [li]A harder economy: dearer facilities, wider ticket prices, smaller late-game income.
-[li]Balance changes to injuries, transfer fees, reputation, fans, merchandise, PR, camps and tours.
+[li]Balance changes to injuries, transfer fees, reputation, fans, merchandise, PR, camps and tours. An off year costs reputation.
+[li]Your world ranking decides your sponsors, your scouts and the stars on the Transfer List. Promoted clubs hold on better, and players grow to their full potential.
 [/ul]
 
 The [link name=changelog]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/blob/main/CHANGELOG.md[/link] lists every change, with which edition has it.
@@ -64,7 +66,11 @@ The [link name=changelog]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/bl
 [b][size=3]What you need[/size][/b]
 
 [ol]
-[li][b]Your own copy of the game[/b] as a disc image (.iso), the European release only: [i]Let's Make a Soccer Team![/i], SLES-54151. It must be the [link name=Redump dump]https://redump.info/disc/12334/[/link] exactly: 3,548,184,576 bytes, MD5 adadf32f4fd418b60632813b011c3388. Compressed images (.cso, .zso, .chd) must be turned back into an .iso first.
+[li][b]Your own copy of the game[/b] as a disc image (.iso), matching its Redump dump exactly. Compressed images (.cso, .zso, .chd) must be turned back into an .iso first.
+[ul]
+[li]European: [i]Let's Make a Soccer Team![/i], SLES-54151, the [link name=Redump dump]https://redump.info/disc/12334/[/link]: 3,548,184,576 bytes, MD5 adadf32f4fd418b60632813b011c3388.
+[li]Japanese: [i]Pro Soccer Club o Tsukurou! Europe Championship[/i], SLPM-66316, the [link name=Redump dump]https://redump.info/disc/30266/[/link]: 3,772,416,000 bytes, MD5 3eb68601f49da3f915a0634836d2e68f. Its patches are in the zip's Japan folder.
+[/ul]
 [li][b]PCSX2[/b] ([link name=pcsx2.net]https://pcsx2.net[/link]). The mod is made and tested on PCSX2.
 [li][b]A patching program[/b] for .xdelta files: Delta Patcher on Windows, or xdelta3 on Mac and Linux.
 [li][b]The mod's zip[/b] from the [link name=Releases page]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/releases/latest[/link].
@@ -80,13 +86,14 @@ The [link name=changelog]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/bl
 
 If the patcher says the file isn't the right one, your disc image doesn't match: it may be compressed, a different region, or a bad dump. The [link name=README]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod#readme[/link] has the full steps, the xdelta3 command, and how to check your disc's fingerprint.
 
-[b]Optional widescreen:[/b] the zip's widescreen folder has a PCSX2 patch per edition that shows matches in 16:9 without stretching and keeps menus and HUD at their normal shape. Copy it into PCSX2's patches folder and tick Widescreen 16:9 in the game's Properties → Patches.
+[b]Optional widescreen (European disc only):[/b] the zip's widescreen folder has a PCSX2 patch per edition that shows matches in 16:9 without stretching and keeps menus and HUD at their normal shape. Copy it into PCSX2's patches folder and tick Widescreen 16:9 in the game's Properties → Patches.
 
 [b][size=3]Good to know[/size][/b]
 
 [ul]
 [li][b]This is testing software, and no save is guaranteed to work.[/b] Back up your memory card before you load a save you care about, and don't get too attached to an LMASTER career before 1.0.0. New versions come out often, and any version may need a new career; the changelog says when, at the top of that version's notes. Delete old careers once you've moved on: the game won't stop you loading them.
-[li]Changes marked [i]needs extra testing[/i] are built and checked with tools but haven't been tried in enough real games yet.
+[li]Changes marked [i]needs extra testing[/i] are built and checked with tools but haven't been tried in enough real games yet. TESTING.html in the zip lists them as a sheet you tick in your browser, and writes your report for you.
+[li]On the Japanese disc, the real names and the third tier's rules are in katakana and Japanese that nobody on the project reads. If you do, please tell us what's wrong.
 [li]Savestates don't carry over between the original and a patched disc. Save to the memory card in-game.
 [li]PCSX2 sees each patched disc as a different game, so per-game settings and other patches for the original won't load on it automatically.
 [li]Real PS2s: the patched image is a normal PS2 disc image, so it should work on a modded PS2 in principle, but that isn't tested or supported. Tell us if you try!
@@ -95,7 +102,7 @@ If the patcher says the file isn't the right one, your disc image doesn't match:
 
 [b][size=3]Reporting a problem[/size][/b]
 
-Found a bug, a crash or something that looks wrong? [link name=Open an issue on GitHub]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/issues[/link] or reply in this thread, and tell us which edition and version, what you were doing and what happened, with a screenshot if you can. Reports that something works are just as useful, especially for changes marked [i]needs extra testing[/i].
+Found a bug, a crash or something that looks wrong? [link name=Open an issue on GitHub]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/issues[/link] or reply in this thread, and tell us which edition, version and disc, what you were doing and what happened, with a screenshot if you can. Reports that something works are just as useful, especially for changes marked [i]needs extra testing[/i].
 
 [b][size=3]Credits[/size][/b]
 
