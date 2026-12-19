@@ -12,9 +12,9 @@ of the 2005-06 season. Full and Max add those and a hidden third tier
 below each second division, and Max also makes the economy and injuries
 more of a challenge. The full list is in [CHANGELOG.md](CHANGELOG.md). How each
 change works, with what's been tested, is in LMAST-Reverse's
-[LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/cf4c73c00e216b44f0f959bd5c55e7d1d8d4e740/DOC/LMASTER_MOD.md).
+[LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bc45a8a50f1bfbd938de616930a74b56e69eb9a8/DOC/LMASTER_MOD.md).
 
-> **Version 0.9.0.** Some changes still need more testing in real games
+> **Version 0.10.0.** Some changes still need more testing in real games
 > (they're marked in the changelog). Keep a copy of your original disc
 > image and your memory card, and please tell us what you find (see
 > [Reporting a problem](#reporting-a-problem)).
@@ -32,13 +32,17 @@ change works, with what's been tested, is in LMAST-Reverse's
 |---|---|---|---|---|
 | Bug fixes and restored features | ✅ | ✅ | ✅ | ✅ |
 | Restored "two months" and "nine months" injury lines | ✅ | ✅ | ✅ | ✅ |
+| The game speaks of you, the club owner, as they/them | ✅ | ✅ | ✅ | ✅ |
 | A third tier, shown in the Information menu, and the game ends after one season last in the second division | | | ✅ | ✅ |
+| Six scenes cut from the original game play again | | | ✅ | ✅ |
+| A new club starts at the bottom of the world ranking, and promoted clubs hold on better | | | ✅ | ✅ |
 | Fairer league fixtures, and national cups that finish before the season ends | | | ✅ | ✅ |
 | Real names of leagues, competitions, clubs, nations and grounds (2005-06) | | ✅ | ✅ | ✅ |
 | Grounds of their real size, with more varied sponsor boards | | ✅ | ✅ | ✅ |
 | LMAST Realism's crests, badges, match pictures and league logos on the disc | | ✅ | ✅ | ✅ |
 | A sponsor and kit maker on every club's shirt, bigger sponsors for bigger clubs | | ✅ | ✅ | ✅ |
 | Club and sponsor eras: computer clubs change manager, tactics and kits, and sponsors their rating, every few seasons | | ✅ | ✅ | ✅ |
+| A Team Stats page that shows the numbers the game keeps hidden | | ✅ | ✅ | ✅ |
 | Make your own player in the game's player editor at the start of a year, or bring one in from *Virtua Pro Football* ([legends](LEGENDS.md)) | | ✅ | ✅ | ✅ |
 | The game's text, badges and shirt numbers in a modern font (Roboto Condensed), and money up to 12 digits | | ✅ | ✅ | ✅ |
 | A title-screen banner with the mod's version and edition | ✅ | ✅ | ✅ | ✅ |
@@ -46,7 +50,7 @@ change works, with what's been tested, is in LMAST-Reverse's
 | An Easter egg: two extra sponsors | | | ✅ | ✅ |
 | Harder economy (dearer facilities, smaller late-game income) | | | | ✅ |
 | Balance changes (injuries, transfers, reputation, fans, merchandise, PR, camps, tours) | | | | ✅ |
-| Your world ranking decides your sponsors, scouts and the Transfer List; promoted clubs hold on better; players grow to their full potential | | | | ✅ |
+| Your world ranking and your reputation together decide your sponsors, scouts, the Transfer List, salaries and crowds; players grow to their full potential | | | | ✅ |
 | Saves | Your existing saves; they load on the original disc and back | Your existing saves; they load on the original disc and back | Its own saves; new career | Its own saves; new career |
 
 - **Pick Lite** if you want the game as it was meant to be, with the
@@ -85,7 +89,7 @@ career moves between them and the original disc either way.
    - Windows: **Delta Patcher** (recommended) or **xdelta UI**.
    - Mac or Linux: **xdelta3** (in most package managers, for example
      `brew install xdelta` or `sudo apt install xdelta3`).
-4. **This mod's files**: `LMASTER-Mod-0.9.0.zip` from the
+4. **This mod's files**: `LMASTER-Mod-0.10.0.zip` from the
    [Releases page](https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/releases).
    Unzip it anywhere.
 
@@ -122,9 +126,9 @@ it for future versions of the mod.
 
 1. Open Delta Patcher.
 2. **Original file:** choose your `.iso`.
-3. **XDelta patch:** choose `LMASTER-Mod-0.9.0-Lite.xdelta`,
-   `LMASTER-Mod-0.9.0-Classic.xdelta`, `LMASTER-Mod-0.9.0-Full.xdelta`
-   or `LMASTER-Mod-0.9.0-Max.xdelta`. For the Japanese release, choose
+3. **XDelta patch:** choose `LMASTER-Mod-0.10.0-Lite.xdelta`,
+   `LMASTER-Mod-0.10.0-Classic.xdelta`, `LMASTER-Mod-0.10.0-Full.xdelta`
+   or `LMASTER-Mod-0.10.0-Max.xdelta`. For the Japanese release, choose
    the file of the same edition in the `Japan` folder.
 4. Click the cog icon and **untick "Backup original file"** if you
    already made a copy (it saves several GB). Click **Apply patch**.
@@ -135,7 +139,7 @@ it for future versions of the mod.
 **With xdelta3 (Mac, Linux or Windows command line):**
 
 ```bash
-xdelta3 -d -s "original.iso" "LMASTER-Mod-0.9.0-Full.xdelta" "LMASTER Full.iso"
+xdelta3 -d -s "original.iso" "LMASTER-Mod-0.10.0-Full.xdelta" "LMASTER Full.iso"
 ```
 
 **"The file you are trying to patch is not the right one"** means your
@@ -177,10 +181,10 @@ an LMASTER career before 1.0.0: a later version may need a new one.
   careers. **Both need a new career.** The third tier makes the save
   bigger, so careers from the original game, Lite or Classic won't load
   on them. Those careers stay safe on the card for the game they came from.
-  - Coming from 0.8.0: nobody has loaded a 0.8.0 career on 0.9.0 yet.
-    Back up your memory card first, and tell us how it goes. Max's new
-    rules are made for a whole career, so a new Max career is the best
-    way to play them.
+  - Coming from 0.9.0: nobody has loaded a 0.9.0 career on 0.10.0 yet.
+    Back up your memory card first, and tell us how it goes. Full's two
+    new balance changes and Max's world ranking rules are made for a
+    whole career, so a new career is the best way to play them.
   - Coming from 0.7.0: **Full and Max need a new career on 0.8.0.** The
     new sponsors, the sponsor eras and the lower cups' new brackets
     change what a career holds. Don't load a 0.7.0 Full or Max career on
@@ -267,9 +271,10 @@ of these:
 **What's different on the Japanese disc:**
 
 - The game is in Japanese. In Classic, Full and Max the clubs, nations,
-  competitions and grounds get their real names in katakana, and in
-  Full and Max the third tier's rules are written in Japanese. Claude
-  wrote both, and nobody on the project reads Japanese, so they're
+  competitions and grounds get their real names in katakana, and the
+  Team Stats page is in Japanese. In Full and Max so are the third
+  tier's rules and three lines of the restored scenes. Claude wrote
+  them all, and nobody on the project reads Japanese, so they're
   unchecked. If you read Japanese, please tell us what's wrong
   ([TESTING.md](TESTING.md#the-japanese-release)).
 - The modern font draws the kana and kanji in Noto Sans JP, and the
@@ -297,7 +302,7 @@ Found a bug, a crash, or something that doesn't look right? Please
 [open an issue](https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/issues)
 and tell us:
 
-- which edition (Lite, Classic, Full or Max), version (0.9.0) and disc
+- which edition (Lite, Classic, Full or Max), version (0.10.0) and disc
   (European or Japanese),
 - what you were doing, and what happened,
 - a screenshot if you can,
@@ -389,4 +394,4 @@ show its sponsor Easter egg, and may not be reused.
 How releases are built and numbered: [docs/RELEASING.md](docs/RELEASING.md).
 The editions, groups and switches this release is built from are
 described in LMAST-Reverse's
-[LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/cf4c73c00e216b44f0f959bd5c55e7d1d8d4e740/DOC/LMASTER_MOD.md#the-switch-levels).
+[LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bc45a8a50f1bfbd938de616930a74b56e69eb9a8/DOC/LMASTER_MOD.md#the-switch-levels).

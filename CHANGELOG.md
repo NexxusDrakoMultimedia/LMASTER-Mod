@@ -21,6 +21,144 @@ Please tell us how it goes.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-19
+
+Built from LMAST-Reverse commit
+[`bc45a8a`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/commit/bc45a8a50f1bfbd938de616930a74b56e69eb9a8).
+How each change works, and how it was tested, is in that commit's
+[LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bc45a8a50f1bfbd938de616930a74b56e69eb9a8/DOC/LMASTER_MOD.md).
+Classic, Full and Max's pictures are from LMAST-Realism commit
+[`0f8831b`](https://github.com/NexxusDrakoMultimedia/LMAST-Realism/commit/0f8831bf8e92cb8189676f4513a98947ac7b9233),
+the same as 0.9.0.
+
+**Restored scenes, a Team Stats page and a fairer Full.** Full and Max
+play six dialogue scenes that were cut from the original game. Classic,
+Full and Max get a Team Stats page that shows the numbers the game
+keeps hidden. Every edition now speaks of you, the club owner, as
+they/them, and your defenders and midfielders learn their positions
+from matches. Full gets two of Max's changes that only even out the
+original game, and Max's world ranking now has to agree with your
+reputation. Every edition's PCSX2 code (CRC) changes, so copy the new
+widescreen files (see the README).
+
+**Your saves aren't guaranteed to work in this version.** Nobody has
+loaded a 0.9.0 career on 0.10.0 yet. Lite and Classic still hold only
+changes that keep a career's save as the original game has it. Back
+up your memory card before you load a save you care about, and until
+1.0.0 don't get too attached to an LMASTER career: a later version may
+not load it.
+
+### Added (Lite, Classic, Full and Max)
+
+- **The game speaks of you as they/them.** The fans, the news and the
+  staff no longer call you, the club owner, he, his or Mr. In French,
+  German, Italian and Spanish the lines are reworded so nothing treats
+  you as a man, and on the Japanese disc the rival's letters call you
+  さん like everyone else. Footballers and the other characters keep
+  their own words. The new club's opening newspapers are seen in
+  English; the other languages are drafts. *(needs extra testing)*
+
+### Added (Classic, Full and Max)
+
+- **A Team Stats page.** The Information menu gets a fifth heading, Team
+  Stats, after Trophy. It shows six numbers the original game keeps
+  hidden, each with a line on what it means: your club status and the
+  most your status rank allows, your status rank, your club rank, your
+  popularity rank and the most popularity it allows in a region, your
+  world ranking points, and the difficulty. It is on the Japanese disc
+  too, in Japanese. *(needs extra testing on the Japanese disc)*
+- **Sponsor offers shuffled properly.** The list the game draws its
+  sponsor offers from is now shuffled whole, so the same sponsors don't
+  keep coming back in the same order, for main sponsors and
+  sub-sponsors alike. In 0.9.0 this was part of Max's sponsor change.
+  *(needs extra testing)*
+- **Legend names in any case.** A legend whose name has an accented
+  letter (é, ñ, ü and the like) now matches whether you type that letter
+  small or as a capital. No legend in the original list has one, so for
+  now this only matters for legends added later; European disc only.
+  *(needs extra testing)*
+
+### Added (Full and Max)
+
+- **Restored scenes.** Six dialogue scenes cut from the original game
+  play again, with their text in all five European languages (and the
+  game's own Japanese text on the Japanese disc):
+  - On the first turn of every May, the secretary says June is the
+    season's last month, with its awards, results and earnings.
+  - On the first turn of October in your first season, the secretary
+    shows you round the Facilities Dept.
+  - When two or three of your players are hurt in one match, or three
+    in one training session, one notice names them all instead of one
+    notice each.
+  - A player agent introduces himself on his first visit only, then
+    greets you as someone he has met.
+  - A player back from a final his nation lost says they came so close
+    to the title.
+  - A player whose nation came through its qualifiers says he hopes to
+    be called up for the finals.
+
+  *(needs extra testing)*
+
+### Changed (Lite, Classic, Full and Max)
+
+- **The credits roll names brunchwithbren**, whose questions about how
+  a player learns a position led to the position fix below.
+
+### Changed (Full and Max)
+
+- **Full gets two of Max's changes** that only even out the original
+  game (they were Max only in 0.9.0):
+  - A new club starts at the bottom of its first world ranking, instead
+    of above clubs that have played for years.
+  - Promoted clubs hold on better: the weakest clubs in the first
+    divisions of the six best-ranked nations keep a higher club rank,
+    so a promoted club is less likely to go straight back down. Your
+    club and the rival keep their own rank. *(needs extra testing)*
+- **The game ends after your first real season too.** Finishing last in
+  the second division in 2006-07 now ends the game, as every later
+  season does. In 0.9.0 a club last that season dropped into the third
+  tier instead. *(needs extra testing)*
+
+### Changed (Max)
+
+- **Your world ranking has to agree with your reputation.** Once your
+  club is ranked, the game counts it only as big as the lower of its
+  reputation and its world position, so a club must be big on both.
+  This now also covers the salary a player asks, the crowds, season
+  tickets, the sponsors' conditions and supporters' complaints, as
+  well as the scouts, the Transfer List, players who refuse you and
+  the PR events' top-club bonus. In 0.9.0 a high world position alone
+  was enough. *(needs extra testing)*
+- **Small clubs see fewer good players on the Transfer List.** A new
+  club sees players up to rank 3 in its first season, and up to rank 2
+  once it is ranked near the bottom. In 0.9.0 a small club's list
+  looked much as in the original game. *(needs extra testing)*
+
+### Fixed (Lite, Classic, Full and Max)
+
+- **Defenders and midfielders learn their position from matches.** Full
+  backs, centre backs, side midfielders and attacking midfielders gained
+  nothing in their position from playing it, because the game's table
+  put their gain in the wrong column. *(needs extra testing)*
+- **No club twice in the pre-season match list.** The list could offer
+  the same club twice. Now a list may hold one club fewer instead.
+  *(needs extra testing)*
+
+### Fixed (Lite)
+
+- **The text fixes on every screen.** In 0.9.0 Lite, some screens kept
+  the original text that the text fixes had corrected elsewhere: the
+  German names of the Golden Club Cup and the world club cups, the
+  competition formats in French, German, Italian and Spanish, and the
+  corrected AL-Hyde name. They now read the same on every screen.
+  *(needs extra testing)*
+
+### Fixed (Classic, Full and Max)
+
+- **Bold headlines read cleanly in the modern font.** The newspaper
+  headlines looked doubled, and a "!" or "." showed twice. They now draw
+  as one solid bold line, on both discs. *(needs extra testing)*
+
 ## [0.9.0] - 2026-12-12
 
 Built from LMAST-Reverse commit
@@ -953,7 +1091,8 @@ The first testing release. Built from LMAST-Reverse commit
     TV offers. A small one brings less.
   - Merchandise stock costs more to make, so it earns smaller profits.
 
-[Unreleased]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.6.0...v0.7.0

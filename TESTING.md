@@ -8,13 +8,13 @@ edition. The tools prove each patch writes the right bytes, but not that
 the game does what we think with them. Anyone with the game and PCSX2
 can help, and no code is needed.
 
-This list is for **LMASTER Mod 0.9.0**, built from LMAST-Reverse commit
-[`cf4c73c`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/commit/cf4c73c00e216b44f0f959bd5c55e7d1d8d4e740).
+This list is for **LMASTER Mod 0.10.0**, built from LMAST-Reverse commit
+[`bc45a8a`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/commit/bc45a8a50f1bfbd938de616930a74b56e69eb9a8).
 Its checks come from that commit's own
-[`TESTING.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/cf4c73c00e216b44f0f959bd5c55e7d1d8d4e740/TESTING.md)
-and [`TODO.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/cf4c73c00e216b44f0f959bd5c55e7d1d8d4e740/TODO.md),
+[`TESTING.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bc45a8a50f1bfbd938de616930a74b56e69eb9a8/TESTING.md)
+and [`TODO.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bc45a8a50f1bfbd938de616930a74b56e69eb9a8/TODO.md),
 and the status column of its
-[`LMASTER_MOD.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/cf4c73c00e216b44f0f959bd5c55e7d1d8d4e740/DOC/LMASTER_MOD.md#status).
+[`LMASTER_MOD.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bc45a8a50f1bfbd938de616930a74b56e69eb9a8/DOC/LMASTER_MOD.md#status).
 The mod's code and its full test history live there; this file picks out
 what the four editions players download still need.
 
@@ -26,7 +26,7 @@ what the four editions players download still need.
    - *Season*: part of a season or more.
    - *Career*: several seasons.
 
-   The checks marked **New in 0.9.0** matter most: nobody has played
+   The checks marked **New in 0.10.0** matter most: nobody has played
    them yet. `TESTING.html` in the release zip has the same checks as a
    sheet you tick in your browser, which writes the report for you.
 2. **Patch your disc** as the [README](README.md) shows. Use a separate
@@ -48,7 +48,7 @@ what the four editions players download still need.
    ```text
    Check:      (the check's name from TESTING.md)
    Edition:    Lite / Classic / Full / Max
-   Version:    0.9.0
+   Version:    0.10.0
    Disc:       European / Japanese
    Date:       YYYY-MM-DD
    Language:   English / French / German / Italian / Spanish / Japanese
@@ -65,7 +65,40 @@ name to use.
 
 ## All four editions (Lite, Classic, Full and Max)
 
-### New in 0.9.0
+### New in 0.10.0
+
+- [ ] *Short.* **Positions learned from matches.** Before a match, note
+      the position familiarity of a full back, a centre back and an
+      attacking midfielder in your line-up (or save a state). Play the
+      match and look again: their own position should have grown, as it
+      doesn't on the original disc. Save states before and after the
+      match tell us most.
+- [ ] *Short.* **No club twice in the pre-season list.** Boot the disc
+      fresh (a save state brings back the old code), load a career save
+      from the end of a season, and open Schedule, then Pre-season
+      match, at the start of the next season, a few times over a few
+      weeks. No club should show twice; a list may now hold 11 clubs
+      instead of 12.
+- [ ] *Season.* **The club owner as they/them.** Play a few months in
+      English and say whether any line still calls you he, his or Mr.
+      Look at the fans' comments on the Information screen, the news
+      after a stadium is built or on the club's finances at a season's
+      end, and the secretary's "One of our players has been called up".
+      If you can, also try Italian (the staff greet you without
+      "Signor") or German (the staff no longer call you "Chef"). Say
+      whether any changed line runs past its box. (The new club's
+      opening newspapers are seen in English.)
+- [ ] *Short.* **Lite only, European disc: both text fixes together.**
+      Start a new career in French, German or Spanish and open the Game
+      Over conditions for Spain or the Netherlands: point 2 should name
+      that nation's own second division. In French or Spanish, play to
+      the press conference that introduces your new squad: the staff's
+      question before it should read "tout est prêt pour" or "¿Todo
+      listo para". In German, wherever the club cups are listed, the
+      Golden Club Cup and the World Club Cup should have German names.
+      Say whether any text is garbled or missing.
+
+### From earlier versions
 
 - [ ] *Career.* **The credits roll after a real ending.** Win the 1st
       Division or the Champions League and watch the roll: after SEGA's
@@ -79,45 +112,23 @@ name to use.
       German the Golden Club Cup and the club world cups. Say if any text
       the mod adds still shows in English (the intro screens and the
       credits roll's headings stay English).
-
-### From earlier versions
-
-- [ ] *Short.* **Attack patterns.** Play a few matches against computer
-      clubs. Match setup should never hang, and say if a club seems to
-      repeat the same attacking move over and over. (One match was
-      watched.)
-- [ ] *Short.* **Kit suppliers' fees in whole £20,000s.** On the Sponsor
-      screen, every kit supplier's fee should end in a whole £20,000
-      (€30,000 in euros). Main sponsors and sub-sponsors are seen.
-- [ ] *Short.* **A youth candidate's second comment.** At the youth
-      academy, a candidate's second line should speak of his charisma,
-      and agree with the first. Say which language you played in: one
-      German line was wrong in the original game, so German is the most
-      useful.
-- [ ] *Short.* **Computer clubs no longer tire all season.** Load a
-      career save from spring (March to June), or play one to spring.
-      Open a few computer clubs' players' details (from the Information
-      screens or a match preview). On the original disc many show
-      "fatigued", or "Seriously fatigued". Now none should show
-      "Seriously fatigued". (Max keeps them fresher still, and that is
-      seen.)
+- [ ] *Short.* **A youth candidate's second comment in German.** At the
+      youth academy with the game in German, a candidate's second line
+      should speak of his charisma, and agree with the first. (English
+      is seen.)
 - [ ] *Short.* **The coach's training plan, man-marking.** Hire or keep a
       coach whose training policy is man-marking, open the Training
       screen and let the coach make the plan: it should show covering,
       pressing, speed and stamina. (The condition policy's plan is seen.)
-- [ ] *Season.* **Computer managers' match policy.** When a computer
-      club is behind or ahead late in a match, watch its tactic changes
-      and substitutions. A manager who "acts boldly" should change more
-      and take more players off than one who "rarely changes". Hard to
-      judge by eye: say what you noticed, and which club it was.
-- [ ] *Short.* **The crest editor's three fixed samples.** In the club
-      editor's crest screen, pick samples 21, 23 and 24 (counting the
-      first as 1) and step through the second layer's choices. Each
-      should show a whole picture, with no blank or missing choices.
-- [ ] *Short.* **The "two months" and "nine months" injury lines.** When
-      one of your players has a long injury, his condition line should
-      read "two months" or "nine months" where it fits. Check in each
-      language you play in.
+- [ ] *Season.* **Computer managers' match policy.** Computer managers'
+      changes late in a match are seen to vary from club to club. Still
+      to compare: a manager who "acts boldly" should change more and take
+      more players off than one who "rarely changes". Say what you
+      noticed, and which clubs they were.
+- [ ] *Short.* **The "two months" and "nine months" injury lines in other
+      languages.** When one of your players has a long injury, his
+      condition line should read "two months" or "nine months" where it
+      fits, in French, German, Italian or Spanish. (English is seen.)
 - [ ] *Career.* **The salesman's boots and headphones.** In a career from
       season 8, when the salesman visits: the Lead-Spike Boots should
       raise kick strength, tackle and contact strength, and the Football
@@ -125,10 +136,11 @@ name to use.
 - [ ] *Season.* **PR events and the economy.** A PR event booked in a
       boom should succeed more often than in an average economy; in the
       original, a boom gave no bonus and an average economy took 10% off.
-- [ ] *Short.* **The title banner.** The title screen shows "LMASTER
-      MOD" over the version and the edition's name in a navy and gold box
-      at the top left. Seen in English and German; look on a Classic
-      disc (it should read Classic), and in French, Spanish or Italian.
+- [ ] *Short.* **The title banner on Classic and Full.** The title screen
+      shows "LMASTER MOD" over the version and the edition's name in a
+      navy and gold box at the top left. Seen on Max in every European
+      language; look on a Classic or Full disc, which should read Classic
+      or Full.
 - [ ] *Career.* **The moving advert board at the last ground.** In a
       career with the moving board bought and a level-4 stadium, the
       rotating electric boards show at home games, and buying the LCD
@@ -148,29 +160,33 @@ happens to show:
 - **A European Club Cup exit in the last 16** earns popularity (the
   points are hidden).
 
-## Lite and Classic: your saves
+## Classic
 
 ### From earlier versions
 
-These matter most for Classic, whose saves nobody has tried on the
-original disc yet. Use a separate memory card, and back it up first.
-
-- [ ] *Short.* **A Classic save on the original disc.** Start or play a
-      Classic career, save it, then load it on the original disc and play
-      on a few weeks, past a month's end if you can. Save again, and load
-      it back on Classic. Nothing should go wrong either way.
-- [ ] *Short.* **An original save on Classic.** Load a career from the
-      original game (mid-season is best) on a Classic disc and play on a
-      few weeks. Say what changed: the names, grounds and kits should
-      switch to the real ones.
-- [ ] *Short.* **A Lite save on the original disc.** As above, a Lite
-      career saved, loaded and played on the original disc, and back.
 - [ ] *Short.* **Camp Nou on Classic** shows 110,000, as in the original
       game (Full and Max make the Special stadium 100,000).
 
 ## Classic, Full and Max
 
-### New in 0.9.0
+### New in 0.10.0
+
+- [ ] *Season.* **Sponsor offers shuffled whole.** Over a few offers,
+      main and sub alike, the same sponsors should not keep coming back
+      in the same order, as they do on the original disc. On Classic, a
+      career saved after taking one of the offered sponsors should load
+      and play on the original disc.
+- [ ] *Short.* **Legend names in any case.** No legend in the original
+      list has an accent, so for now check that nothing broke: in the
+      player editor, build a player named "BECKENBAUER" (in capitals,
+      Germany, a defender) and one named "beckenbauer". Both should come
+      out as the legend.
+- [ ] *Short.* **Bold headlines in the modern font.** Boot the disc fresh
+      (a save state brings back the old code), load a career save, open
+      the newspaper and look at the headlines: one solid bold line, with
+      no doubled "!" or ".".
+
+### From earlier versions
 
 - [ ] *Short.* **Legends for imported players** (European disc). You
       need a *Virtua Pro Football* save on the memory card with an edit
@@ -187,34 +203,12 @@ original disc yet. Use a separate memory card, and back it up first.
       says "dummy" or runs past its box. The translations are drafts. Also
       look at the player's comments (a weak short pass, a fast sprint) in
       his profile.
-
-### From earlier versions
-
 - [ ] *Short.* **Modern badges in each language.** Look at the position,
       staff, captain and set-piece badges and the shirt numbers in the
       squad lists, a player's detail page and the match tactics screen,
       in French, German, Italian and Spanish: the letters should read
       right and sit inside their boxes, and the Italian TQ should read
-      TQ. (English is seen: the shirt numbers, the detail page's
-      positions with a forward as FW, and the squad, transfer, scout and
-      tactics lists.)
-- [ ] *Short.* **Modern badges on Classic.** A Classic career saves and
-      loads on the original disc and back (the badges store nothing in a
-      save).
-- [ ] *Short.* **Money up to 12 digits** on the screens other than the
-      Club House (seen there): the finances, transfer and sponsor
-      screens. Large amounts should show whole, with nothing overlapping.
-- [ ] *Career.* **Sponsor eras.** Over two or three seasons, watch a few
-      sponsors' "Operation" line on the Sponsor screen: every three
-      seasons each one may move a step better or worse. The descriptions
-      no longer talk about how the company is doing.
-- [ ] *Short.* **Bigger grounds show bigger sponsors.** Compare the
-      advert boards at a big ground (a top club's) with a small one's: the
-      big ground should show big companies, and the small one small
-      companies. The rival's BIG-BANG boards should only show at its own
-      ground.
-- [ ] *Short.* **The adidas board** at every ground shows the original
-      adidas picture, with no other logo over it.
+      TQ. (English is seen.)
 - [ ] *Short.* **The player editor with VPF Import on.** Set VPF Import
       to On in the game settings. With no edited player in your club, at
       a year start (week 1, July; you must be in the top division or past
@@ -231,9 +225,6 @@ original disc yet. Use a separate memory card, and back it up first.
       spoken name in the editor, play a match and listen. 252 of the
       2,077 names were checked by ear; if the commentator says a name
       differently from how the list spells it, tell us both.
-- [ ] *Short.* **Legends.** Build a player named after a legend in the
-      list (for example "franz beckenbauer" as a defender for Germany)
-      and say whether he gets the legend's abilities.
 - [ ] *Career.* **Sponsors follow the world ranking.** Play past the end
       of your first season. Find a computer club that moved far up or
       down the world ranking (Information, All Clubs Ranking). Its main
@@ -243,17 +234,6 @@ original disc yet. Use a separate memory card, and back it up first.
 - [ ] *Short.* **The real names in French, German, Italian or Spanish.**
       The news and rules texts that name a competition are hand-edited
       in those languages and haven't been seen in the game.
-- [ ] *Season.* **Computer clubs' sponsors and kit makers.** Every club
-      shows a main sponsor and a supplier logo on its kit, each logo
-      real and none blank, broken or oversized, two clubs differing, and
-      the sponsors changing after a season. Seen on Real Betis, the
-      English, Australian and New Zealand clubs and England's national
-      team. Still to check: the other leagues, and the Italian, Spanish
-      and Dutch clubs (Milan, Barcelona, Ajax and some smaller ones),
-      whose kits are generated in the club's colours: say which look
-      wrong (colours or pattern) and what they should be. Your own
-      club's and the rival's sponsors stay the game's own (the Sponsor
-      screen, and the rival's kit in a match).
 - [ ] *Career.* **Club eras: managers.** Play a season and into the next
       two. A computer club changes manager every three seasons, a third
       of the clubs each year (the first changes come in 2007-08, 2008-09
@@ -270,12 +250,48 @@ original disc yet. Use a separate memory card, and back it up first.
       design it is. Check a club that hasn't changed yet as the control,
       and a club after its second or third change. Say which kits look
       wrong.
-- [ ] *Short.* **Keeper kits and the club-creation presets.** One of the
-      114 clubs with generated kits (Milan, Barcelona, Ajax and others)
-      shows proper home and away keeper kits in a match, and creating a
-      club starts from kits that show the shirt number and an emblem.
+- [ ] *Short.* **The club-creation presets.** Creating a club starts from
+      kits that show the shirt number and an emblem. (The generated
+      clubs' keeper kits are seen.)
 
 ## Full and Max
+
+### New in 0.10.0
+
+- [ ] *Season.* **The restored scenes.** On the first turn of October in
+      your first season, the secretary should show you round the
+      Facilities Dept., once only. On the first turn of every May she
+      should say that June is the season's last month. Check that each
+      scene plays with her face and name, that the text fits its window
+      in English and in one other language, and that nothing else in
+      those turns goes missing.
+- [ ] *Season.* **Injury notices for two or three players.** When two or
+      three of your players are hurt in one match, the next turn should
+      bring one notice naming all of them, each with his injury and time
+      out, instead of one notice each. Three hurt in one training
+      session should bring one notice after training. One injured
+      player, or four and more, should get the usual notices.
+- [ ] *Career.* **The agent's return and the national team's lines.** A
+      player agent's first visit should open with his introduction as
+      before; from his second visit on he should greet you as someone he
+      has met. A player back from a final stage his nation finished
+      second in should say they came so close to the title, instead of
+      "an unlucky result". A player whose nation won its qualifying group
+      (back in June) or the play-off (back in November) should say they
+      came through the qualifiers and he hopes to be called up for the
+      finals; one whose nation came second in its group, or lost the
+      play-off, should get the usual line.
+- [ ] *Career.* **Promoted clubs hold on better** (now in Full too). Just
+      after a year end, the bottom clubs of the first division of one of
+      the six nations highest in the UEFA ranking should show a higher
+      standing on their Information screen than on the original disc.
+      Over a few seasons, note how often a promoted club goes straight
+      back down.
+- [ ] *Season.* **A harsher end, from your first real season.** Start a
+      new career and finish 2006-07 last in a second division: the
+      warning should come near the end and the game should end at the
+      season's end. In 0.9.0 the club dropped into the third tier
+      instead. A save state from just before the last match helps.
 
 ### From earlier versions
 
@@ -289,18 +305,11 @@ original disc yet. Use a separate memory card, and back it up first.
       Oceania), and that the career saves and loads past a year end.
       (Gaming's logo on your kit and both boards at your ground are
       seen.)
-- [ ] *Season.* **The lower cups' brackets.** In a German career, play
-      from December to April. The German Club Cup's bracket should read
-      as a tree, with each round on its own row, through to its final and
-      the round names on the end of tournament screen. Another nation's
-      lower cup the same way. Start a new career for this.
 - [ ] *Career.* **The salesman's special training coach.** In a career
       from season 8, when the coach visits: hire him, and check that his
       "worked wonders" follow-up comes, then the "has waned" message a
       month (8 turns) after it. Your players' attack patterns should be
       boosted in between.
-- [ ] *Season.* **A harsher end.** Finishing last in the second
-      division ends the game after that one season.
 - [ ] *Short.* **The third tier's text in French, German, Italian or
       Spanish** (the English is tested): the advisor's introduction, the
       Game Over help, the 2nd German League's rules screen and its
@@ -313,26 +322,42 @@ original disc yet. Use a separate memory card, and back it up first.
 - [ ] *Career.* **The third tier's clubs in the eras.** A third-tier club
       (the playoff clubs of the hidden tier) changes manager and kit
       like the rest, after its second change too.
-- [ ] *Season.* **Fairer fixtures further on.** On the Schedule screen,
-      an English second-division club's home and away games alternate
-      through a whole season (the first 16 games are seen), and so do
-      another rebuilt league's (a 22-club league, or VS). A German
-      season isn't enough: its leagues aren't among the rebuilt ones.
+- [ ] *Season.* **Fairer fixtures in the other rebuilt leagues.** On the
+      Schedule screen, a 22-club league's home and away games alternate
+      through a whole season, and so do VS's. (An English season is
+      seen. A German season isn't a test: its leagues aren't among the
+      rebuilt ones.)
 
 ## Max only
 
-### New in 0.9.0
+### New in 0.10.0
+
+- [ ] *Career.* **Your world rank and your reputation together.** In the
+      first season everything should be as in the original game. Once
+      your club has a world position (World Ranking screen), it counts as
+      only as big as the lower of its reputation and its position: a club
+      with a high reputation but a low world position should find fewer
+      stars through its scouts, see weaker players on the Transfer List,
+      be asked lower salaries and sell fewer season tickets than it
+      would without the change. (A star from the rival refuses for your
+      first ten seasons whatever your rank, and so does one from a club
+      with under 20 players.) A club in the top 105 with a high
+      reputation should get the PR events' top-club bonus.
+- [ ] *Career.* **The Transfer List for small and big clubs.** A new small
+      club should see only players up to rank 3 in its first season, and
+      up to rank 2 once it is ranked near the bottom. For a club among
+      the biggest (world positions 1 to 83), the stars out of contract
+      in the news should show on the Transfer List and can be signed.
+      Expect few: a club releases one only once he is past his peak, in
+      July. Say whether the list of 30 shows them often enough.
+
+### From earlier versions
 
 - [ ] *Season.* **An off year costs reputation.** Reputation is hidden,
       so save states tell us most: one before and one after a loss, and
       one before and one after a year end. When your club falls, the
       rival's "World-class" (or better) text on its Information screen
       should stay.
-- [ ] *Career.* **Promoted clubs hold on better.** Just after a year end,
-      the bottom clubs of the first division of one of the six nations
-      highest in the UEFA ranking should show a higher standing on their
-      Information screen than on the original disc. Over a few seasons,
-      note how often a promoted club goes straight back down.
 - [ ] *Career.* **Players reach their full potential.** A young player
       trained for a season or two should keep improving past where the
       original game stops him, and a rapid improvement can take an
@@ -344,37 +369,14 @@ original disc yet. Use a separate memory card, and back it up first.
       look like the original game's. After the first year end, note your
       world position (World Ranking screen) and the sponsors offered: a
       higher place should bring more of the dearer sponsors,
-      sub-sponsors as well. Over a few offers, the same sponsors should
-      not keep coming back in the same order.
-- [ ] *Career.* **Your world rank in place of your reputation.** In the
-      first season the scouts and the Transfer List should find what the
-      original game finds. Once your club has a world position, a club
-      high in the ranking should find stars through its scouts while its
-      reputation is still low, and be able to talk to them (a star from
-      the rival refuses for your first ten seasons, and so does one from
-      a club with under 20 players). A club in the top 105 should get
-      the PR events' top-club bonus.
-- [ ] *Career.* **The stars on the Transfer List.** For a club among the
-      biggest (world positions 1 to 83), the best free agents, the stars
-      out of contract in the news, should show on the Transfer List and
-      can be signed: say whether the list of 30 shows them often enough.
-      A new small club should see only modest players.
-
-### From earlier versions
-
-- [ ] *Season.* **Long injuries twice as common**, mostly for tired
-      players: over a season, rotate one squad and run another into the
-      ground, and compare.
+      sub-sponsors as well.
 - [ ] *Short.* **Overseas bases**: investing in a base and its upkeep
       should cost twice as much as on the original disc (setting one up
-      is seen at twice the cost). Give the figures if you can.
-- [ ] *Short.* **Transfer fees by player rank.** On the Post Player
-      screen the estimate for a player of the lowest ranks (0 to 5) is
-      the original game's, and for ranks 6 to 11 about 1.5 times it: an
-      18-year-old of rank 10 that showed £12.3M in 0.5.1 should show
-      about £6.2M, in the same career and week. Fees above £120M, up to
-      about £246M for the very best player at a top club, also need a
-      look, and whether the transfer screens show them correctly.
+      is seen at twice the cost). Give the figures for one region and
+      level if you can, with the original game's for the same.
+- [ ] *Career.* **Transfer fees above £120M.** The very best player at a
+      top club can cost up to about £246M: say what the transfer screens
+      show for such a fee. (The fees by rank at the low end are seen.)
 - [ ] *Season.* **The fanbase's crowds and TV offers**: a big fanbase
       brings bigger crowds and TV offers than a small one, and sells
       more merchandise at the top of the scale (lower merchandise income
@@ -390,17 +392,42 @@ original disc yet. Use a separate memory card, and back it up first.
 
 ## The Japanese release
 
-New in 0.9.0: patches for the Japanese release, *Pro Soccer
-Club o Tsukurou! Europe Championship* (see the README's [Japanese
-release](README.md#the-japanese-release)). Each edition makes the same
-changes there as on the European disc, so every check above applies to
-it too. Only one has been tried in the game on the Japanese disc so far:
-Full's third tier boots, starts a career, reaches the opening playoffs
-with the same teams as on the European disc, and saves and loads
-(Nexxus's report, 2026-11-12). The checks below are for the Japanese
-disc only. They come from LMAST-Reverse at commit
-[`cf4c73c`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/cf4c73c00e216b44f0f959bd5c55e7d1d8d4e740/TESTING.md#the-japanese-release).
+Patches for the Japanese release, *Pro Soccer Club o Tsukurou! Europe
+Championship* (see the README's [Japanese
+release](README.md#the-japanese-release)), came in 0.9.0. Each edition
+makes the same changes there as on the European disc, so every check
+above applies to it too. Only one has been tried in the game on the
+Japanese disc so far: Full's third tier boots, starts a career, reaches
+the opening playoffs with the same teams as on the European disc, and
+saves and loads (Nexxus's report, 2026-11-12). The checks below are for
+the Japanese disc only. They come from LMAST-Reverse at commit
+[`bc45a8a`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bc45a8a50f1bfbd938de616930a74b56e69eb9a8/TESTING.md#the-japanese-release).
 You don't need to read Japanese for any of them except the last.
+
+### New in 0.10.0
+
+- [ ] *Short.* **Team Stats (Classic, Full and Max).** Start or load a
+      career and open the Information menu. A fifth heading, チームスタッツ,
+      after トロフィー, should open a page with six headings and a number
+      under each: club status, status rank, club rank, popularity rank,
+      world ranking points and difficulty. A new club shows status rank
+      8 and popularity rank 6. The text should fit the window with
+      nothing cut off, and closing the page should go back to the menu.
+- [ ] *Season.* **The restored scenes (Full and Max).** On the first turn
+      of October in your first season, the secretary should show you
+      round the Facilities Dept. (施設管理部), and on the first turn of
+      May she should say June is the season's last month, each with her
+      face and name. When two or three of your players are hurt in one
+      match, one notice should name them all. The rest is as in the
+      European check (the agent's return, the national team's lines).
+      Look for a scene with no face or name, text cut off, or a turn
+      that hangs.
+- [ ] *Season.* **The rival calls you さん (every edition).** Play until
+      the rival's first letter arrives in your mail (he writes after a
+      winning run or a big signing) and say whether it opens
+      「やあ<your name>さん。」 instead of くん.
+
+### From earlier versions
 
 - [ ] *Season.* **A career past the opening playoffs (Max).** Start a
       career, play through the playoffs into the first season and a few
@@ -450,11 +477,12 @@ You don't need to read Japanese for any of them except the last.
       Signed as main sponsor, its logo should show on the kit and on
       your ground's boards in a home match, with no other board changed.
 - [ ] *Short.* **For readers of Japanese: the new text.** The katakana
-      real names and the third tier's rules text were written by Claude,
-      and nobody on the project reads Japanese. Read them for spelling,
+      real names, the third tier's rules text, the Team Stats page and
+      three lines of the restored scenes were written by Claude, and
+      nobody on the project reads Japanese. Read them for spelling,
       grammar, tone and fit, and say what to change. The rules text is
       listed in LMAST-Reverse's
-      [`TESTING.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/cf4c73c00e216b44f0f959bd5c55e7d1d8d4e740/TESTING.md#the-third-tiers-rules-text-in-japanese-in-need-of-a-checker).
+      [`TESTING.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bc45a8a50f1bfbd938de616930a74b56e69eb9a8/TESTING.md#the-third-tiers-rules-text-in-japanese-in-need-of-a-checker).
 
 ## Match bugs from the original game
 
