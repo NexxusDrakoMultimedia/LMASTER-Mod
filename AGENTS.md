@@ -32,7 +32,7 @@ and zips them with the player docs. It contains no game data, no mod code and no
 | `logos/` | the Nexxus Drako Multimedia and Nexxus Drako Gaming logos (all rights reserved) for the two sponsor Easter eggs, `nxd-` for Multimedia (the big sponsor) and `ndg-` for Gaming (the small one): `*-adboard.png` (512×128, the board; Multimedia's from LMAST-Realism, Gaming's made from it), `*-banner-clear-red-text.png` (the 128×64 logo), `*-square-clear-red-text.png` (the 64×64 logo), and spare versions |
 | `docs/RELEASING.md` | the maintainer's release guide, including how versions are numbered |
 | `docs/social/` | the opening posts of the mod's Discord and Neoseeker threads |
-| `build/`, `dist/` | scratch and output, git-ignored. The build clears `build/` |
+| `build/`, `dist/` | scratch and output, git-ignored. The build rewrites `build/build.log` and replaces `dist/LMASTER-Mod-<version>/` |
 
 The mod's code and research live in the sibling repos
 [LMAST-Reverse](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse)
@@ -192,8 +192,11 @@ build, test in PCSX2, commit, tag, publish, announce.
   PowerShell.
 - Build in the background and wait for it to finish. Don't poll, and
   don't start a second build while one is running.
-- The build clears `build/`, so keep drafts (release notes, posts) out
-  of it, or write them after the build finishes.
+- The build doesn't clear `build/`. It overwrites `build/build.log`,
+  writes each edition's disc and check files there (and removes them
+  unless `--keep-isos`), and replaces `dist/LMASTER-Mod-<version>/`.
+  Keep drafts (release notes, posts) out of both anyway, and never
+  name one `build.log` or `LMASTER-Mod-*`.
 - The disc images used to build are the user's own Redump dumps (PAL
   and Japanese), kept in the LMAST-Reverse folder. The Japanese
   editions' `modern-font` also needs Noto Sans JP installed.
