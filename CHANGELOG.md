@@ -38,8 +38,9 @@ secretary with no text, and the game hung. 0.11.0 fixes all six
 scenes, and gives each a title above its window. Every edition's
 computer clubs now play attack moves the original game had but never
 loaded. Max gets longer 3D matches, more attack patterns and fairer
-ratings in simulated matches. Some editions' PCSX2 code (CRC) may
-change, so check the widescreen table in the README.
+ratings in simulated matches. Full and Max's PCSX2 code (CRC) changes
+on both discs, so Full and Max players need the new widescreen files
+(see the README). Lite and Classic keep theirs.
 
 **If your 0.10.0 Full or Max career is stuck on the October scene,**
 load a memory card save from before that turn on the 0.11.0 disc. A
