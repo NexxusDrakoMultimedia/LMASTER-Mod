@@ -8,13 +8,13 @@ edition. The tools prove each patch writes the right bytes, but not that
 the game does what we think with them. Anyone with the game and PCSX2
 can help, and no code is needed.
 
-This list is for **LMASTER Mod 0.10.0**, built from LMAST-Reverse commit
-[`bc45a8a`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/commit/bc45a8a50f1bfbd938de616930a74b56e69eb9a8).
+This list is for **LMASTER Mod 0.11.0**, built from LMAST-Reverse commit
+[`3b619fa`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/commit/3b619fa1a89256297272c9585f76f35312563a93).
 Its checks come from that commit's own
-[`TESTING.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bc45a8a50f1bfbd938de616930a74b56e69eb9a8/TESTING.md)
-and [`TODO.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bc45a8a50f1bfbd938de616930a74b56e69eb9a8/TODO.md),
+[`TESTING.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/3b619fa1a89256297272c9585f76f35312563a93/TESTING.md)
+and [`TODO.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/3b619fa1a89256297272c9585f76f35312563a93/TODO.md),
 and the status column of its
-[`LMASTER_MOD.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bc45a8a50f1bfbd938de616930a74b56e69eb9a8/DOC/LMASTER_MOD.md#status).
+[`LMASTER_MOD.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/3b619fa1a89256297272c9585f76f35312563a93/DOC/LMASTER_MOD.md#status).
 The mod's code and its full test history live there; this file picks out
 what the four editions players download still need.
 
@@ -26,7 +26,7 @@ what the four editions players download still need.
    - *Season*: part of a season or more.
    - *Career*: several seasons.
 
-   The checks marked **New in 0.10.0** matter most: nobody has played
+   The checks marked **New in 0.11.0** matter most: nobody has played
    them yet. `TESTING.html` in the release zip has the same checks as a
    sheet you tick in your browser, which writes the report for you.
 2. **Patch your disc** as the [README](README.md) shows. Use a separate
@@ -48,7 +48,7 @@ what the four editions players download still need.
    ```text
    Check:      (the check's name from TESTING.md)
    Edition:    Lite / Classic / Full / Max
-   Version:    0.10.0
+   Version:    0.11.0
    Disc:       European / Japanese
    Date:       YYYY-MM-DD
    Language:   English / French / German / Italian / Spanish / Japanese
@@ -65,7 +65,20 @@ name to use.
 
 ## All four editions (Lite, Classic, Full and Max)
 
-### New in 0.10.0
+### New in 0.11.0
+
+- [ ] *Season.* **The computer clubs' new attack moves.** Every edition
+      now loads 27 alternative attack patterns and 11 basic moves the
+      original game never used. Over a few matches against computer
+      clubs, watch their set moves (a run down the wing, a one-two, a
+      cross from a set position). Say if a move looks broken: the ball
+      kicked straight out of play, a player who runs the wrong way or
+      stands still, or a match that hangs at kick-off. Start each match
+      from a memory card save, not a save state taken in a match. Basic
+      moves 11, 21 and 34 and alternatives 141 and 157 are seen playing
+      normally.
+
+### From earlier versions
 
 - [ ] *Short.* **Positions learned from matches.** Before a match, note
       the position familiarity of a full back, a centre back and an
@@ -73,21 +86,15 @@ name to use.
       match and look again: their own position should have grown, as it
       doesn't on the original disc. Save states before and after the
       match tell us most.
-- [ ] *Short.* **No club twice in the pre-season list.** Boot the disc
-      fresh (a save state brings back the old code), load a career save
-      from the end of a season, and open Schedule, then Pre-season
-      match, at the start of the next season, a few times over a few
-      weeks. No club should show twice; a list may now hold 11 clubs
-      instead of 12.
-- [ ] *Season.* **The club owner as they/them.** Play a few months in
-      English and say whether any line still calls you he, his or Mr.
-      Look at the fans' comments on the Information screen, the news
-      after a stadium is built or on the club's finances at a season's
-      end, and the secretary's "One of our players has been called up".
-      If you can, also try Italian (the staff greet you without
-      "Signor") or German (the staff no longer call you "Chef"). Say
-      whether any changed line runs past its box. (The new club's
-      opening newspapers are seen in English.)
+- [ ] *Season.* **The club owner as they/them, in other languages.**
+      Play a few months in French, German, Italian or Spanish and say
+      whether any line still treats you as a man. Look at the fans'
+      comments on the Information screen, the news after a stadium is
+      built or on the club's finances at a season's end, and the
+      secretary's line when a player is called up. In Italian the staff
+      should greet you without "Signor", and in German they should no
+      longer call you "Chef". Say whether any changed line runs past its
+      box. (English is seen: Nexxus's report, 0.10.0 Max, 2026-12-22.)
 - [ ] *Short.* **Lite only, European disc: both text fixes together.**
       Start a new career in French, German or Spanish and open the Game
       Over conditions for Spain or the Netherlands: point 2 should name
@@ -97,9 +104,6 @@ name to use.
       listo para". In German, wherever the club cups are listed, the
       Golden Club Cup and the World Club Cup should have German names.
       Say whether any text is garbled or missing.
-
-### From earlier versions
-
 - [ ] *Career.* **The credits roll after a real ending.** Win the 1st
       Division or the Champions League and watch the roll: after SEGA's
       credits it should go on to "LMAST Reverse", the contributors,
@@ -169,25 +173,25 @@ happens to show:
 
 ## Classic, Full and Max
 
-### New in 0.10.0
+### New in 0.11.0
 
-- [ ] *Season.* **Sponsor offers shuffled whole.** Over a few offers,
-      main and sub alike, the same sponsors should not keep coming back
-      in the same order, as they do on the original disc. On Classic, a
-      career saved after taking one of the offered sponsors should load
-      and play on the original disc.
+- [ ] *Short.* **The Bundesliga board at the press conference.** In a
+      German career, play to the pre-season press conference: the
+      Bundesliga logo should sit on the white backdrop, not on a black
+      square. Also say whether the league logos and crests elsewhere (the
+      menus, a match) look as they did in 0.10.0.
+
+### From earlier versions
+
+- [ ] *Season.* **Classic only: a shuffled sponsor on the original
+      disc.** A Classic career saved after taking one of the offered
+      sponsors should load and play on the original disc. (The offers are
+      seen shuffled: Nexxus's report, 0.10.0 Max, 2026-12-22.)
 - [ ] *Short.* **Legend names in any case.** No legend in the original
       list has an accent, so for now check that nothing broke: in the
       player editor, build a player named "BECKENBAUER" (in capitals,
       Germany, a defender) and one named "beckenbauer". Both should come
       out as the legend.
-- [ ] *Short.* **Bold headlines in the modern font.** Boot the disc fresh
-      (a save state brings back the old code), load a career save, open
-      the newspaper and look at the headlines: one solid bold line, with
-      no doubled "!" or ".".
-
-### From earlier versions
-
 - [ ] *Short.* **Legends for imported players** (European disc). You
       need a *Virtua Pro Football* save on the memory card with an edit
       player named as a legend (for example "beckenbauer"), of the
@@ -256,21 +260,27 @@ happens to show:
 
 ## Full and Max
 
-### New in 0.10.0
+### New in 0.11.0
+
+In 0.10.0 these scenes hung the game. 0.11.0 fixes them and gives each
+a title above its window. Every scene below should play with a title,
+and none should hang. Boot the 0.11.0 disc fresh and play from a memory
+card save: a save state brings back the old disc's code.
 
 - [ ] *Season.* **The restored scenes.** On the first turn of October in
       your first season, the secretary should show you round the
-      Facilities Dept., once only. On the first turn of every May she
-      should say that June is the season's last month. Check that each
-      scene plays with her face and name, that the text fits its window
-      in English and in one other language, and that nothing else in
-      those turns goes missing.
+      Facilities Dept. under the title "Secretary's report" (seen once
+      in English). Check that it plays once only, and in one other
+      language. On the first turn of every May she should say that June
+      is the season's last month, under the same title. Check that each
+      scene plays with her face and name, that the text fits its window,
+      and that nothing else in those turns goes missing.
 - [ ] *Season.* **Injury notices for two or three players.** When two or
       three of your players are hurt in one match, the next turn should
-      bring one notice naming all of them, each with his injury and time
-      out, instead of one notice each. Three hurt in one training
-      session should bring one notice after training. One injured
-      player, or four and more, should get the usual notices.
+      bring one notice, with a title, naming all of them, each with his
+      injury and time out, instead of one notice each. Three hurt in one
+      training session should bring one notice after training. One
+      injured player, or four and more, should get the usual notices.
 - [ ] *Career.* **The agent's return and the national team's lines.** A
       player agent's first visit should open with his introduction as
       before; from his second visit on he should greet you as someone he
@@ -280,7 +290,11 @@ happens to show:
       (back in June) or the play-off (back in November) should say they
       came through the qualifiers and he hopes to be called up for the
       finals; one whose nation came second in its group, or lost the
-      play-off, should get the usual line.
+      play-off, should get the usual line. Each scene should have a
+      title.
+
+### From earlier versions
+
 - [ ] *Career.* **Promoted clubs hold on better** (now in Full too). Just
       after a year end, the bottom clubs of the first division of one of
       the six nations highest in the UEFA ranking should show a higher
@@ -292,9 +306,6 @@ happens to show:
       warning should come near the end and the game should end at the
       season's end. In 0.9.0 the club dropped into the third tier
       instead. A save state from just before the last match helps.
-
-### From earlier versions
-
 - [ ] *Short, then Career.* **The Easter egg sponsors.** Nexxus Drako
       Gaming may be offered to a small club, and Nexxus Drako Multimedia
       to a big one (on Max, your world position decides). When one is
@@ -330,7 +341,29 @@ happens to show:
 
 ## Max only
 
-### New in 0.10.0
+### New in 0.11.0
+
+- [ ] *Short, then Season.* **Longer matches.** Play a 3D match and time
+      it: half-time should come after about 3 real minutes, with added
+      time as usual, and the players should be no more tired at full
+      time than in 0.10.0. Then play a quick match: say whether it runs
+      at the same pace. Over a season, the other clubs' simulated scores
+      should show about half as many goals again as the original game,
+      and extra time and penalties should still work.
+- [ ] *Season.* **More attack patterns.** Over two or three matches,
+      each club should start a few attack patterns a match (the original
+      game: about one), from where the move's diagram on the Tactics
+      screen begins or a little deeper on the same wing. A flank move
+      should not run the ball out of play. Over a season, say whether the
+      scores and results still look believable.
+- [ ] *Short.* **Ratings in simulated matches.** Skip a few matches and
+      look at the other clubs' player ratings, and your own after a
+      simulated match. Every rating should be a half point from 4.0 to
+      9.0, a good player in a plain draw should get about 6.5, and the
+      man of the match should still be the best rated. Say whether a
+      season's averages look like those of your 3D matches.
+
+### From earlier versions
 
 - [ ] *Career.* **Your world rank and your reputation together.** In the
       first season everything should be as in the original game. Once
@@ -350,9 +383,6 @@ happens to show:
       in the news should show on the Transfer List and can be signed.
       Expect few: a club releases one only once he is past his peak, in
       July. Say whether the list of 30 shows them often enough.
-
-### From earlier versions
-
 - [ ] *Season.* **An off year costs reputation.** Reputation is hidden,
       so save states tell us most: one before and one after a loss, and
       one before and one after a year end. When your club falls, the
@@ -401,10 +431,24 @@ Japanese disc so far: Full's third tier boots, starts a career, reaches
 the opening playoffs with the same teams as on the European disc, and
 saves and loads (Nexxus's report, 2026-11-12). The checks below are for
 the Japanese disc only. They come from LMAST-Reverse at commit
-[`bc45a8a`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bc45a8a50f1bfbd938de616930a74b56e69eb9a8/TESTING.md#the-japanese-release).
+[`3b619fa`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/3b619fa1a89256297272c9585f76f35312563a93/TESTING.md#the-japanese-release).
 You don't need to read Japanese for any of them except the last.
 
-### New in 0.10.0
+### New in 0.11.0
+
+- [ ] *Season.* **The restored scenes (Full and Max).** In 0.10.0 these
+      hung the game; 0.11.0 fixes them and gives each a title. On the
+      first turn of October in your first season, the secretary should
+      show you round the Facilities Dept. (施設管理部), and on the first
+      turn of May she should say June is the season's last month, each
+      with a title above the window and her face and name. When two or
+      three of your players are hurt in one match, one notice should
+      name them all. The rest is as in the European check (the agent's
+      return, the national team's lines). Look for a scene with no title,
+      face or name, text cut off, or a turn that hangs. Play from a
+      memory card save, not a save state made on an older disc.
+
+### From earlier versions
 
 - [ ] *Short.* **Team Stats (Classic, Full and Max).** Start or load a
       career and open the Information menu. A fifth heading, チームスタッツ,
@@ -413,22 +457,10 @@ You don't need to read Japanese for any of them except the last.
       world ranking points and difficulty. A new club shows status rank
       8 and popularity rank 6. The text should fit the window with
       nothing cut off, and closing the page should go back to the menu.
-- [ ] *Season.* **The restored scenes (Full and Max).** On the first turn
-      of October in your first season, the secretary should show you
-      round the Facilities Dept. (施設管理部), and on the first turn of
-      May she should say June is the season's last month, each with her
-      face and name. When two or three of your players are hurt in one
-      match, one notice should name them all. The rest is as in the
-      European check (the agent's return, the national team's lines).
-      Look for a scene with no face or name, text cut off, or a turn
-      that hangs.
 - [ ] *Season.* **The rival calls you さん (every edition).** Play until
       the rival's first letter arrives in your mail (he writes after a
       winning run or a big signing) and say whether it opens
       「やあ<your name>さん。」 instead of くん.
-
-### From earlier versions
-
 - [ ] *Season.* **A career past the opening playoffs (Max).** Start a
       career, play through the playoffs into the first season and a few
       weeks of it, then save and load. Report anything that freezes,
@@ -449,7 +481,9 @@ You don't need to read Japanese for any of them except the last.
       in the new, thinner face, the letters and numbers in Roboto
       Condensed, nothing cut off at the edge and no stray dots beside the
       letters. Say if a sign looks wrong (the euro and pound signs, the
-      voiced half-width katakana).
+      voiced half-width katakana). The newspaper's headlines should be
+      one solid bold line, as seen on the European disc (Nexxus's
+      report, 0.10.0 Max, 2026-12-22).
 - [ ] *Short.* **Modern badges (Classic, Full and Max).** On a player's
       detail page and a squad list: SB, OM and CAP in the new letters, and
       the detailed position badges as on the European disc.
@@ -482,7 +516,7 @@ You don't need to read Japanese for any of them except the last.
       nobody on the project reads Japanese. Read them for spelling,
       grammar, tone and fit, and say what to change. The rules text is
       listed in LMAST-Reverse's
-      [`TESTING.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bc45a8a50f1bfbd938de616930a74b56e69eb9a8/TESTING.md#the-third-tiers-rules-text-in-japanese-in-need-of-a-checker).
+      [`TESTING.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/3b619fa1a89256297272c9585f76f35312563a93/TESTING.md#the-third-tiers-rules-text-in-japanese-in-need-of-a-checker).
 
 ## Match bugs from the original game
 
@@ -503,3 +537,12 @@ slot, the match and what was happening.
   front, who dribbles it straight out of play. Every edition stops this
   since 0.8.0 (seen in career matches): if it still happens, save a
   state.
+
+One more thing we'd like counted, on any disc, for a planned fix:
+
+- **Late goals.** Over 20 or more 3D or quick matches, write down the
+  minute of every goal from the match's goal list, and whether the
+  score was level or one goal apart just before it. The game swings
+  both sides' tactics hard in a close game's last five minutes, so we
+  expect far more goals from the 85th minute on, and in added time,
+  than in a real league.

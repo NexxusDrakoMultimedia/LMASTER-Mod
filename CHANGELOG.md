@@ -21,6 +21,83 @@ Please tell us how it goes.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-22
+
+Built from LMAST-Reverse commit
+[`3b619fa`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/commit/3b619fa1a89256297272c9585f76f35312563a93).
+How each change works, and how it was tested, is in that commit's
+[LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/3b619fa1a89256297272c9585f76f35312563a93/DOC/LMASTER_MOD.md).
+Classic, Full and Max's pictures are from LMAST-Realism commit
+[`0f8831b`](https://github.com/NexxusDrakoMultimedia/LMAST-Realism/commit/0f8831bf8e92cb8189676f4513a98947ac7b9233),
+the same as 0.10.0.
+
+**The restored scenes no longer hang, and clubs play more of their
+moves.** In 0.10.0, Full and Max froze on the restored scenes: the
+Facilities Dept. tour in October of your first season showed the
+secretary with no text, and the game hung. 0.11.0 fixes all six
+scenes, and gives each a title above its window. Every edition's
+computer clubs now play attack moves the original game had but never
+loaded. Max gets longer 3D matches, more attack patterns and fairer
+ratings in simulated matches. Some editions' PCSX2 code (CRC) may
+change, so check the widescreen table in the README.
+
+**If your 0.10.0 Full or Max career is stuck on the October scene,**
+load a memory card save from before that turn on the 0.11.0 disc. A
+save state keeps the old disc's code, so it will hang again.
+
+**Your saves aren't guaranteed to work in this version.** Nobody has
+loaded a 0.10.0 career on 0.11.0 yet. None of this version's changes
+store anything new in a save, and Lite and Classic still hold only
+changes that keep a career's save as the original game has it. Back up
+your memory card before you load a save you care about, and until
+1.0.0 don't get too attached to an LMASTER career: a later version may
+not load it.
+
+### Added (Lite, Classic, Full and Max)
+
+- **More varied attacks from the computer clubs.** The original game
+  holds 27 alternative versions of its attack patterns and 11 basic
+  moves that it never loads into a match. They now play: a computer
+  club plays each of its attack patterns as the usual move or its
+  alternative, and every team picks its basic moves from a wider set.
+  Moves that misplay in the game's own data are left out. Basic moves
+  11, 21 and 34 and alternatives 141 and 157 are seen playing normally.
+  *(needs extra testing)*
+
+### Changed (Max)
+
+- **Longer matches** (Ohayoghurt's idea). A 3D match lasts 6 real
+  minutes instead of 4, so each half is about 3 minutes. Simulated
+  matches play 14 attacks in normal time instead of 9, which should give
+  about half as many goals again. Extra time is unchanged.
+  *(needs extra testing)*
+- **Clubs use their attack patterns more.** In the original game a club
+  starts about one attack pattern a match. Clubs now try their patterns
+  twice as often, and each pattern may also start a little deeper on its
+  own wing, so a flank move stays on its flank. Not every attack becomes
+  a pattern. *(needs extra testing)*
+- **Fairer ratings in simulated matches.** A simulated match now rates
+  players as a 3D match does, in half points from 4.0 to 9.0, from a
+  slightly lower base, so skipped matches no longer hand out inflated
+  ratings. *(needs extra testing)*
+
+### Fixed (Classic, Full and Max)
+
+- **The Bundesliga board at the press conference.** Realism's logo
+  showed on a black square at the pre-season press conference in
+  Germany. Its see-through parts now keep the original picture's
+  colour, so it sits on the white backdrop. *(needs extra testing)*
+
+### Fixed (Full and Max)
+
+- **The restored scenes play instead of hanging.** All six scenes
+  restored in 0.10.0 now open their dialogue window, and each has a
+  title above it (the secretary's notices show "Secretary's report").
+  The October tour of the Facilities Dept. is seen playing in English
+  with its title, the secretary's face and her text. The other five
+  scenes, and the Japanese disc, still need checking.
+  *(needs extra testing)*
+
 ## [0.10.0] - 2026-12-19
 
 Built from LMAST-Reverse commit
@@ -1091,7 +1168,8 @@ The first testing release. Built from LMAST-Reverse commit
     TV offers. A small one brings less.
   - Merchandise stock costs more to make, so it earns smaller profits.
 
-[Unreleased]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.7.0...v0.8.0

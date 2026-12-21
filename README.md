@@ -12,9 +12,9 @@ of the 2005-06 season. Full and Max add those and a hidden third tier
 below each second division, and Max also makes the economy and injuries
 more of a challenge. The full list is in [CHANGELOG.md](CHANGELOG.md). How each
 change works, with what's been tested, is in LMAST-Reverse's
-[LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bc45a8a50f1bfbd938de616930a74b56e69eb9a8/DOC/LMASTER_MOD.md).
+[LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/3b619fa1a89256297272c9585f76f35312563a93/DOC/LMASTER_MOD.md).
 
-> **Version 0.10.0.** Some changes still need more testing in real games
+> **Version 0.11.0.** Some changes still need more testing in real games
 > (they're marked in the changelog). Keep a copy of your original disc
 > image and your memory card, and please tell us what you find (see
 > [Reporting a problem](#reporting-a-problem)).
@@ -89,7 +89,7 @@ career moves between them and the original disc either way.
    - Windows: **Delta Patcher** (recommended) or **xdelta UI**.
    - Mac or Linux: **xdelta3** (in most package managers, for example
      `brew install xdelta` or `sudo apt install xdelta3`).
-4. **This mod's files**: `LMASTER-Mod-0.10.0.zip` from the
+4. **This mod's files**: `LMASTER-Mod-0.11.0.zip` from the
    [Releases page](https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/releases).
    Unzip it anywhere.
 
@@ -126,9 +126,9 @@ it for future versions of the mod.
 
 1. Open Delta Patcher.
 2. **Original file:** choose your `.iso`.
-3. **XDelta patch:** choose `LMASTER-Mod-0.10.0-Lite.xdelta`,
-   `LMASTER-Mod-0.10.0-Classic.xdelta`, `LMASTER-Mod-0.10.0-Full.xdelta`
-   or `LMASTER-Mod-0.10.0-Max.xdelta`. For the Japanese release, choose
+3. **XDelta patch:** choose `LMASTER-Mod-0.11.0-Lite.xdelta`,
+   `LMASTER-Mod-0.11.0-Classic.xdelta`, `LMASTER-Mod-0.11.0-Full.xdelta`
+   or `LMASTER-Mod-0.11.0-Max.xdelta`. For the Japanese release, choose
    the file of the same edition in the `Japan` folder.
 4. Click the cog icon and **untick "Backup original file"** if you
    already made a copy (it saves several GB). Click **Apply patch**.
@@ -139,7 +139,7 @@ it for future versions of the mod.
 **With xdelta3 (Mac, Linux or Windows command line):**
 
 ```bash
-xdelta3 -d -s "original.iso" "LMASTER-Mod-0.10.0-Full.xdelta" "LMASTER Full.iso"
+xdelta3 -d -s "original.iso" "LMASTER-Mod-0.11.0-Full.xdelta" "LMASTER Full.iso"
 ```
 
 **"The file you are trying to patch is not the right one"** means your
@@ -181,6 +181,11 @@ an LMASTER career before 1.0.0: a later version may need a new one.
   careers. **Both need a new career.** The third tier makes the save
   bigger, so careers from the original game, Lite or Classic won't load
   on them. Those careers stay safe on the card for the game they came from.
+  - Coming from 0.10.0: nobody has loaded a 0.10.0 career on 0.11.0
+    yet. Back up your memory card first, and tell us how it goes. If a
+    Full or Max career hangs on the October scene of its first season,
+    load a memory card save from before that turn on the 0.11.0 disc: a
+    save state keeps the old disc's code and hangs again.
   - Coming from 0.9.0: nobody has loaded a 0.9.0 career on 0.10.0 yet.
     Back up your memory card first, and tell us how it goes. Full's two
     new balance changes and Max's world ranking rules are made for a
@@ -302,7 +307,7 @@ Found a bug, a crash, or something that doesn't look right? Please
 [open an issue](https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/issues)
 and tell us:
 
-- which edition (Lite, Classic, Full or Max), version (0.10.0) and disc
+- which edition (Lite, Classic, Full or Max), version (0.11.0) and disc
   (European or Japanese),
 - what you were doing, and what happened,
 - a screenshot if you can,
@@ -394,4 +399,4 @@ show its sponsor Easter egg, and may not be reused.
 How releases are built and numbered: [docs/RELEASING.md](docs/RELEASING.md).
 The editions, groups and switches this release is built from are
 described in LMAST-Reverse's
-[LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bc45a8a50f1bfbd938de616930a74b56e69eb9a8/DOC/LMASTER_MOD.md#the-switch-levels).
+[LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/3b619fa1a89256297272c9585f76f35312563a93/DOC/LMASTER_MOD.md#the-switch-levels).
