@@ -8,6 +8,10 @@
 **Pyra Drake**, [Nexxus Drako Multimedia](https://github.com/NexxusDrakoMultimedia):
 mod design, reverse engineering, in-game testing, release.
 
+**Ohayoghurt** on the LMAST Discord: the ideas behind Max's longer
+matches (0.11.0) and promoted clubs holding on better in Full and Max
+(0.10.0).
+
 Every change in the mod comes from the
 [LMAST-Reverse](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse)
 project, which documents how the game works and builds the patches. Its

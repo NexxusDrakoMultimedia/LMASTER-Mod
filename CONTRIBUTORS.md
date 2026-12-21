@@ -38,9 +38,12 @@ git log --format="%(trailers:key=Co-Authored-By,valueonly)" | sort | uniq -c
 ## Testers and reporters
 
 Everyone who tests a release or reports a problem is credited here and
-in the document that records the finding, by the name they choose. No
-one is listed yet apart from the maintainer. See
+in the document that records the finding, by the name they choose. See
 [Getting listed](#getting-listed).
+
+| Contributor | Contribution |
+|---|---|
+| **Ohayoghurt** on the LMAST Discord | the idea of longer matches, Max's `long-matches` (0.11.0), and of promoted clubs holding on better, Full and Max's `top-flight-floor` (0.10.0). Their research for LMAST-Reverse is credited in [its `CONTRIBUTORS.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/master/CONTRIBUTORS.md) |
 
 ## Community
 
