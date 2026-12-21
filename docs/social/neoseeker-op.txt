@@ -1,7 +1,7 @@
 [div align=center][b][size=4]LMASTER Mod[/size][/b]
 [i]A fan-made fix-and-restore mod for Let's Make a Soccer Team! on PlayStation 2 (European and Japanese releases)[/i]
 
-[b]Current version: 0.10.0[/b] (2026-12-19)
+[b]Current version: 0.11.0[/b] (2026-12-22)
 [link name=Download]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/releases/latest[/link], [link name=Changelog]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/blob/main/CHANGELOG.md[/link], [link name=Full instructions (README)]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod#readme[/link], [link name=Report a problem]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/issues[/link][/div]
 
 [b][size=3]What is it?[/size][/b]
@@ -30,6 +30,7 @@ You can have all four: patch a copy of the disc for each. Lite and Classic use t
 [li]Drills have the right names, coaches' training plans match their policy, and season tickets sell by club status.
 [li]Pressing counts at every level, your rival's manager matches the rival's style, and computer managers' match policy counts.
 [li]Both sides play through balls, throw-ins no longer go straight out of play, and the nearest team-mate chases an overhit pass.
+[li]Computer clubs play the attack moves the original game had but never loaded.
 [li]Computer clubs no longer tire all season, and take off their tired and injured players.
 [li]The travelling salesman's boots and headphones do what they promise, sponsor fees come in whole £20,000s, and players imported from Virtua Pro Football no longer arrive as part-time goalkeepers.
 [li]The restored "Renew Mobile Site" PR event and "two months" and "nine months" injury lines, and fixes to wrong texts, crests, injuries and popularity.
@@ -49,7 +50,8 @@ You can have all four: patch a copy of the disc for each. Lite and Classic use t
 [b]Full and Max[/b]
 [ul]
 [li][b]A third tier[/b] in every nation, played out of sight, with promotion and relegation, and its own pages in the Information menu. Finish last in the second division and it's game over.
-[li]Fairer league fixtures, and national cups that finish before the season ends.
+[li]Six dialogue scenes cut from the original game play again.
+[li]Fairer league fixtures, national cups that finish before the season ends, and promoted clubs that hold on better.
 [li]The salesman's special training coach teaches what he promises.
 [li]An Easter egg: two extra sponsors to find.
 [/ul]
@@ -58,7 +60,8 @@ You can have all four: patch a copy of the disc for each. Lite and Classic use t
 [ul]
 [li]A harder economy: dearer facilities, wider ticket prices, smaller late-game income.
 [li]Balance changes to injuries, transfer fees, reputation, fans, merchandise, PR, camps and tours. An off year costs reputation.
-[li]Your world ranking decides your sponsors, your scouts and the stars on the Transfer List. Promoted clubs hold on better, and players grow to their full potential.
+[li]Your world ranking decides your sponsors, your scouts and the stars on the Transfer List, and players grow to their full potential.
+[li]Longer matches, clubs that use their attack patterns more, and fair ratings in simulated matches.
 [/ul]
 
 The [link name=changelog]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/blob/main/CHANGELOG.md[/link] lists every change, with which edition has it.
