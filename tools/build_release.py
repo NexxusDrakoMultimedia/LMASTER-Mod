@@ -27,9 +27,19 @@ against the edition in release.toml and the pinned commit, its CRC against
 the one the build found, and every write must name its switch; its
 `manifest.py changes` report goes into build/build.log.
 
+It also packs LMAST-Reverse's mod editor, save editor and randomizer as
+Windows programs that need no Python (its SRC/makeexe.py, which checks
+every packed tool against Python) and zips them on their own, with what
+they need to build an edition: VERSION, fonts/ and logos/ of this repo and
+the pinned LMAST-Realism's pictures, so a run string gives everyone the
+same disc. They are not in the mod's zip: the programs aren't signed, and
+a virus scanner that dislikes them must not stop anyone getting the patch.
+
 Usage (from this repo's root):
     python tools/build_release.py <pal.iso> <japan.iso> [--keep-isos] [--allow-dirty]
-One image per [[disc]] of release.toml, in its order.
+    python tools/build_release.py --tools-only [--allow-dirty]
+One image per [[disc]] of release.toml, in its order. --tools-only makes
+only the tools' zip.
 
 Writes build/ (scratch, git-ignored) and dist/ (git-ignored):
     dist/LMASTER-Mod-<version>/            the folder players get
@@ -45,9 +55,17 @@ Writes build/ (scratch, git-ignored) and dist/ (git-ignored):
         SHA256SUMS   sha256sum -c format, for the files in the folder
     dist/LMASTER-Mod-<version>.zip         that folder, zipped
     dist/LMASTER-Mod-<version>.zip.sha256
-Standard library only; Python 3.11+ (tomllib).
+    dist/LMASTER-Tools-<version>/          the standalone tools
+        README.md                          TOOLS.md
+        LMAST-Tools/                       editor.exe, saveeditor.exe, randomizer.exe
+        LMASTER-Mod/, LMAST-Realism/       found beside LMAST-Tools/ by a build
+        SHA256SUMS
+    dist/LMASTER-Tools-<version>.zip, .zip.sha256
+Python 3.11+ (tomllib) on Windows, with PyInstaller, Pillow and capstone
+for the tools; the rest is the standard library.
 """
 import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -62,6 +80,7 @@ import zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROJECT = "LMASTER-Mod"
+TOOLS = "LMASTER-Tools"
 TEST_SWITCHES = ("skip-tutorial", "launcher")
 # semver.org's own regular expression, without the build-metadata group's names.
 SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
@@ -465,15 +484,60 @@ def zip_folder(folder):
     return zpath
 
 
+def check_packer(repo):
+    """Stop before a long build if the tools can't be packed at its end."""
+    if not os.path.isfile(os.path.join(repo, "SRC", "makeexe.py")):
+        fail("LMAST-Reverse at the pinned commit has no SRC/makeexe.py (the standalone tools)")
+    missing = [m for m in ("PyInstaller", "PIL", "capstone") if not importlib.util.find_spec(m)]
+    if missing:
+        fail("%s not installed; run: %s -m pip install pyinstaller pillow capstone"
+             % (", ".join(missing), sys.executable))
+
+
+def build_tools(cfg, version, repo, head, log):
+    """Pack the standalone tools and zip them with the files their builds look for beside
+    their folder; returns the zip's path."""
+    print("\n== Standalone tools ==")
+    out = os.path.join(ROOT, "dist", "%s-%s" % (TOOLS, version))
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    os.makedirs(out)
+    programs = os.path.join(out, "LMAST-Tools")
+    run([sys.executable, "SRC/makeexe.py", "build", programs], repo, log)
+    checked = run([sys.executable, "SRC/makeexe.py", "check", programs], repo, log)
+    print("  " + checked.strip().splitlines()[-1])
+    mod = os.path.join(out, PROJECT)
+    os.makedirs(mod)
+    shutil.copy2(os.path.join(ROOT, "VERSION"), mod)
+    for name in ("fonts", "logos"):
+        shutil.copytree(os.path.join(ROOT, name), os.path.join(mod, name))
+    if "realism" in cfg:
+        # From git, so that no stray file of the checkout is shipped.
+        pack = os.path.normpath(os.path.join(ROOT, cfg["realism"]["path"]))
+        archive = os.path.join(out, "realism.zip")
+        git(pack, "archive", "--format=zip", "-o", archive, cfg["realism"]["commit"],
+            "README.md", "textures")
+        with zipfile.ZipFile(archive) as z:
+            z.extractall(os.path.join(out, "LMAST-Realism"))
+        os.remove(archive)
+    with open(os.path.join(ROOT, "TOOLS.md"), encoding="utf-8") as f:
+        text = f.read().replace("{version}", version).replace("{commit}", head)
+    with open(os.path.join(out, "README.md"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    write_sha256sums(out)
+    return zip_folder(out)
+
+
 def main(argv):
     args = [a for a in argv[1:] if not a.startswith("--")]
     flags = {a for a in argv[1:] if a.startswith("--")}
-    if not args or flags - {"--keep-isos", "--allow-dirty"}:
+    tools_only = "--tools-only" in flags
+    if bool(args) == tools_only or flags - {"--keep-isos", "--allow-dirty", "--tools-only"}:
         print(__doc__)
         return 2
     cfg, version = load_config()
     discs = cfg["disc"]
-    if len(args) != len(discs):
+    if len(args) != len(discs) and not tools_only:
         fail("release.toml names %d discs (%s): give one image for each, in that order"
              % (len(discs), ", ".join(d["title"] for d in discs)))
     vanilla_paths = [os.path.abspath(a) for a in args]
@@ -481,6 +545,13 @@ def main(argv):
     check_testing(version, cfg)
     repo, head = check_source(cfg, "--allow-dirty" in flags)
     realism = check_realism(cfg, repo, "--allow-dirty" in flags)
+    check_packer(repo)
+    build = os.path.join(ROOT, "build")
+    os.makedirs(build, exist_ok=True)
+    if tools_only:
+        with open(os.path.join(build, "build-tools.log"), "w", encoding="utf-8") as log:
+            print("\nDone: %s" % os.path.relpath(build_tools(cfg, version, repo, head, log), ROOT))
+        return 0
     vanillas = [check_vanilla(p, d) for p, d in zip(vanilla_paths, discs)]
     # Only a disc with a widescreen patch needs its executable, to check the
     # patch against the bytes each edition changes.
@@ -500,9 +571,7 @@ def main(argv):
                 "commit": None if "--allow-dirty" in flags else head}
                for d, v in zip(discs, vanillas)]
 
-    build = os.path.join(ROOT, "build")
     out_dir = os.path.join(ROOT, "dist", "%s-%s" % (PROJECT, version))
-    os.makedirs(build, exist_ok=True)
     if os.path.isdir(out_dir):
         shutil.rmtree(out_dir)
     os.makedirs(out_dir)
@@ -515,13 +584,16 @@ def main(argv):
                                  disc_folder(out_dir, disc), "--keep-isos" in flags, log, source)
                    for disc, path, exe, source in zip(discs, vanilla_paths, vanilla_exes, sources)
                    for ed in cfg["edition"]]
+        tools_zip = build_tools(cfg, version, repo, head, log)
     for name in PLAYER_DOCS:
         shutil.copy2(os.path.join(ROOT, name), out_dir)
     write_hashes(os.path.join(out_dir, "HASHES.txt"), version, vanillas, results, head, realism,
                  cfg)
     write_sha256sums(out_dir)
     zpath = zip_folder(out_dir)
-    print("\nDone in %.0f min: %s" % ((time.time() - start) / 60, os.path.relpath(zpath, ROOT)))
+    print("\nDone in %.0f min: %s and %s" % ((time.time() - start) / 60,
+                                              os.path.relpath(zpath, ROOT),
+                                              os.path.relpath(tools_zip, ROOT)))
     return 0
 
 

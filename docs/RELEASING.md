@@ -14,6 +14,7 @@ For the maintainer. Players want the [README](../README.md).
 | `CHANGELOG.md` | what each release changes, in players' words ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)) |
 | `TESTING.md` | what each edition still needs tested in PCSX2, for the current version |
 | `TESTING.html` | the testing sheet: `TESTING.md`'s checks as a page testers tick in a browser, by edition and disc, with a report to copy; also published as an artifact |
+| `TOOLS.md` | the guide of the standalone tools, their zip's `README.md` |
 | `LEGENDS.md` | the player editor's 100 legends and how to make one, for players |
 | `tools/build_release.py` | builds, checks, hashes and zips a release |
 | `README.md`, `CHANGELOG.md`, `TESTING.md`, `TESTING.html`, `LEGENDS.md`, `LICENSE` | copied into every release zip |
@@ -150,8 +151,15 @@ CHANGELOG section and a line in the README's saves section.
    LMAST-Reverse `0808c3c`). `python SRC/manifest.py show <file>` in
    LMAST-Reverse prints what an edition changes from the retail game, and
    `changes <file>` what each switch wrote.
+   Last, the build packs the standalone tools (the mod editor, the save
+   editor and the randomizer) with LMAST-Reverse's `SRC/makeexe.py` into
+   `dist/LMASTER-Tools-<version>.zip`, a download of its own. That needs
+   PyInstaller, Pillow and capstone in the Python that runs the build
+   (`pip install pyinstaller pillow capstone`), and a pin whose `SRC/`
+   has `makeexe.py`; the build checks both before it starts.
+   `--tools-only` makes just that zip, with no disc image.
 7. **Test** every edition in PCSX2, on both discs: boot, start a career,
-   save, load.
+   save, load. Unzip the tools and start each program once.
 8. **Commit and tag:**
 
    ```bash
@@ -161,12 +169,13 @@ CHANGELOG section and a line in the README's saves section.
    ```
 
 9. **Publish** a GitHub release from the tag, attaching
-   `dist/LMASTER-Mod-<version>.zip` and its `.sha256`. Paste that
+   `dist/LMASTER-Mod-<version>.zip`, `dist/LMASTER-Tools-<version>.zip`
+   and their `.sha256` files. Paste that
    version's CHANGELOG section as the notes. Tick **Set as a pre-release**
    for a `-beta` version.
 
    ```bash
-   gh release create v0.1.0-beta.1 dist/LMASTER-Mod-0.1.0-beta.1.zip dist/LMASTER-Mod-0.1.0-beta.1.zip.sha256 --prerelease --title "LMASTER Mod 0.1.0-beta.1 (testing)" --notes-file <notes.md>
+   gh release create v0.1.0-beta.1 dist/LMASTER-Mod-0.1.0-beta.1.zip dist/LMASTER-Mod-0.1.0-beta.1.zip.sha256 dist/LMASTER-Tools-0.1.0-beta.1.zip dist/LMASTER-Tools-0.1.0-beta.1.zip.sha256 --prerelease --title "LMASTER Mod 0.1.0-beta.1 (testing)" --notes-file <notes.md>
    ```
 
 10. **Announce** it once the release is up, so the links work: an update

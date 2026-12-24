@@ -21,6 +21,13 @@ Please tell us how it goes.
 
 ## [Unreleased]
 
+### Added
+
+- **The tools, as Windows programs.** The mod editor, the save editor and
+  the randomizer now come with each release as their own download,
+  `LMASTER-Tools-<version>.zip`. They need no Python, only your own disc
+  image. You don't need them to play the mod. *(needs extra testing)*
+
 ## [0.11.0] - 2026-12-22
 
 Built from LMAST-Reverse commit

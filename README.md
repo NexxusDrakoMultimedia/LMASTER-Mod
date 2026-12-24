@@ -301,6 +301,14 @@ so far: a career starts, reaches the opening playoffs, saves and loads.
 Every other change on it is checked with tools only, so treat all of it
 as *(needs extra testing)*.
 
+## The tools (optional)
+
+From the version after 0.11.0, each release also has
+`LMASTER-Tools-<version>.zip`: the mod editor, the save editor and the
+randomizer as Windows programs that need no Python. You don't need them
+to play the mod. The download's own `README.md` ([TOOLS.md](TOOLS.md)
+here) says how to start.
+
 ## Reporting a problem
 
 Found a bug, a crash, or something that doesn't look right? Please

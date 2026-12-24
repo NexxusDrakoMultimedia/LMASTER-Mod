@@ -24,6 +24,7 @@ and zips them with the player docs. It contains no game data, no mod code and no
 | `TESTING.md` | what each edition still needs tested in PCSX2, for the current version |
 | `TESTING.html` | the testing sheet: `TESTING.md`'s checks to tick in a browser, by edition and disc; shipped in the zip and published as an artifact each version |
 | `LEGENDS.md` | the player editor's 100 legends and how to make one, for players |
+| `TOOLS.md` | the guide of the standalone tools' download, where the build ships it as `README.md` with `{version}` and `{commit}` filled in |
 | `README.md` | the players' guide: editions, patching, saves, widescreen, reporting |
 | `CREDITS.md`, `CONTRIBUTORS.md` | credits |
 | `tools/build_release.py` | builds, checks, hashes and zips a release |
@@ -53,11 +54,14 @@ there, not here.
 
 ## Commands
 
-Python 3.11+ (standard library only). Run from the repo root.
+Python 3.11+ with PyInstaller, Pillow and capstone (`pip install
+pyinstaller pillow capstone`), for the standalone tools. Run from the repo
+root.
 
 ```bash
 python tools/build_release.py "<PAL .iso>" "<Japanese .iso>"             # build, check, zip
 python tools/build_release.py "<PAL .iso>" "<Japanese .iso>" --keep-isos # also keep the built discs in build/
+python tools/build_release.py --tools-only     # only the standalone tools' zip, in a few minutes
 git log --format="%(trailers:key=Co-Authored-By,valueonly)" | sort | uniq -c   # co-author counts
 ```
 
