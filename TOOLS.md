@@ -20,20 +20,25 @@ for `LMASTER-Mod` and `LMAST-Realism` beside `LMAST-Tools`.
 
 You need your own disc image, the Redump dump of either release
 ([README](https://github.com/NexxusDrakoMultimedia/LMASTER-Mod#what-you-need)).
-No game data is in this download. You need about 4 GB of free space for
-the game's files, and as much again for each disc you build.
+No game data is in this download. You need about 7 GB of free space for
+the game's files, and about 4 GB for each disc you build.
 
 1. Unzip the download to a folder of your own, such as `C:\Games`. Not
    `Program Files`: the programs write beside themselves.
-2. Open the `LMAST-Tools` folder, right-click an empty spot and choose
-   **Open in Terminal**.
-3. Copy the game's files out of your disc image:
+2. Open the `LMAST-Tools` folder and double-click `editor.exe` or
+   `saveeditor.exe`.
+3. The first time, a window asks for your disc image. Choose the
+   original European `.iso`, not a compressed or patched one, and press
+   **Copy the files**. It takes a few minutes, and then the editor opens.
+   You only do this once.
 
-   ```text
-   .\randomizer.exe --tool extract_disc.py all "C:\path\to\your disc.iso"
-   ```
+To edit the Japanese release, do that first, then right-click an empty
+spot in the folder, choose **Open in Terminal**, and run this to add the
+Japanese disc:
 
-4. Double-click `editor.exe` or `saveeditor.exe`.
+```text
+.\randomizer.exe --tool discsetup.py open
+```
 
 Windows may warn that it doesn't know the programs, because they aren't
 signed. Check the download against the `.sha256` file on the release page
