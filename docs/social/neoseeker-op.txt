@@ -1,12 +1,12 @@
 [div align=center][b][size=4]LMASTER Mod[/size][/b]
 [i]A fan-made fix-and-restore mod for Let's Make a Soccer Team! on PlayStation 2 (European and Japanese releases)[/i]
 
-[b]Current version: 0.11.0[/b] (2026-12-22)
+[b]Current version: 0.12.0[/b] (2026-12-27)
 [link name=Download]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/releases/latest[/link], [link name=Changelog]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/blob/main/CHANGELOG.md[/link], [link name=Full instructions (README)]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod#readme[/link], [link name=Report a problem]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/issues[/link][/div]
 
 [b][size=3]What is it?[/size][/b]
 
-LMASTER fixes bugs [i]Let's Make a Soccer Team![/i] shipped with and brings back features that were switched off or cut. The Classic edition adds the real names and grounds of the 2005-06 season, the crests and pictures of LMAST-Realism, a sponsor and kit maker on every club's shirt, computer clubs that change manager and kit every few seasons, and the game's own player editor, with your existing saves. Full and Max add a hidden third tier below each second division, and Max is the hard edition, made to punish mistakes.
+LMASTER fixes bugs [i]Let's Make a Soccer Team![/i] shipped with and brings back features that were switched off or cut. The Classic edition adds the real names and grounds of the 2005-06 season, the crests and pictures of LMAST-Realism, a sponsor and kit maker on every club's shirt, computer clubs that change manager and kit every few seasons, scenes cut from the original game, and the game's own player editor, with your existing saves. Full and Max add better matches and a hidden third tier below each second division, and Max is the hard edition, made to punish mistakes.
 
 It comes as small patch files you apply to your own disc image of the game: the European release, or from 0.9.0 the Japanese one, [i]Pro Soccer Club o Tsukurou! Europe Championship[/i]. The mod contains none of the game's files.
 
@@ -15,7 +15,7 @@ It comes as small patch files you apply to your own disc image of the game: the 
 [ul]
 [li][b]Lite[/b]: the game as it was meant to be: every bug fix and restored cut feature, and nothing that changes the balance or the schedules. Uses your existing saves, so your careers should carry on, and they still load on the original disc.
 [li][b]Classic[/b]: everything in Lite, plus the real clubs, names and grounds, with the game as it was otherwise: no third tier, the original economy, and your existing saves, which still load on the original disc.
-[li][b]Full[/b]: everything in Classic, plus a deeper league system, with the game's original difficulty and economy. Its own saves; needs a new career.
+[li][b]Full[/b]: everything in Classic, plus a deeper league system and matches that play better for both teams, with the original economy. Its own saves; needs a new career.
 [li][b]Max[/b]: the hard edition. Everything in Full, plus a harder economy and balance changes: money is tight, reputation is slow to earn and quick to lose, and a bad season can drag the next one down with it. Its own saves; needs a new career.
 [/ul]
 
@@ -29,9 +29,10 @@ You can have all four: patch a copy of the disc for each. Lite and Classic use t
 [li]Training camps train what they say, and sit in the right towns.
 [li]Drills have the right names, coaches' training plans match their policy, and season tickets sell by club status.
 [li]Pressing counts at every level, your rival's manager matches the rival's style, and computer managers' match policy counts.
+[li]Players go to a ball lying beside them, stay onside, run into the right gaps and use both wings.
 [li]Both sides play through balls, throw-ins no longer go straight out of play, and the nearest team-mate chases an overhit pass.
-[li]Computer clubs play the attack moves the original game had but never loaded.
-[li]Computer clubs no longer tire all season, and take off their tired and injured players.
+[li]Computer clubs play the attack moves the original game had but never loaded, with the broken ones repaired.
+[li]Computer clubs take off their tired and injured players.
 [li]The travelling salesman's boots and headphones do what they promise, sponsor fees come in whole £20,000s, and players imported from Virtua Pro Football no longer arrive as part-time goalkeepers.
 [li]The restored "Renew Mobile Site" PR event and "two months" and "nine months" injury lines, and fixes to wrong texts, crests, injuries and popularity.
 [li]New intro screens, and the mod's own credits after an ending.
@@ -44,13 +45,17 @@ You can have all four: patch a copy of the disc for each. Lite and Classic use t
 [li][b]Realism's pictures on the disc[/b]: the club crests, competition badges, league logos and match pictures of LMAST-Realism, with no texture pack needed.
 [li][b]Sponsors and kit makers[/b] on every club's shirt, bigger sponsors for bigger clubs and bigger grounds, and the game's text, badges and shirt numbers in a modern font.
 [li][b]Club eras[/b]: every computer club changes manager every three seasons (a third of them each year), with his own formations and tactics, and changes kit with each new era. Sponsors' ratings change by era too. Your club and the rival are never touched.
-[li][b]The player editor[/b]: make your own player at the start of a year, as in the Japanese release, with legends and 2,077 names the commentator can say. On the European disc you can also bring one in from [i]Virtua Pro Football[/i], and a legend's name gives him the legend's abilities.
+[li][b]The player editor[/b]: make your own player at the start of a year, as in the Japanese release, with 100 legends and 2,077 names the commentator can say. On the European disc you can also bring one in from [i]Virtua Pro Football[/i], and a legend's name gives him the legend's abilities. In Classic and Full, a player you make has an EU passport.
+[li][b]Six dialogue scenes[/b] cut from the original game play again.
+[li]Numbers the game keeps hidden: a Team Stats page, and each of your players' popularity.
 [/ul]
 
 [b]Full and Max[/b]
 [ul]
 [li][b]A third tier[/b] in every nation, played out of sight, with promotion and relegation, and its own pages in the Information menu. Finish last in the second division and it's game over.
-[li]Six dialogue scenes cut from the original game play again.
+[li][b]Better matches[/b], the same for both teams: passing, shooting, headers, defending, pressing and offside, and no result decided in advance.
+[li]Referees who differ, from very lenient to very strict.
+[li]Clubs that use their attack patterns more, fair ratings in simulated matches, and computer clubs that don't tire all season.
 [li]Fairer league fixtures, national cups that finish before the season ends, and promoted clubs that hold on better.
 [li]The salesman's special training coach teaches what he promises.
 [li]An Easter egg: two extra sponsors to find.
@@ -61,7 +66,7 @@ You can have all four: patch a copy of the disc for each. Lite and Classic use t
 [li]A harder economy: dearer facilities, wider ticket prices, smaller late-game income.
 [li]Balance changes to injuries, transfer fees, reputation, fans, merchandise, PR, camps and tours. An off year costs reputation.
 [li]Your world ranking decides your sponsors, your scouts and the stars on the Transfer List, and players grow to their full potential.
-[li]Longer matches, clubs that use their attack patterns more, and fair ratings in simulated matches.
+[li]Longer matches, and the best real players raised to the level of the made-up greats (European disc).
 [/ul]
 
 The [link name=changelog]https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/blob/main/CHANGELOG.md[/link] lists every change, with which edition has it.

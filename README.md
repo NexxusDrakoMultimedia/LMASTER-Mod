@@ -230,10 +230,10 @@ the middle of the screen. The intro and event movies stay stretched.
 
 | Edition | Widescreen file |
 |---|---|
-| Lite | `SLES-54151_CRC-LITE-AFTER-BUILD.pnach` |
-| Classic | `SLES-54151_CRC-CLASSIC-AFTER-BUILD.pnach` |
-| Full | `SLES-54151_CRC-FULL-AFTER-BUILD.pnach` |
-| Max | `SLES-54151_CRC-MAX-AFTER-BUILD.pnach` |
+| Lite | `SLES-54151_EE93FC07.pnach` |
+| Classic | `SLES-54151_006CBD64.pnach` |
+| Full | `SLES-54151_BF2357E4.pnach` |
+| Max | `SLES-54151_2AA0E110.pnach` |
 
 1. In PCSX2, open **Tools → Open Data Directory**, then the `patches`
    folder (create it if it isn't there).
@@ -252,8 +252,8 @@ edition's new name; that patch only works on the original disc.
 - **PCSX2 sees each patched disc as a different game.** Your per-game
   settings and any other `.pnach` cheats or patches for the original
   won't load on it automatically. The original's code is `3CB245D5`;
-  Lite's is `CRC-LITE-AFTER-BUILD`, Classic's `CRC-CLASSIC-AFTER-BUILD`, Full's `CRC-FULL-AFTER-BUILD` and
-  Max's `CRC-MAX-AFTER-BUILD` (also in `HASHES.txt`).
+  Lite's is `EE93FC07`, Classic's `006CBD64`, Full's `BF2357E4` and
+  Max's `2AA0E110` (also in `HASHES.txt`).
 - Some changes show up only at certain times. The season plan, for
   example, can only be set at the start of a season.
 - **Classic, Full and Max have the crests, badges, match pictures and
@@ -304,8 +304,8 @@ of these:
   Japanese game's saves. Full and Max each have their own save slots,
   and each needs a new career.
 - PCSX2 sees each patched disc as a different game. Lite's code is
-  `CRC-JAPAN-LITE-AFTER-BUILD`, Classic's `CRC-JAPAN-CLASSIC-AFTER-BUILD`, Full's `CRC-JAPAN-FULL-AFTER-BUILD` and Max's
-  `CRC-JAPAN-MAX-AFTER-BUILD` (also in `HASHES.txt`).
+  `5C47BA50`, Classic's `F7583E72`, Full's `29D50B81` and Max's
+  `43A3FE9C` (also in `HASHES.txt`).
 
 Only Full's third tier has been tried in the game on the Japanese disc
 so far: a career starts, reaches the opening playoffs, saves and loads.

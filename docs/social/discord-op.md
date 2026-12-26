@@ -6,10 +6,10 @@ A fan-made fix-and-restore mod for *Let's Make a Soccer Team!* on PS2, European 
 **Changelog:** <https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/blob/main/CHANGELOG.md>
 
 ## Editions
-- **Lite:** every bug fix and restored cut feature. Uses your saves, which still load on the original disc.
+- **Lite:** every bug fix, in matches too, and restored features. Uses your saves, which still load on the original disc.
 - **Classic:** Lite plus the real 2005-06 names and grounds, LMAST-Realism's pictures, sponsors on every kit, club eras, the player editor and a modern font. Uses your saves too.
-- **Full:** Classic plus a third tier and fairer fixtures. Own saves, new career.
-- **Max:** the hard one. Full plus a tight economy and changes that punish mistakes. Own saves, new career.
+- **Full:** Classic plus better matches, a third tier and fairer fixtures. Own saves, new career.
+- **Max:** the hard one. Full plus a tight economy that punishes mistakes. Own saves, new career.
 
 ## What you need
 1. Your own disc image, an exact Redump match ([European](<https://redump.info/disc/12334/>) or [Japanese](<https://redump.info/disc/30266/>), not .cso or .chd)
@@ -21,7 +21,7 @@ Keep your original .iso: every new version patches it.
 
 ## Good to know
 - **This is testing software, and no save is guaranteed to work.** Back up your memory card first, and don't get too attached to a career before 1.0.0.
-- Changes marked *needs extra testing* need games played: tick them off in the zip's `TESTING.html`.
+- Changes marked *needs extra testing* need games played: see the zip's `TESTING.html`.
 - Classic, Full and Max carry **LMAST-Realism**'s crests and pictures. Its kits are a PCSX2 pack: <https://github.com/NexxusDrakoMultimedia/LMAST-Realism>
 - Report bugs here or on GitHub: <https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/issues>
 
