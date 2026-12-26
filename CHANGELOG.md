@@ -19,14 +19,195 @@ today's Max.) A change marked *(needs extra testing)* is built and
 checked with tools, but hasn't been tried in enough real games yet.
 Please tell us how it goes.
 
-## [Unreleased]
+## [0.12.0] - 2026-12-27
 
-### Added
+Built from LMAST-Reverse commit
+[`bd9c564`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/commit/bd9c564798cafe11836a388c74e1b5739a0d7aba).
+How each change works, and how it was tested, is in that commit's
+[LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bd9c564798cafe11836a388c74e1b5739a0d7aba/DOC/LMASTER_MOD.md).
+Classic, Full and Max's pictures are from LMAST-Realism commit
+[`0f8831b`](https://github.com/NexxusDrakoMultimedia/LMAST-Realism/commit/0f8831bf8e92cb8189676f4513a98947ac7b9233),
+the same as 0.11.0.
 
-- **The tools, as Windows programs.** The mod editor, the save editor and
-  the randomizer now come with each release as their own download,
+**Matches play better, in every edition.** This version is mostly about
+the 3D match. Lite and Classic get 15 match fixes: players go to a ball
+lying beside them, stay onside, run through the right gaps and use both
+wings. Full and Max also get 31 changes to how both teams play and how
+referees behave. Classic gets the restored cut scenes, and Full gets two
+changes that only Max had before.
+
+**Lite and Classic lose one change.** In 0.11.0, computer clubs' players
+tired no more than a squad on auto-rest. That changed the balance of the
+game rather than fixing it, so it is now in Full and Max only. In a Lite
+or Classic career, computer clubs tire over the season again, as in the
+original game, so they are easier to beat in spring.
+
+**Your saves aren't guaranteed to work in this version.** Nobody has
+loaded a 0.11.0 career on 0.12.0 yet. No edition changes its save slots:
+Lite and Classic still use the original game's, and Full and Max keep
+their own. None of the match changes store anything in a save, so a
+career in progress should carry on and simply play differently from its
+next match. Back up your memory card before you load a save you care
+about, and until 1.0.0 don't get too attached to an LMASTER career: a
+later version may not load it.
+
+**In PCSX2, every edition's disc has a new code (CRC).** PCSX2 sees each
+one as a different game, so save states and per-game settings from
+0.11.0 don't carry over, and you need the new widescreen file (see the
+README). Memory card saves aren't affected.
+
+### Added (all editions)
+
+- **The tools, as Windows programs.** The mod editor, the save editor
+  and the randomizer now come with each release as their own download,
   `LMASTER-Tools-<version>.zip`. They need no Python, only your own disc
   image. You don't need them to play the mod. *(needs extra testing)*
+
+### Added (Classic, Full and Max)
+
+- **A player's popularity.** The second page of a player's details shows
+  how popular the players in your squad are at home and overseas. The
+  original game keeps these numbers hidden. *(needs extra testing)*
+- **New legends in the player editor.** 21 more real players, from Peter
+  Schmeichel to Mohamed Salah, take the place of the cartoon characters
+  among the 100 legends. The zip's `LEGENDS.md` lists them, all but one:
+  the dragon blood runs strong in them. *(needs extra testing)*
+- **Legend names with or without accents** (European disc only).
+  `Romário` and `Romario` make the same player. *(needs extra testing)*
+
+### Added (Classic and Full)
+
+- **EU passports for players you make.** A player you build in the
+  player editor, or load from *Virtua Pro Football*, now joins with an
+  EU passport, so he never takes one of your non-EU places. Max leaves
+  this out, to stay the harder game. *(needs extra testing)*
+
+### Added (Classic)
+
+- **The restored cut scenes,** which Full and Max already had. They
+  include the secretary's tour of the Facilities Dept. in October of
+  your first season, and an agent who remembers you. *(needs extra
+  testing)*
+
+### Added (Full and Max)
+
+- **Referees differ.** Each match draws a referee, from very lenient to
+  very strict, who shows fewer or more cards. *(needs extra testing)*
+
+### Changed (Lite, Classic, Full and Max)
+
+- **Unused moves repaired.** Fourteen basic moves that the original game
+  never uses have been repaired so that they play properly. Eight of
+  them were in 0.11.0 unrepaired, and could leave the player on the ball
+  with nothing sensible to do. *(needs extra testing)*
+
+### Changed (Full and Max)
+
+These apply to both teams alike.
+
+- **Passing.** Passes keep further away from opponents, and a first-time
+  pass is no longer played straight at one. Long passes are aimed for a
+  steady run, not a flat-out sprint, so fewer fly on to nobody. *(needs
+  extra testing)*
+- **On the ball.** Players no longer dribble back towards their own goal
+  from the attacking third. When two players touch, the better one keeps
+  or wins the ball more often. The ball bounces off a player's body half
+  as hard, not as if he were a goalpost. *(needs extra testing)*
+- **Shooting.** Players weigh up how many opponents are in the way.
+  Power shots from close range are no longer aimed into the ground, and
+  a placed shot meant to go high does. A direct free kick can go for
+  either side of the goal. *(needs extra testing)*
+- **Headers.** Any player can jump for the ball, where only those of 179
+  cm or more could. Headers at goal are tried from further out and
+  wider. *(needs extra testing)*
+- **Defending.** A defender who loses his man finds him again after
+  about three seconds, and a team-mate can take over when the first
+  defender is beaten. An outnumbered defence holds a break up instead of
+  diving in. A team defending deep keeps the right man back as cover. A
+  defender who isn't running can tackle a ball in front of him. Good
+  defenders react sooner near their own goal. *(needs extra testing)*
+- **Pressing.** The pressing strength you set now decides how hard your
+  team presses. In the original game every team pressed alike. *(needs
+  extra testing)*
+- **Loose balls.** A team sends its quickest man for a loose ball, and
+  defenders help their goalkeeper when an opponent is near it. Players
+  who read the game well move first after a kick; in the original game
+  they moved last. *(needs extra testing)*
+- **Offside.** A player on a run turns back at the offside line, not two
+  metres past it. Nobody can be offside from a goal kick, as in the real
+  rules. A forward hidden behind the wall at a long free kick steps
+  clear of it. *(needs extra testing)*
+- **No result decided in advance.** The original game works out a result
+  before a match and adjusts players' ratings to push the score towards
+  it. That push is gone. *(needs extra testing)*
+- **Cards.** Players with a professional attitude are booked the least
+  after a foul, not the most, and a foul too mild for a yellow card
+  can't bring a straight red. *(needs extra testing)*
+
+### Changed (Full)
+
+Max has had both of these since 0.11.0.
+
+- **Clubs use their attack patterns more:** they try them twice as
+  often. *(needs extra testing)*
+- **Fairer ratings in simulated matches,** worked out as in a 3D match.
+  *(needs extra testing)*
+
+### Changed (Max)
+
+- **The best real players are better.** Real players are now about as
+  good as the made-up greats hidden around the world. The best rise
+  most, nobody's abilities fall, and 80 players get their real position.
+  European disc only. *(needs extra testing)*
+- **Attack patterns start in their usual places again.** In 0.11.0 they
+  could also start a little deeper, which upset other moves. *(needs
+  extra testing)*
+
+### Removed (Lite and Classic)
+
+- **The limit on computer clubs' tiredness.** Full and Max keep it.
+
+### Fixed (Lite, Classic, Full and Max)
+
+- **The ball.** A player goes to the ball when it lies just out of his
+  reach, where he could stand, shield it or circle beside it. A short
+  pass goes to a team-mate's feet when he has no room to run onto it.
+  Under your most attacking order, players near goal no longer hold on
+  to the ball. *(needs extra testing)*
+- **Offside.** Forwards wait level with the last defender, not half a
+  metre past him. Long switches of play, deep free kicks and the
+  goalkeeper's long kicks no longer go to a team-mate who is offside.
+  *(needs extra testing)*
+- **Runs off the ball.** Teams keep making free runs after they lose the
+  ball. The runs go to players whose style suits them, strikers
+  included. A player whose gap is taken uses the nearer one beside it.
+  Both teams support the right wing properly. *(needs extra testing)*
+- **Moves.** Team moves use the right wing and the space on both sides,
+  and three that could never start now can. *(needs extra testing)*
+- **Set pieces and rebounds.** A short corner goes to the player it
+  suits. No defender is left on the centre spot at a free kick with two
+  men over the ball. Attackers follow up a lob at the right goal, and
+  don't run into the goalkeeper after other shots. *(needs extra
+  testing)*
+- **The captain.** His leadership now steadies the team after it lets a
+  goal in. In the original game it did nothing. *(needs extra testing)*
+- **More than nine goals.** A 10-9 win counts as a win. The original
+  game recorded it as a 9-9 draw. *(needs extra testing)*
+- **Rapid improvements.** Full backs, centre backs, side midfielders and
+  attacking midfielders now improve in their own position's abilities.
+  The original game had them swapped. *(needs extra testing)*
+
+### Fixed (Classic, Full and Max)
+
+- **More varied goalkeeper kits.** Many computer clubs' goalkeepers wore
+  the same few colours. They now draw from 108 colour schemes instead of
+  6. *(needs extra testing)*
+
+### Changed (Classic, Full and Max)
+
+- **Clearer body part names in the player editor,** in English: "Waist",
+  "Upper leg" and "Lower leg" instead of "waist", "Leg UP" and "Leg
+  LOW".
 
 ## [0.11.0] - 2026-12-22
 
@@ -1176,7 +1357,8 @@ The first testing release. Built from LMAST-Reverse commit
     TV offers. A small one brings less.
   - Merchandise stock costs more to make, so it earns smaller profits.
 
-[Unreleased]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/compare/v0.8.0...v0.9.0

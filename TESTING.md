@@ -8,13 +8,13 @@ edition. The tools prove each patch writes the right bytes, but not that
 the game does what we think with them. Anyone with the game and PCSX2
 can help, and no code is needed.
 
-This list is for **LMASTER Mod 0.11.0**, built from LMAST-Reverse commit
-[`3b619fa`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/commit/3b619fa1a89256297272c9585f76f35312563a93).
+This list is for **LMASTER Mod 0.12.0**, built from LMAST-Reverse commit
+[`bd9c564`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/commit/bd9c564798cafe11836a388c74e1b5739a0d7aba).
 Its checks come from that commit's own
-[`TESTING.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/3b619fa1a89256297272c9585f76f35312563a93/TESTING.md)
-and [`TODO.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/3b619fa1a89256297272c9585f76f35312563a93/TODO.md),
+[`TESTING.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bd9c564798cafe11836a388c74e1b5739a0d7aba/TESTING.md)
+and [`TODO.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bd9c564798cafe11836a388c74e1b5739a0d7aba/TODO.md),
 and the status column of its
-[`LMASTER_MOD.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/3b619fa1a89256297272c9585f76f35312563a93/DOC/LMASTER_MOD.md#status).
+[`LMASTER_MOD.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bd9c564798cafe11836a388c74e1b5739a0d7aba/DOC/LMASTER_MOD.md#status).
 The mod's code and its full test history live there; this file picks out
 what the four editions players download still need.
 
@@ -26,8 +26,8 @@ what the four editions players download still need.
    - *Season*: part of a season or more.
    - *Career*: several seasons.
 
-   The checks marked **New in 0.11.0** matter most: nobody has played
-   them yet. `TESTING.html` in the release zip has the same checks as a
+   The checks marked **New in 0.12.0** matter most: few or none
+   of them have been played yet. `TESTING.html` in the release zip has the same checks as a
    sheet you tick in your browser, which writes the report for you.
 2. **Patch your disc** as the [README](README.md) shows. Use a separate
    memory card for testing, so a test can't touch a career you care
@@ -48,7 +48,7 @@ what the four editions players download still need.
    ```text
    Check:      (the check's name from TESTING.md)
    Edition:    Lite / Classic / Full / Max
-   Version:    0.11.0
+   Version:    0.12.0
    Disc:       European / Japanese
    Date:       YYYY-MM-DD
    Language:   English / French / German / Italian / Spanish / Japanese
@@ -65,11 +65,59 @@ name to use.
 
 ## All four editions (Lite, Classic, Full and Max)
 
-### New in 0.11.0
+### New in 0.12.0
 
-- [ ] *Season.* **The computer clubs' new attack moves.** Every edition
-      now loads 27 alternative attack patterns and 11 basic moves the
-      original game never used. Over a few matches against computer
+- [ ] *Short.* **Does Lite or Classic still feel like the original
+      game?** (Lite and Classic only). Play a few whole matches on Lite
+      or Classic, in 3D and in quick play. The match looks cleaner but
+      plays at the pace and with the scores you know. Say if anything
+      feels like a different game: the match fixes should only stop
+      mistakes.
+- [ ] *Short.* **Going to the ball.** Watch the ball when it lies beside
+      a player, and short passes to a team-mate who has no room to run.
+      The player goes to the ball instead of standing, shielding or
+      circling beside it, and the short pass goes to feet. Under your
+      most attacking order, players near goal don't hold on to the ball.
+- [ ] *Short.* **Forwards and the offside line.** Watch the forwards
+      while their team has the ball, then the long switches of play,
+      deep free kicks and the goalkeeper's long kicks. Forwards wait
+      level with the last defender, and those long balls don't go to a
+      team-mate who is offside. Count the offsides in a match if you
+      can.
+- [ ] *Season.* **Runs off the ball.** Over a few matches, watch who
+      runs forward, how often, and on which wing. Runs keep coming all
+      match, strikers make them too, two players don't run into the same
+      gap, and the right wing gets as much support as the left.
+- [ ] *Season.* **Team moves on both wings, and the repaired moves.**
+      Over a few matches, watch the set moves of both teams. Moves use
+      the right wing as well as the left. No player on the ball stops
+      with nothing to do, runs the wrong way or kicks it straight out.
+- [ ] *Short.* **Set pieces and rebounds.** Watch the short corners, the
+      free kicks with two men over the ball, and the attackers after a
+      lob or a saved shot. The short corner goes to a sensible player,
+      no defender is left alone on the centre spot, and attackers follow
+      up at the right goal without running into the goalkeeper.
+- [ ] *Short.* **The captain's leadership.** Play a match in which both
+      sides let in a goal. Then start one with your captain left out.
+      Save states just before and just after a goal against you help.
+      The match plays on to the end as usual, and the captain's badge
+      goes to the best leader who is playing. The effect itself is too
+      small to see in play.
+- [ ] *Career.* **Rapid improvements by position.** Save a state before
+      and after the news that a full back, centre back, side midfielder
+      or attacking midfielder has improved rapidly. He improves most in
+      his own position's abilities: a full back in crossing, a centre
+      back in tackling and marking.
+- [ ] *Short.* **The tools' Windows programs.** Unzip
+      LMASTER-Tools-0.12.0.zip on Windows and start each of the three
+      programs. The mod editor, the save editor and the randomizer each
+      open, with no Python installed.
+
+### From earlier versions
+
+- [ ] *Season.* **The computer clubs' new attack moves.** Since 0.11.0
+      every edition loads 27 alternative attack patterns and basic moves
+      the original game never used. Over a few matches against computer
       clubs, watch their set moves (a run down the wing, a one-two, a
       cross from a set position). Say if a move looks broken: the ball
       kicked straight out of play, a player who runs the wrong way or
@@ -77,9 +125,6 @@ name to use.
       from a memory card save, not a save state taken in a match. Basic
       moves 11, 21 and 34 and alternatives 141 and 157 are seen playing
       normally.
-
-### From earlier versions
-
 - [ ] *Short.* **Positions learned from matches.** Before a match, note
       the position familiarity of a full back, a centre back and an
       attacking midfielder in your line-up (or save a state). Play the
@@ -155,6 +200,8 @@ name to use.
 These can't easily be seen in the game, so a report is welcome if one
 happens to show:
 
+- **A side that scores ten or more** (0.12.0): the result and the table
+  should show the right winner.
 - **Long injuries** (the 18-month type) never start as short as a light
   knock.
 - **Injuries to players aged 35 and over at full tiredness** look like
@@ -166,6 +213,15 @@ happens to show:
 
 ## Classic
 
+### New in 0.12.0
+
+- [ ] *Season.* **The restored scenes, and a save back on the original
+      disc.** On Classic, play past the secretary's tour of the
+      Facilities Dept. on the first turn of October in your first
+      season. Save, then load that save on the original disc. The scene
+      plays with its title, face and name, and the career loads and
+      plays on on the original disc.
+
 ### From earlier versions
 
 - [ ] *Short.* **Camp Nou on Classic** shows 110,000, as in the original
@@ -173,25 +229,72 @@ happens to show:
 
 ## Classic, Full and Max
 
-### New in 0.11.0
+### New in 0.12.0
 
+- [ ] *Short.* **A player's popularity.** Open the details of a player
+      in your squad and go to the second page. Then look at a youth
+      player and at another club's player. Under Transfer List there is
+      a fifth row, "Popularity home/abroad", with two numbers. The five
+      rows are evenly spaced. The youth player and the other club's
+      player don't have the row.
+- [ ] *Short.* **The new legends.** In the player editor, build one of
+      the new legends listed in LEGENDS.md, in his nation and position
+      group. Say which one. He joins with the legend's abilities,
+      height, weight and skills. (Jose Chilavert is seen: Nexxus's
+      report, 2026-12-27.)
+- [ ] *Short.* **Legend names with and without accents** (European disc
+      only). In the player editor, build a legend whose name has an
+      accent (Romário), then the same one without it (Romario). Both
+      come out as the legend.
+- [ ] *Short.* **EU passports for players you make** (Classic and Full
+      only, European disc only). On Classic or Full, load a player of a
+      non-EU nation from Virtua Pro Football, and look at him in your
+      squad list. A player built in the editor is seen on Full. He has
+      no purple F beside him and takes none of your non-EU places. On
+      Max he does, as in the original game.
+- [ ] *Season.* **More varied goalkeeper kits.** Look at the opposing
+      goalkeeper in your matches over part of a season. Few clubs share
+      a goalkeeper kit, his number shows on it, and it stands out from
+      both teams' shirts.
+
+### From earlier versions
+
+- [ ] *Season.* **The restored scenes.** In 0.10.0 these hung the game.
+      Play from a memory card save, not a save state from an older disc.
+      On the first turn of October in your first season, the secretary
+      should show you round the Facilities Dept. under the title
+      "Secretary's report" (seen once in English). Check that it plays
+      once only, and in one other language. On the first turn of every
+      May she should say that June is the season's last month, under the
+      same title. Check that each scene plays with her face and name,
+      that the text fits its window, and that nothing else in those
+      turns goes missing.
+- [ ] *Season.* **Injury notices for two or three players.** When two or
+      three of your players are hurt in one match, the next turn should
+      bring one notice, with a title, naming all of them, each with his
+      injury and time out, instead of one notice each. Three hurt in one
+      training session should bring one notice after training. One
+      injured player, or four and more, should get the usual notices.
+- [ ] *Career.* **The agent's return and the national team's lines.** A
+      player agent's first visit should open with his introduction as
+      before; from his second visit on he should greet you as someone he
+      has met. A player back from a final stage his nation finished
+      second in should say they came so close to the title, instead of
+      "an unlucky result". A player whose nation won its qualifying group
+      (back in June) or the play-off (back in November) should say they
+      came through the qualifiers and he hopes to be called up for the
+      finals; one whose nation came second in its group, or lost the
+      play-off, should get the usual line. Each scene should have a
+      title.
 - [ ] *Short.* **The Bundesliga board at the press conference.** In a
       German career, play to the pre-season press conference: the
       Bundesliga logo should sit on the white backdrop, not on a black
       square. Also say whether the league logos and crests elsewhere (the
       menus, a match) look as they did in 0.10.0.
-
-### From earlier versions
-
 - [ ] *Season.* **Classic only: a shuffled sponsor on the original
       disc.** A Classic career saved after taking one of the offered
       sponsors should load and play on the original disc. (The offers are
       seen shuffled: Nexxus's report, 0.10.0 Max, 2026-12-22.)
-- [ ] *Short.* **Legend names in any case.** No legend in the original
-      list has an accent, so for now check that nothing broke: in the
-      player editor, build a player named "BECKENBAUER" (in capitals,
-      Germany, a defender) and one named "beckenbauer". Both should come
-      out as the legend.
 - [ ] *Short.* **Legends for imported players** (European disc). You
       need a *Virtua Pro Football* save on the memory card with an edit
       player named as a legend (for example "beckenbauer"), of the
@@ -257,44 +360,74 @@ happens to show:
 - [ ] *Short.* **The club-creation presets.** Creating a club starts from
       kits that show the shirt number and an emblem. (The generated
       clubs' keeper kits are seen.)
+- [ ] *Short.* **Legend names in any case.** In the player editor, build
+      a player named "BECKENBAUER" (in capitals, Germany, a defender)
+      and one named "beckenbauer". Both should come out as the legend.
 
 ## Full and Max
 
-### New in 0.11.0
+### New in 0.12.0
 
-In 0.10.0 these scenes hung the game. 0.11.0 fixes them and gives each
-a title above its window. Every scene below should play with a title,
-and none should hang. Boot the 0.11.0 disc fresh and play from a memory
-card save: a save state brings back the old disc's code.
-
-- [ ] *Season.* **The restored scenes.** On the first turn of October in
-      your first season, the secretary should show you round the
-      Facilities Dept. under the title "Secretary's report" (seen once
-      in English). Check that it plays once only, and in one other
-      language. On the first turn of every May she should say that June
-      is the season's last month, under the same title. Check that each
-      scene plays with her face and name, that the text fits its window,
-      and that nothing else in those turns goes missing.
-- [ ] *Season.* **Injury notices for two or three players.** When two or
-      three of your players are hurt in one match, the next turn should
-      bring one notice, with a title, naming all of them, each with his
-      injury and time out, instead of one notice each. Three hurt in one
-      training session should bring one notice after training. One
-      injured player, or four and more, should get the usual notices.
-- [ ] *Career.* **The agent's return and the national team's lines.** A
-      player agent's first visit should open with his introduction as
-      before; from his second visit on he should greet you as someone he
-      has met. A player back from a final stage his nation finished
-      second in should say they came so close to the title, instead of
-      "an unlucky result". A player whose nation won its qualifying group
-      (back in June) or the play-off (back in November) should say they
-      came through the qualifiers and he hopes to be called up for the
-      finals; one whose nation came second in its group, or lost the
-      play-off, should get the usual line. Each scene should have a
-      title.
+- [ ] *Season.* **Referees differ.** Note the yellow and red cards of
+      ten or more matches. Some matches have hardly any cards and others
+      many. Say if a match gets so many that it is spoiled.
+- [ ] *Season.* **Who gets booked.** Note which of your players are
+      booked, and their attitude on their details page. Look at any
+      straight red card. Players with a professional attitude are booked
+      least, and a mild foul never brings a straight red.
+- [ ] *Short.* **Passing.** Watch the long passes and the first-time
+      passes in a match or two. Fewer passes go straight to an opponent,
+      and long passes reach a running team-mate instead of flying on to
+      nobody. (Long balls are seen looking better: Nexxus's report,
+      2026-12-27.)
+- [ ] *Short.* **On the ball.** Watch players dribbling in the attacking
+      third, two players touching, and the ball hitting a player's body.
+      Nobody runs back towards his own goal with the ball, the better
+      player wins more of the duels, and the ball drops off a body
+      instead of flying away.
+- [ ] *Season.* **Shooting and headers.** Over a few matches, watch the
+      shots from close range, the direct free kicks and the headers at
+      goal. Close power shots don't go into the ground, free kicks go to
+      either side, shorter players jump for the ball too, and the scores
+      still look believable.
+- [ ] *Season.* **Defending.** Watch defenders who have been beaten,
+      breaks against an outnumbered defence, and defenders facing the
+      man on the ball. A beaten defender finds his man again or a
+      team-mate takes over, an outnumbered defence holds back, and a
+      standing defender tackles a ball in front of him. Say if there are
+      too many tackles or fouls, or if a tackle looks odd.
+- [ ] *Short.* **Pressing strength.** Play one half with your pressing
+      set to its weakest and one with it at its strongest. Your players
+      clearly close opponents down harder and sooner at the strongest
+      setting.
+- [ ] *Short.* **Loose balls.** Watch the moments after a tackle, a
+      rebound or a high ball into the area. The quickest man goes for
+      it, defenders help their goalkeeper, two players don't keep
+      swapping, and defenders and goalkeeper don't run into each other.
+- [ ] *Short.* **Offside at runs and goal kicks.** Watch forwards on a
+      run, the goal kicks, and a forward behind the wall at a long free
+      kick. The forward turns back at the line, nobody is given offside
+      from a goal kick, and the forward behind the wall steps clear of
+      it.
+- [ ] *Season.* **No result decided in advance.** Note the scores of
+      your matches over part of a season, with how strong each opponent
+      was. The better side on the day usually wins, but not every time.
+      Say if results look too random or too one-sided.
 
 ### From earlier versions
 
+- [ ] *Season.* **More attack patterns.** Over two or three matches,
+      each club should start a few attack patterns a match (the original
+      game: about one), from where the move's diagram on the Tactics
+      screen begins. A flank move should not run the ball out of play.
+      Over a season, say whether the scores and results still look
+      believable.
+- [ ] *Short.* **Ratings in simulated matches.** Skip a few matches and
+      look at the other clubs' player ratings, and your own after a
+      simulated match. Every rating should be a half point from 4.0 to
+      9.0, a good player in a plain draw should get about 6.5, and the
+      man of the match should still be the best rated. Say whether a
+      season's averages look like those of your 3D matches.
 - [ ] *Career.* **Promoted clubs hold on better** (now in Full too). Just
       after a year end, the bottom clubs of the first division of one of
       the six nations highest in the UEFA ranking should show a higher
@@ -341,7 +474,15 @@ card save: a save state brings back the old disc's code.
 
 ## Max only
 
-### New in 0.11.0
+### New in 0.12.0
+
+- [ ] *Career.* **The best real players** (European disc only). On a new
+      Max career, look at the abilities of the most famous real players.
+      If you load a 0.11.0 career instead, say so, and whether they
+      changed. The best are about as good as the made-up greats hidden
+      around the world, and nobody is worse than before.
+
+### From earlier versions
 
 - [ ] *Short, then Season.* **Longer matches.** Play a 3D match and time
       it: half-time should come after about 3 real minutes, with added
@@ -350,21 +491,6 @@ card save: a save state brings back the old disc's code.
       at the same pace. Over a season, the other clubs' simulated scores
       should show about half as many goals again as the original game,
       and extra time and penalties should still work.
-- [ ] *Season.* **More attack patterns.** Over two or three matches,
-      each club should start a few attack patterns a match (the original
-      game: about one), from where the move's diagram on the Tactics
-      screen begins or a little deeper on the same wing. A flank move
-      should not run the ball out of play. Over a season, say whether the
-      scores and results still look believable.
-- [ ] *Short.* **Ratings in simulated matches.** Skip a few matches and
-      look at the other clubs' player ratings, and your own after a
-      simulated match. Every rating should be a half point from 4.0 to
-      9.0, a good player in a plain draw should get about 6.5, and the
-      man of the match should still be the best rated. Say whether a
-      season's averages look like those of your 3D matches.
-
-### From earlier versions
-
 - [ ] *Career.* **Your world rank and your reputation together.** In the
       first season everything should be as in the original game. Once
       your club has a world position (World Ranking screen), it counts as
@@ -431,25 +557,27 @@ Japanese disc so far: Full's third tier boots, starts a career, reaches
 the opening playoffs with the same teams as on the European disc, and
 saves and loads (Nexxus's report, 2026-11-12). The checks below are for
 the Japanese disc only. They come from LMAST-Reverse at commit
-[`3b619fa`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/3b619fa1a89256297272c9585f76f35312563a93/TESTING.md#the-japanese-release).
+[`bd9c564`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bd9c564798cafe11836a388c74e1b5739a0d7aba/TESTING.md#the-japanese-release).
 You don't need to read Japanese for any of them except the last.
 
-### New in 0.11.0
-
-- [ ] *Season.* **The restored scenes (Full and Max).** In 0.10.0 these
-      hung the game; 0.11.0 fixes them and gives each a title. On the
-      first turn of October in your first season, the secretary should
-      show you round the Facilities Dept. (施設管理部), and on the first
-      turn of May she should say June is the season's last month, each
-      with a title above the window and her face and name. When two or
-      three of your players are hurt in one match, one notice should
-      name them all. The rest is as in the European check (the agent's
-      return, the national team's lines). Look for a scene with no title,
-      face or name, text cut off, or a turn that hangs. Play from a
-      memory card save, not a save state made on an older disc.
+Everything new in 0.12.0 is on the Japanese disc too, except the best
+real players' new levels, legend names with accents and the *Virtua Pro
+Football* import. None of it has been tried there: one or two matches
+and the checks above are a great help.
 
 ### From earlier versions
 
+- [ ] *Season.* **The restored scenes (Classic, Full and Max).** In
+      0.10.0 these hung the game; each now plays with a title. On the
+      first turn of October in your first season, the secretary should
+      show you round the Facilities Dept. (施設管理部), and on the first turn
+      of May she should say June is the season's last month, each with a
+      title above the window and her face and name. When two or three of
+      your players are hurt in one match, one notice should name them
+      all. The rest is as in the European check (the agent's return, the
+      national team's lines). Look for a scene with no title, face or
+      name, text cut off, or a turn that hangs. Play from a memory card
+      save, not a save state made on an older disc.
 - [ ] *Short.* **Team Stats (Classic, Full and Max).** Start or load a
       career and open the Information menu. A fifth heading, チームスタッツ,
       after トロフィー, should open a page with six headings and a number
@@ -516,7 +644,7 @@ You don't need to read Japanese for any of them except the last.
       nobody on the project reads Japanese. Read them for spelling,
       grammar, tone and fit, and say what to change. The rules text is
       listed in LMAST-Reverse's
-      [`TESTING.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/3b619fa1a89256297272c9585f76f35312563a93/TESTING.md#the-third-tiers-rules-text-in-japanese-in-need-of-a-checker).
+      [`TESTING.md`](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bd9c564798cafe11836a388c74e1b5739a0d7aba/TESTING.md#the-third-tiers-rules-text-in-japanese-in-need-of-a-checker).
 
 ## Match bugs from the original game
 
@@ -527,12 +655,14 @@ slot, the match and what was happening.
 
 - **The stuck ball** (the most useful, since it lasts): a player stands
   still with the ball at his feet, or the ball sits dead in open play,
-  sometimes for a whole half in quick play. Save the state while it is
-  still stuck.
+  sometimes for a whole half in quick play. Every edition has a fix for
+  it since 0.12.0, so if it still happens, save the state while it is
+  stuck.
 - **The wrong receiver**: on a switch of play from wing to wing, the
   player chosen to receive the ball is from the wrong side of the pitch.
 - **The backwards sprint**: a player with the ball in the attacking
-  third turns and sprints back towards his own goal.
+  third turns and sprints back towards his own goal. Full and Max stop
+  this since 0.12.0: if it still happens there, save a state.
 - **The throw-in out of play**: a throw-in goes to the player just in
   front, who dribbles it straight out of play. Every edition stops this
   since 0.8.0 (seen in career matches): if it still happens, save a

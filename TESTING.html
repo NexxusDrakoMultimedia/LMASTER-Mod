@@ -5,8 +5,8 @@
 <!-- Copyright (C) 2026 Nexxus Drako Multimedia -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LMASTER 0.11.0 testing</title>
-<meta name="claude:search" content="An interactive testing sheet for version 0.11.0 of a fan-made PS2 football management game mod, covering its Lite, Classic, Full and Max editions on the European and Japanese discs. Testers pick their edition and disc, mark each in-game check as works, partly or broken, add notes and copy a ready-made bug report. It looks like a team sheet on a striped pitch-green band, with a scoreboard of coloured squares, one per check.">
+<title>LMASTER 0.12.0 testing</title>
+<meta name="claude:search" content="An interactive testing sheet for version 0.12.0 of a fan-made PS2 football management game mod, covering its Lite, Classic, Full and Max editions on the European and Japanese discs. Testers pick their edition and disc, mark each in-game check as works, partly or broken, add notes and copy a ready-made bug report. It looks like a team sheet on a striped pitch-green band, with a scoreboard of coloured squares, one per check.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -81,7 +81,7 @@ a{color:inherit}
  <div class="wrap">
   <div class="head">
    <div>
-    <h1 id="title">LMASTER 0.11.0 testing sheet</h1>
+    <h1 id="title">LMASTER 0.12.0 testing sheet</h1>
     <p class="sub">Every check the four editions still need in PCSX2, on the European and Japanese discs. Pick your edition and disc, play a check, mark what you saw.</p>
    </div>
    <div class="tally" id="tally"></div>
@@ -105,7 +105,7 @@ a{color:inherit}
    <label for="lang">Language</label>
    <select id="lang"><option>English</option><option>French</option><option>German</option><option>Italian</option><option>Spanish</option><option>Japanese</option></select>
    <button class="chip" data-f="all" aria-pressed="true">All checks</button>
-   <button class="chip" data-f="new" aria-pressed="false">New in 0.11.0</button>
+   <button class="chip" data-f="new" aria-pressed="false">New in 0.12.0</button>
    <button class="chip" data-f="short" aria-pressed="false">Short only</button>
    <button class="chip" data-f="todo" aria-pressed="false">Still to test</button>
    <span class="save" id="save">Loading…</span>
@@ -113,8 +113,8 @@ a{color:inherit}
  </div>
 </header>
 <div class="warn">
- <p><b>Nobody has loaded a 0.10.0 career on 0.11.0 yet.</b> Back up your memory card first and tell us how it goes. Lite and Classic still keep their saves as the original game has them.</p>
- <p><b>The restored scenes hung the game in 0.10.0.</b> For any check in Full or Max, boot the 0.11.0 disc fresh and play from a memory card save: a save state brings back the old disc's code.</p>
+ <p><b>Nobody has loaded a 0.11.0 career on 0.12.0 yet.</b> Back up your memory card first and tell us how it goes. Lite and Classic still keep their saves as the original game has them.</p>
+ <p><b>Boot the 0.12.0 disc fresh and play from a memory card save.</b> A save state brings back the old disc's code, so none of the new match changes would be in it.</p>
  <p><b>Saves aren't guaranteed to work in this version.</b> Use a separate memory card for testing, back up any save you care about, and don't get too attached to an LMASTER career before 1.0.0.</p>
 </div>
 <main class="band"><div class="wrap">
@@ -122,6 +122,7 @@ a{color:inherit}
  <h2>If you happen to see these</h2>
  <p class="hint">Every edition. Hidden or rare, so they can't be checked on purpose. A note or save state is welcome if one shows.</p>
  <ul class="watch">
+  <li>A side that scores ten or more: the result and the table show the right winner.</li>
   <li>Long injuries (the 18-month type) never start as short as a light knock.</li>
   <li>Injuries to players aged 35 and over at full tiredness look like other heavy injuries.</li>
   <li>Overseas popularity no longer jumps tenfold in one region.</li>
@@ -130,9 +131,9 @@ a{color:inherit}
  <h2>Match bugs from the original game</h2>
  <p class="hint">Any edition, or the original disc. When one happens, pause and save a state to its own slot straight away, and note the slot, the match and what was happening.</p>
  <ul class="watch">
-  <li><b>The stuck ball:</b> a player stands still with the ball, or it sits dead in open play. Save while it's still stuck.</li>
+  <li><b>The stuck ball:</b> a player stands still with the ball, or it sits dead in open play. Every edition has a fix for it since 0.12.0, so if it still happens, save while it's stuck.</li>
   <li><b>The wrong receiver</b> on a switch of play from wing to wing.</li>
-  <li><b>The backwards sprint</b> with the ball in the attacking third.</li>
+  <li><b>The backwards sprint</b> with the ball in the attacking third. Full and Max stop this since 0.12.0.</li>
   <li><b>The throw-in out of play:</b> the receiver dribbles it straight out. Every edition stops this since 0.8.0, so if it still happens, save a state.</li>
   <li><b>Late goals</b>, for a planned fix: over 20 or more 3D or quick matches, note the minute of every goal and whether the score was level or one goal apart just before.</li>
  </ul>
@@ -146,14 +147,14 @@ a{color:inherit}
 <script>
 {
 const SRC = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-// h id, t title, len, n new in 0.11.0, steps, look, ed editions (optional), d disc only (optional)
+// h id, t title, len, n new in 0.12.0, steps, look, ed editions (optional), d disc only (optional)
 const S = (h, t, len, n, steps, look, ed, d) => ({h, t, len, n, steps, look, ed, d});
 const EDS = {lite: "Lite", classic: "Classic", full: "Full", max: "Max"};
 const DISCS = {eu: "European", jp: "Japanese"};
 const CFM = ["classic", "full", "max"], FM = ["full", "max"];
 const SECTIONS = [
  {id: "jp", title: "The Japanese disc", hint: "Each edition makes the same changes as on the European disc, so the checks further down apply here too. Only Full's third tier has been tried so far. You don't need to read Japanese except for the last check.", ed: ["lite", "classic", "full", "max"], d: "jp", checks: [
-  S("jpscenes", "The restored scenes", "Season", 1, "Play through the first turn of October in your first season and the first turn of May, and a match where two or three of your players are hurt. Play from a memory card save, not a save state made on an older disc.", "In 0.10.0 these hung the game. The secretary shows you round the Facilities Dept. (施設管理部), then says June is the season's last month, each with a title above the window and her face and name. One notice names all the injured players. No scene without a title, face or name, no text cut off, no turn that hangs.", FM),
+  S("jpscenes", "The restored scenes", "Season", 0, "Play through the first turn of October in your first season and the first turn of May, and a match where two or three of your players are hurt. Play from a memory card save, not a save state made on an older disc.", "In 0.10.0 these hung the game. The secretary shows you round the Facilities Dept. (施設管理部), then says June is the season's last month, each with a title above the window and her face and name. One notice names all the injured players. No scene without a title, face or name, no text cut off, no turn that hangs.",CFM),
   S("jpstats", "Team Stats", "Short", 0, "Start or load a career and open the Information menu. Open the fifth heading, チームスタッツ, after トロフィー, then close the page.", "A page with six headings and a number under each: club status, status rank, club rank, popularity rank, world ranking points and difficulty. A new club shows status rank 8 and popularity rank 6. Nothing cut off, and closing goes back to the menu.", CFM),
   S("jprival", "The rival calls you さん", "Season", 0, "Play until the rival's first letter arrives in your mail (he writes after a winning run or a big signing).", "It opens 「やあ<your name>さん。」, not くん."),
   S("jpcareer", "A career past the opening playoffs", "Season", 0, "Start a career, play through the playoffs into the first season and a few weeks of it, then save and load.", "Nothing freezes, garbles or looks wrong. A save state helps if something does.", ["max"]),
@@ -168,7 +169,16 @@ const SECTIONS = [
   S("jpegg", "The Easter egg", "Season", 0, "Watch the Sponsor screen over a few turns, then sign Nexxus Drako Gaming as main sponsor if it comes.", "It shows now and then with its logo and its name in Latin letters. Signed, its logo is on the kit and your ground's boards in a home match, with no other board changed.", FM),
   S("jptext", "For readers of Japanese: the new text", "Short", 0, "Read the katakana real names, the Team Stats page and, in Full or Max, the third tier's rules text and the restored scenes' new lines. Claude wrote them and nobody on the project reads Japanese.", "Spelling, grammar, tone and fit. Say what to change.", CFM)]},
  {id: "all", title: "All four editions", hint: "Fixes Lite, Classic, Full and Max all have.", ed: ["lite", "classic", "full", "max"], checks: [
-  S("combos", "The computer clubs' new attack moves", "Season", 1, "Over a few matches against computer clubs, watch their set moves: a run down the wing, a one-two, a cross from a set position. Start each match from a memory card save, not a save state taken in a match.", "No broken move: no ball kicked straight out of play, no player who runs the wrong way or stands still, no match that hangs at kick-off. (Basic moves 11, 21 and 34 and alternatives 141 and 157 are seen playing normally.)"),
+  S("feel", "Does Lite or Classic still feel like the original game?", "Short", 1, "Play a few whole matches on Lite or Classic, in 3D and in quick play.", "The match looks cleaner but plays at the pace and with the scores you know. Say if anything feels like a different game: the match fixes should only stop mistakes.", ["lite", "classic"]),
+  S("ball", "Going to the ball", "Short", 1, "Watch the ball when it lies beside a player, and short passes to a team-mate who has no room to run.", "The player goes to the ball instead of standing, shielding or circling beside it, and the short pass goes to feet. Under your most attacking order, players near goal don't hold on to the ball."),
+  S("line", "Forwards and the offside line", "Short", 1, "Watch the forwards while their team has the ball, then the long switches of play, deep free kicks and the goalkeeper's long kicks.", "Forwards wait level with the last defender, and those long balls don't go to a team-mate who is offside. Count the offsides in a match if you can."),
+  S("runs", "Runs off the ball", "Season", 1, "Over a few matches, watch who runs forward, how often, and on which wing.", "Runs keep coming all match, strikers make them too, two players don't run into the same gap, and the right wing gets as much support as the left."),
+  S("moves", "Team moves on both wings, and the repaired moves", "Season", 1, "Over a few matches, watch the set moves of both teams.", "Moves use the right wing as well as the left. No player on the ball stops with nothing to do, runs the wrong way or kicks it straight out."),
+  S("setp", "Set pieces and rebounds", "Short", 1, "Watch the short corners, the free kicks with two men over the ball, and the attackers after a lob or a saved shot.", "The short corner goes to a sensible player, no defender is left alone on the centre spot, and attackers follow up at the right goal without running into the goalkeeper."),
+  S("captain", "The captain's leadership", "Short", 1, "Play a match in which both sides let in a goal. Then start one with your captain left out. Save states just before and just after a goal against you help.", "The match plays on to the end as usual, and the captain's badge goes to the best leader who is playing. The effect itself is too small to see in play."),
+  S("rapid", "Rapid improvements by position", "Career", 1, "Save a state before and after the news that a full back, centre back, side midfielder or attacking midfielder has improved rapidly.", "He improves most in his own position's abilities: a full back in crossing, a centre back in tackling and marking."),
+  S("tools", "The tools' Windows programs", "Short", 1, "Unzip LMASTER-Tools-0.12.0.zip on Windows and start each of the three programs.", "The mod editor, the save editor and the randomizer each open, with no Python installed."),
+  S("combos", "The computer clubs' new attack moves", "Season", 0, "Over a few matches against computer clubs, watch their set moves: a run down the wing, a one-two, a cross from a set position. Start each match from a memory card save, not a save state taken in a match.", "No broken move: no ball kicked straight out of play, no player who runs the wrong way or stands still, no match that hangs at kick-off. (Basic moves 11, 21 and 34 and alternatives 141 and 157 are seen playing normally.)"),
   S("aptitude", "Positions learned from matches", "Short", 0, "Before a match, note the position familiarity of a full back, a centre back and an attacking midfielder in your line-up, or save a state. Play the match and look again.", "Their own position has grown, as it doesn't on the original disc. Save states before and after tell us most."),
   S("pronouns", "The club owner as they/them, in other languages", "Season", 0, "Play a few months in French, German, Italian or Spanish. Read the fans' comments on the Information screen, the news after a stadium is built or on the finances at a season's end, and the secretary's line when a player is called up.", "No line treats you as a man. In Italian the staff greet you without \"Signor\", in German they no longer call you \"Chef\". No changed line runs past its box. (English is seen.)", null, "eu"),
   S("litetext", "Lite only: both text fixes together", "Short", 0, "Start a new career in French, German or Spanish and open the Game Over conditions for Spain or the Netherlands. In French or Spanish, play to the press conference that introduces your new squad. In German, look wherever the club cups are listed.", "Point 2 names that nation's own second division. The staff's question before the press conference reads \"tout est prêt pour\" or \"¿Todo listo para\". The Golden Club Cup and the World Club Cup have German names. No text is garbled or missing.", ["lite"], "eu"),
@@ -180,15 +190,23 @@ const SECTIONS = [
   S("lines", "The two months and nine months injury lines in other languages", "Season", 0, "When one of your players has a long injury, read his condition line in French, German, Italian or Spanish.", "It reads \"two months\" or \"nine months\" where it fits. (English is seen.)", null, "eu"),
   S("boots", "The salesman's boots and headphones", "Career", 0, "From season 8, when the salesman visits, buy the Lead-Spike Boots and the Football Theory Headphones.", "The boots raise kick strength, tackle and contact strength; the headphones the mental abilities, as their text says."),
   S("pr", "PR events and the economy", "Season", 0, "Book PR events in a boom and in an average economy.", "A boom succeeds more often than an average economy."),
-  S("banner", "The title banner on Classic and Full", "Short", 0, "Look at the title screen on a Classic or Full disc.", "\"LMASTER MOD\" over 0.11.0 and the edition's name in a navy and gold box at the top left: Classic or Full. (Max is seen in every European language.)", ["classic", "full"], "eu"),
+  S("banner", "The title banner on Classic and Full", "Short", 0, "Look at the title screen on a Classic or Full disc.", "\"LMASTER MOD\" over 0.12.0 and the edition's name in a navy and gold box at the top left: Classic or Full. (Max is seen in every European language.)", ["classic", "full"], "eu"),
   S("boards", "The moving advert board at the last ground", "Career", 0, "With the moving board bought and a level-4 stadium, play home games, then buy the LCD board.", "The rotating boards show, then the LCD board replaces them. A computer club's level-4 ground shows plain boards. Say if the shop refuses the moving board.")]},
  {id: "classic", title: "Classic", hint: "Classic uses the original game's saves.", ed: ["classic"], checks: [
+  S("cscenes", "The restored scenes, and a save back on the original disc", "Season", 1, "On Classic, play past the secretary's tour of the Facilities Dept. on the first turn of October in your first season. Save, then load that save on the original disc.", "The scene plays with its title, face and name, and the career loads and plays on on the original disc."),
   S("campnou", "Camp Nou on Classic", "Short", 0, "Look at Camp Nou's capacity.", "It shows 110,000, as in the original game.")]},
  {id: "cfm", title: "Classic, Full and Max", hint: "The real names, the eras, the player editor and the new look.", ed: CFM, checks: [
-  S("pressboard", "The Bundesliga board at the press conference", "Short", 1, "In a German career, play to the pre-season press conference. Then look at the league logos and crests in the menus and a match.", "The Bundesliga logo sits on the white backdrop, not on a black square. The logos elsewhere look as they did in 0.10.0.", null, "eu"),
+  S("pop", "A player's popularity", "Short", 1, "Open the details of a player in your squad and go to the second page. Then look at a youth player and at another club's player.", "Under Transfer List there is a fifth row, \"Popularity home/abroad\", with two numbers. The five rows are evenly spaced. The youth player and the other club's player don't have the row."),
+  S("newleg", "The new legends", "Short", 1, "In the player editor, build one of the new legends listed in LEGENDS.md, in his nation and position group. Say which one.", "He joins with the legend's abilities, height, weight and skills. (Jose Chilavert is seen: Nexxus's report, 2026-12-27.)"),
+  S("accleg", "Legend names with and without accents", "Short", 1, "In the player editor, build a legend whose name has an accent (Romário), then the same one without it (Romario).", "Both come out as the legend.", null, "eu"),
+  S("passport", "EU passports for players you make", "Short", 1, "On Classic or Full, load a player of a non-EU nation from Virtua Pro Football, and look at him in your squad list. A player built in the editor is seen on Full.", "He has no purple F beside him and takes none of your non-EU places. On Max he does, as in the original game.", ["classic", "full"], "eu"),
+  S("keepers", "More varied goalkeeper kits", "Season", 1, "Look at the opposing goalkeeper in your matches over part of a season.", "Few clubs share a goalkeeper kit, his number shows on it, and it stands out from both teams' shirts."),
+  S("scenes", "The restored scenes", "Season", 0, "Boot the 0.12.0 disc fresh and play from a memory card save. Play through the first turn of October in your first season, and the first turn of May, in English and one other language.", "In 0.10.0 these hung the game. The secretary shows you round the Facilities Dept. once only, under the title \"Secretary's report\" (seen once in English), and each May says June is the season's last month under the same title, with her face and name. The text fits, and nothing else in those turns goes missing."),
+  S("hurt", "Injury notices for two or three players", "Season", 0, "Play until two or three of your players are hurt in one match, or three in one training session.", "One notice, with a title, names them all, each with his injury and time out, instead of one each. One injured player, or four and more, get the usual notices."),
+  S("agent", "The agent's return and the national team's lines", "Career", 0, "Meet a player agent twice. Follow your international players through a final stage and the qualifiers.", "Each scene has a title. The agent introduces himself once, then greets you as someone he has met. A player whose nation finished second in a final stage says they came so close; one whose nation won its group (June) or play-off (November) hopes to be called up for the finals. Second in the group, or a lost play-off: the usual line."),
+  S("pressboard", "The Bundesliga board at the press conference", "Short", 0, "In a German career, play to the pre-season press conference. Then look at the league logos and crests in the menus and a match.", "The Bundesliga logo sits on the white backdrop, not on a black square. The logos elsewhere look as they did in 0.10.0.", null, "eu"),
   S("shuffle", "A shuffled sponsor on the original disc", "Season", 0, "On Classic, take one of the offered sponsors, save, and load the career on the original disc.", "The career loads and plays on the original disc. (The offers are seen shuffled on Max.)", ["classic"]),
-  S("accents", "Legend names in any case", "Short", 0, "In the player editor, build a player named \"BECKENBAUER\" (in capitals, Germany, a defender), and another named \"beckenbauer\".", "Both come out as the legend. No original legend has an accent, so this checks nothing broke.", null, "eu"),
-  S("bold", "Bold headlines in the modern font", "Short", 0, "Boot the disc fresh (a save state brings back the old code), load a career save and open the newspaper.", "The headlines are one solid bold line, with no doubled \"!\" or \".\". (Seen on the European disc.)", null, "jp"),
+  S("accents", "Legend names in any case", "Short", 0, "In the player editor, build a player named \"BECKENBAUER\" (in capitals, Germany, a defender), and another named \"beckenbauer\".", "Both come out as the legend.", null, "eu"),
   S("implegend", "Legends for imported players", "Short", 0, "You need a Virtua Pro Football save with an edit player named as a legend (for example beckenbauer), of the legend's nation and in his position group (LEGENDS.md). At a year start with no edit player in your club, take the offer, answer Yes to loading a VPF player and load him. Load a player who matches no legend too.", "The legend's abilities, height, weight and skills, with his VPF name and looks kept. The player who matches no legend comes in as before. Say who you loaded.", null, "eu"),
   S("edlang", "The player editor in French, German, Italian and Spanish", "Short", 0, "Go through the editor in one of those languages, and look at a player's comments (a weak short pass, a fast sprint) in his profile.", "No label reads badly, says \"dummy\" or runs past its box. The translations are drafts: say what to change.", null, "eu"),
   S("badgelang", "Modern badges in each language", "Short", 0, "In French, German, Italian and Spanish, look at the badges and shirt numbers in the squad lists, a player's detail page and the match tactics screen.", "The letters read right and sit inside their boxes; the Italian TQ reads TQ. (English is seen.)", null, "eu"),
@@ -201,9 +219,18 @@ const SECTIONS = [
   S("kits", "Club eras: kits", "Career", 0, "Compare a club that hasn't changed era with one after its second or third change.", "A new maker's design, new away colours, numbers and emblems that show, and the right supplier logo."),
   S("presets", "The club-creation presets", "Short", 0, "Create a club and look at the kits it starts from.", "Each shows the shirt number and an emblem. (The generated clubs' keeper kits are seen.)")]},
  {id: "full", title: "Full and Max", hint: "The bigger changes Full and Max share. Start a new career for these.", ed: FM, checks: [
-  S("scenes", "The restored scenes", "Season", 1, "Boot the 0.11.0 disc fresh and play from a memory card save. Play through the first turn of October in your first season, and the first turn of May, in English and one other language.", "In 0.10.0 these hung the game. The secretary shows you round the Facilities Dept. once only, under the title \"Secretary's report\" (seen once in English), and each May says June is the season's last month under the same title, with her face and name. The text fits, and nothing else in those turns goes missing."),
-  S("hurt", "Injury notices for two or three players", "Season", 1, "Play until two or three of your players are hurt in one match, or three in one training session.", "One notice, with a title, names them all, each with his injury and time out, instead of one each. One injured player, or four and more, get the usual notices."),
-  S("agent", "The agent's return and the national team's lines", "Career", 1, "Meet a player agent twice. Follow your international players through a final stage and the qualifiers.", "Each scene has a title. The agent introduces himself once, then greets you as someone he has met. A player whose nation finished second in a final stage says they came so close; one whose nation won its group (June) or play-off (November) hopes to be called up for the finals. Second in the group, or a lost play-off: the usual line."),
+  S("refs", "Referees differ", "Season", 1, "Note the yellow and red cards of ten or more matches.", "Some matches have hardly any cards and others many. Say if a match gets so many that it is spoiled."),
+  S("cards", "Who gets booked", "Season", 1, "Note which of your players are booked, and their attitude on their details page. Look at any straight red card.", "Players with a professional attitude are booked least, and a mild foul never brings a straight red."),
+  S("passing", "Passing", "Short", 1, "Watch the long passes and the first-time passes in a match or two.", "Fewer passes go straight to an opponent, and long passes reach a running team-mate instead of flying on to nobody. (Long balls are seen looking better: Nexxus's report, 2026-12-27.)"),
+  S("onball", "On the ball", "Short", 1, "Watch players dribbling in the attacking third, two players touching, and the ball hitting a player's body.", "Nobody runs back towards his own goal with the ball, the better player wins more of the duels, and the ball drops off a body instead of flying away."),
+  S("shots", "Shooting and headers", "Season", 1, "Over a few matches, watch the shots from close range, the direct free kicks and the headers at goal.", "Close power shots don't go into the ground, free kicks go to either side, shorter players jump for the ball too, and the scores still look believable."),
+  S("defend", "Defending", "Season", 1, "Watch defenders who have been beaten, breaks against an outnumbered defence, and defenders facing the man on the ball.", "A beaten defender finds his man again or a team-mate takes over, an outnumbered defence holds back, and a standing defender tackles a ball in front of him. Say if there are too many tackles or fouls, or if a tackle looks odd."),
+  S("press", "Pressing strength", "Short", 1, "Play one half with your pressing set to its weakest and one with it at its strongest.", "Your players clearly close opponents down harder and sooner at the strongest setting."),
+  S("loose", "Loose balls", "Short", 1, "Watch the moments after a tackle, a rebound or a high ball into the area.", "The quickest man goes for it, defenders help their goalkeeper, two players don't keep swapping, and defenders and goalkeeper don't run into each other."),
+  S("offside2", "Offside at runs and goal kicks", "Short", 1, "Watch forwards on a run, the goal kicks, and a forward behind the wall at a long free kick.", "The forward turns back at the line, nobody is given offside from a goal kick, and the forward behind the wall steps clear of it."),
+  S("fixed", "No result decided in advance", "Season", 1, "Note the scores of your matches over part of a season, with how strong each opponent was.", "The better side on the day usually wins, but not every time. Say if results look too random or too one-sided."),
+  S("patterns", "More attack patterns", "Season", 0, "Watch two or three matches, and the scores over a season.", "Each club starts a few attack patterns a match (the original game: about one), from where the move's diagram on the Tactics screen begins. No flank move runs the ball out of play, and the scores still look believable."),
+  S("simratings", "Ratings in simulated matches", "Short", 0, "Skip a few matches and look at the other clubs' player ratings, and your own after a simulated match.", "Every rating a half point from 4.0 to 9.0, a good player in a plain draw about 6.5, and the man of the match still the best rated. A season's averages look like your 3D matches'."),
   S("floor", "Promoted clubs hold on better", "Career", 0, "Just after a year end, look at the bottom clubs of a first division of one of the six nations highest in the UEFA ranking. Over a few seasons, note how often a promoted club goes straight back down.", "They show a higher standing on their Information screen than on the original disc, and fewer promoted clubs go straight back down. (New in Full; Max had it in 0.9.0.)"),
   S("harsh", "A harsher end, from your first real season", "Season", 0, "Start a new career and finish 2006-07 last in a second division. A save state from just before the last match helps.", "The warning comes near the end and the game ends at the season's end. In 0.9.0 the club dropped into the third tier instead."),
   S("egg", "The Easter egg sponsors", "Career", 0, "Watch the Sponsor screen for Nexxus Drako Gaming (a small club's offer) or Nexxus Drako Multimedia (a big club's; on Max your world position decides). Check the name, description, fee, category, logo and discount line, then sign it.", "Gaming is a Game sponsor, Multimedia a Publication. Once signed, the discount works (Multimedia: an audio room; Gaming: a club base in Oceania), and the career saves and loads past a year end. (Gaming's logo on your kit and both boards at your ground are seen.)"),
@@ -214,9 +241,8 @@ const SECTIONS = [
   S("t3eras", "The third tier's clubs in the eras", "Career", 0, "Follow a third-tier club through its era changes.", "It changes manager and kit like the rest, after its second change too."),
   S("fixtures", "Fairer fixtures in the other rebuilt leagues", "Season", 0, "Follow a 22-club league's Schedule screen through a season, or VS's.", "Home and away games keep alternating all season. (An English season is seen. A German season isn't a test.)")]},
  {id: "max", title: "Max only", hint: "The harder economy and the balance changes. A new career suits these best.", ed: ["max"], checks: [
-  S("long", "Longer matches", "Short, then Season", 1, "Play a 3D match and time it, then a quick match. Over a season, look at the other clubs' simulated scores.", "Half-time after about 3 real minutes, added time as usual, and players no more tired at full time than in 0.10.0. Say whether the quick match runs at the same pace. Simulated scores show about half as many goals again as the original game, with extra time and penalties still working."),
-  S("patterns", "More attack patterns", "Season", 1, "Watch two or three matches, and the scores over a season.", "Each club starts a few attack patterns a match (the original game: about one), from where the move's diagram on the Tactics screen begins or a little deeper on the same wing. No flank move runs the ball out of play, and the scores still look believable."),
-  S("simratings", "Ratings in simulated matches", "Short", 1, "Skip a few matches and look at the other clubs' player ratings, and your own after a simulated match.", "Every rating a half point from 4.0 to 9.0, a good player in a plain draw about 6.5, and the man of the match still the best rated. A season's averages look like your 3D matches'."),
+  S("reals", "The best real players", "Career", 1, "On a new Max career, look at the abilities of the most famous real players. If you load a 0.11.0 career instead, say so, and whether they changed.", "The best are about as good as the made-up greats hidden around the world, and nobody is worse than before.", null, "eu"),
+  S("long", "Longer matches", "Short, then Season", 0, "Play a 3D match and time it, then a quick match. Over a season, look at the other clubs' simulated scores.", "Half-time after about 3 real minutes, added time as usual, and players no more tired at full time than in 0.10.0. Say whether the quick match runs at the same pace. Simulated scores show about half as many goals again as the original game, with extra time and penalties still working."),
   S("worldrank", "Your world rank and your reputation together", "Career", 0, "Use your scouts and the Transfer List in the first season, then again once your club has a world position. Note the salaries players ask and your season-ticket sales. Try a PR event once you're in the top 105.", "First season as the original game. Later the club counts only as big as the lower of its reputation and its world position: a high reputation with a low position finds fewer stars, sees weaker players listed, is asked lower salaries and sells fewer season tickets. A top-105 club with a high reputation gets the PR events' top-club bonus."),
   S("stars", "The Transfer List for small and big clubs", "Career", 0, "Watch a new small club's Transfer List in its first season and once it is ranked. With a club among the biggest (world positions 1 to 83), watch the list over a few weeks.", "The small club sees players up to rank 3 in its first season, up to rank 2 once ranked near the bottom. The biggest clubs see the stars out of contract in the news and can sign them, though few: say whether often enough."),
   S("cascade", "An off year costs reputation", "Season", 0, "Reputation is hidden, so save states tell us most: one before and one after a loss, and one before and one after a year end. Watch the rival's Information screen when your club falls.", "Losses cost more, and each year end takes some away. The rival's \"World-class\" (or better) text stays when your club falls."),
@@ -233,12 +259,12 @@ const TITLE = {};
 SECTIONS.forEach(s => s.checks.forEach(c => TITLE[c.h] = c.t));
 const STATUS = [["todo", "To test"], ["ok", "Works"], ["part", "Partly"], ["bad", "Broken"]];
 const WORD = {todo: "Not tested", ok: "Works", part: "Partly works", bad: "Doesn't work"};
-const KEY = "lmaster-0.11.0-marks";
+const KEY = "lmaster-0.12.0-marks";
 let state = {marks: {}};
 try { state = JSON.parse(document.getElementById("state").textContent) || state; } catch (e) {}
 state.marks = state.marks || {};
 let filter = "all", art = null, timer = null, me = "", ed = "max", disc = "eu", lang = "English";
-try { me = localStorage.getItem("lmaster-tester") || ""; ed = localStorage.getItem("lmaster-0.11.0-edition") || ed; disc = localStorage.getItem("lmaster-0.11.0-disc") || disc; lang = localStorage.getItem("lmaster-language") || lang; } catch (e) {}
+try { me = localStorage.getItem("lmaster-tester") || ""; ed = localStorage.getItem("lmaster-0.12.0-edition") || ed; disc = localStorage.getItem("lmaster-0.12.0-disc") || disc; lang = localStorage.getItem("lmaster-language") || lang; } catch (e) {}
 if (!EDS[ed]) ed = "max";
 if (!DISCS[disc]) disc = "eu";
 const esc = v => String(v).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -256,7 +282,7 @@ function render() {
  const secs = forEd(ed, disc), all = secs.flatMap(s => s.checks);
  document.querySelectorAll("[data-ed]").forEach(b => b.setAttribute("aria-pressed", b.dataset.ed === ed));
  document.querySelectorAll("[data-disc]").forEach(b => b.setAttribute("aria-pressed", b.dataset.disc === disc));
- $("title").textContent = "LMASTER " + EDS[ed] + " 0.11.0 testing sheet" + (disc === "jp" ? " (Japanese disc)" : "");
+ $("title").textContent = "LMASTER " + EDS[ed] + " 0.12.0 testing sheet" + (disc === "jp" ? " (Japanese disc)" : "");
  const n = {todo: 0, ok: 0, part: 0, bad: 0};
  all.forEach(c => n[mark(k(c.h)).s]++);
  $("tally").innerHTML = [["ok", "works"], ["part", "partly"], ["bad", "broken"], ["todo", "to test"]].map(([x, l]) => `<div><span class="big">${n[x]}</span><small>${l}</small></div>`).join("");
@@ -267,7 +293,7 @@ function render() {
   return `<h2>${esc(s.title)}</h2><p class="hint">${esc(s.hint)}</p>` + list.map(c => {
    const m = mark(k(c.h));
    return `<article class="check ${m.s}" id="c-${c.h}">
-    <div><h3>${esc(c.t)}</h3><div class="tags">${c.n ? '<span class="tag new">New in 0.11.0</span>' : ""}<span class="tag">${c.len}</span></div>
+    <div><h3>${esc(c.t)}</h3><div class="tags">${c.n ? '<span class="tag new">New in 0.12.0</span>' : ""}<span class="tag">${c.len}</span></div>
     <p class="steps">${esc(c.steps)}</p><p class="look"><b>Look for:</b> ${esc(c.look)}</p></div>
     <div class="seg" role="group" aria-label="Result">${STATUS.map(([x, l]) => `<button class="s-${x}" data-h="${c.h}" data-s="${x}" aria-pressed="${m.s === x}">${l}</button>`).join("")}</div>
     <div class="notes"><textarea id="n-${c.h}" data-h="${c.h}" rows="2" placeholder="What you did and what you saw">${esc(m.note)}</textarea>
@@ -279,7 +305,7 @@ function render() {
 function report() {
  return Object.keys(state.marks).filter(key => { const m = mark(key); return m.s !== "todo" || m.note; }).sort().map(key => {
   const [d, e, h] = key.split("/"), m = mark(key);
-  return ["Check:      " + (TITLE[h] || h), "Edition:    " + (EDS[e] || e), "Version:    0.11.0", "Disc:       " + (DISCS[d] || d), "Date:       " + (m.date || today()), "Language:   " + (m.lang || lang), "Tester:     " + (m.who || me || ""), "Result:     " + WORD[m.s], "What I saw: " + (m.note || "")].join("\n");
+  return ["Check:      " + (TITLE[h] || h), "Edition:    " + (EDS[e] || e), "Version:    0.12.0", "Disc:       " + (DISCS[d] || d), "Date:       " + (m.date || today()), "Language:   " + (m.lang || lang), "Tester:     " + (m.who || me || ""), "Result:     " + WORD[m.s], "What I saw: " + (m.note || "")].join("\n");
  }).join("\n\n");
 }
 function setSave(t) { $("save").textContent = t; }
@@ -298,8 +324,8 @@ function allFilter() { if (filter !== "all") { filter = "all"; document.querySel
 document.addEventListener("click", e => {
  const b = e.target.closest("button");
  if (!b) return;
- if (b.dataset.ed) { ed = b.dataset.ed; try { localStorage.setItem("lmaster-0.11.0-edition", ed); } catch (x) {} render(); return; }
- if (b.dataset.disc) { disc = b.dataset.disc; if (disc === "jp" && lang !== "Japanese") { lang = "Japanese"; $("lang").value = lang; } try { localStorage.setItem("lmaster-0.11.0-disc", disc); } catch (x) {} render(); return; }
+ if (b.dataset.ed) { ed = b.dataset.ed; try { localStorage.setItem("lmaster-0.12.0-edition", ed); } catch (x) {} render(); return; }
+ if (b.dataset.disc) { disc = b.dataset.disc; if (disc === "jp" && lang !== "Japanese") { lang = "Japanese"; $("lang").value = lang; } try { localStorage.setItem("lmaster-0.12.0-disc", disc); } catch (x) {} render(); return; }
  if (b.dataset.f) { filter = b.dataset.f; document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); return; }
  if (b.dataset.go) { allFilter(); render(); const el = $("c-" + b.dataset.go); if (el) { el.scrollIntoView({behavior: "smooth", block: "center"}); el.querySelector("button")?.focus({preventScroll: true}); } return; }
  if (b.dataset.s) {

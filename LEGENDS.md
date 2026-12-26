@@ -7,10 +7,12 @@ The game's player editor hides 100 legends. Name your new player after
 one, give him the right nation and position, and he is built from that
 legend's abilities instead of the usual starting ones.
 
-Which editions: the editor opens at the start of a year in **Full and
-Max** (from 0.7.0; see the [changelog](CHANGELOG.md)). In Lite, as in the
-original game, it only opens after you load a *Virtua Pro Football*
-player, and whether a loaded player can become a legend isn't known yet.
+Which editions: the editor opens at the start of a year in **Classic,
+Full and Max** (see the [changelog](CHANGELOG.md)). There, on the
+European disc, a *Virtua Pro Football* player you load can become a
+legend too, if his name, nation and position match. In Lite, as in the
+original game, the editor only opens after you load a *Virtua Pro
+Football* player.
 
 ## How to make a legend
 
@@ -20,16 +22,19 @@ player, and whether a loaded player can become a legend isn't known yet.
 2. **Name him** with one of the names below. **Names are
    case-insensitive**: the list writes them as proper names, but
    `BECKENBAUER`, `Beckenbauer` and `beckenbauer` all work. Spaces and
-   hyphens do matter, and the spelling must be the list's (no accents).
-   The name box holds 19 letters, so for a longer name
+   hyphens do matter. On the European disc accents don't: `Romário` and
+   `Romario` both work. On the Japanese disc leave them out.
+   The name box holds 18 letters, so for a longer name
    (Karl-Heinz Schnellinger) type the surname.
-3. **Pick his nation**: it must be the legend's. The legends marked
-   "any" take any nation.
+3. **Pick his nation**: it must be the legend's.
 4. **Pick his main position** in the same group as the legend's:
    - **Goalkeeper:** GK.
    - **Defender:** LSB, RSB or CB.
    - **Midfielder:** LWB, RWB, DM, LSM, RSM or OM.
    - **Forward:** LWG, RWG or FW.
+
+His looks are up to you: a legend's name doesn't change the face or hair
+you chose.
 
 If the nation or the position group doesn't match, the player is built
 the usual way. Every name works in all five languages.
@@ -37,12 +42,11 @@ the usual way. Every name works in all five languages.
 This list is read from the game's own data, with the spelling fixes the
 mod makes to it (from 0.7.0, in every edition): Kohler, Sammer and Kempes
 are spelt right. Tested in PCSX2: a
-player named Beckenbauer, and one named after a *Captain Tsubasa*
-character, both became the legend (Nexxus's report, 2026-12-03). The
-other names haven't each been tried: tell us if one doesn't work (see
-[TESTING.md](TESTING.md)).
+player named Beckenbauer became the legend (Nexxus's report,
+2026-12-03). The other names haven't each been tried: tell us if one
+doesn't work (see [TESTING.md](TESTING.md)).
 
-## Real players
+## The original real players
 
 ### Goalkeepers
 
@@ -95,7 +99,7 @@ other names haven't each been tried: tell us if one doesn't work (see
 | Nelinho |  | Brazil | RWB (Midfielder) |
 | Amoros | Manuel Amoros | France | RWB (Midfielder) |
 | Van Hanegem | Wim van Hanegem | Netherlands | LSM (Midfielder) |
-| Sivori | Enrique Omar Sivori | Argentina | LSM (Midfielder) |
+| Sivori | O.Sivori | Argentina | LSM (Midfielder) |
 | Edwards | Duncan Edwards | England | LSM (Midfielder) |
 | Cruyff | Johan Cruyff | Netherlands | OM (Midfielder) |
 | Platini | Michel Platini | France | OM (Midfielder) |
@@ -142,35 +146,53 @@ other names haven't each been tried: tell us if one doesn't work (see
 | Matthews | Stanley Matthews | England | RWG (Forward) |
 | Caniggia | Claudio Caniggia | Argentina | RWG (Forward) |
 
-## *Captain Tsubasa* characters
+## New real players
 
-The last 22 legends are characters from the *Captain Tsubasa* cartoon,
-under their English dub names. They take any nation. The game spells
-some of them in more than one way, and every spelling works. This group
-may be replaced before 1.0.0.
+New in 0.12.0, in Classic, Full and Max. They take the place of the
+*Captain Tsubasa* cartoon characters, who are still in Lite and in the
+original game.
+
+### New goalkeepers
 
 | Name | Also works | Nation | Position |
 |---|---|---|---|
-| Oliver Atton | Olivier Atton, Oliver Hutton | any | OM (Midfielder) |
-| Benjiamin Price | Thomas Price, Benji Price | any | GK (Goalkeeper) |
-| Ed Warner |  | any | GK (Goalkeeper) |
-| Alan Crocker |  | any | GK (Goalkeeper) |
-| Teo Sellers |  | any | GK (Goalkeeper) |
-| Ralph Petherson | Ralph Peterson | any | LWB (Midfielder) |
-| Julian Ross | Julian Joss | any | CB (Defender) |
-| Clifford Yuma |  | any | CB (Defender) |
-| Bob Denver |  | any | CB (Defender) |
-| Philip Callaghan | Philip Calahan | any | CB (Defender) |
-| Jack Morris |  | any | DM (Midfielder) |
-| Bruce Arper | Bruce Harper | any | RWB (Midfielder) |
-| Danny Mellow | Danny Melo, Danny Mallow | any | OM (Midfielder) |
-| Tom Becker | Ben Becker | any | OM (Midfielder) |
-| Jason Derrick | James Derrick | any | RSM (Midfielder) |
-| James Derrick | Jason Derrick | any | DM (Midfielder) |
-| Paul Diamond |  | any | DM (Midfielder) |
-| Patrick Everet | Patrick Everett | any | FW (Forward) |
-| Ted Carter |  | any | RWG (Forward) |
-| Johnny Mason |  | any | FW (Forward) |
-| Mark Lenders | Marc Landers | any | FW (Forward) |
-| Rob Denton |  | any | RSM (Midfielder) |
+| Peter Schmeichel | Schmeichel, P.Schmeichel | Denmark | GK (Goalkeeper) |
+| José Luis Chilavert | Chilavert, Jose Chilavert, J.L.Chilavert | Paraguay | GK (Goalkeeper) |
+| Manuel Neuer | Neuer, M.Neuer | Germany | GK (Goalkeeper) |
 
+### New defenders
+
+| Name | Also works | Nation | Position |
+|---|---|---|---|
+| Ronald Koeman | Koeman, R.Koeman | Netherlands | CB (Defender) |
+| Marcel Desailly | Desailly, M.Desailly | France | CB (Defender) |
+| Paul McGrath | McGrath, P.McGrath | Republic of Ireland | CB (Defender) |
+| Virgil van Dijk | Van Dijk, V.Van Dijk | Netherlands | CB (Defender) |
+
+### New midfielders
+
+| Name | Also works | Nation | Position |
+|---|---|---|---|
+| Michael Laudrup | Laudrup, M.Laudrup | Denmark | OM (Midfielder) |
+| Fernando Redondo | Redondo, F.Redondo | Argentina | DM (Midfielder) |
+| Dunga | Carlos Dunga, C.Dunga | Brazil | DM (Midfielder) |
+| Carlos Valderrama | Valderrama, C.Valderrama | Colombia | OM (Midfielder) |
+| Dejan Savićević | Savicevic, D.Savicevic | Serbia and Montenegro | OM (Midfielder) |
+| Sócrates | Socrates Oliveira, S.Oliveira | Brazil | OM (Midfielder) |
+| Luka Modrić | Modric, L.Modric | Croatia | DM (Midfielder) |
+| Kevin De Bruyne | De Bruyne, K.De Bruyne | Belgium | OM (Midfielder) |
+| Toni Kroos | Kroos, T.Kroos | Germany | DM (Midfielder) |
+
+### New forwards
+
+| Name | Also works | Nation | Position |
+|---|---|---|---|
+| Mohamed Salah | Salah, M.Salah | Egypt | RWG (Forward) |
+| Hristo Stoichkov | Stoichkov, H.Stoichkov | Bulgaria | FW (Forward) |
+| George Weah | Weah, G.Weah | Liberia | FW (Forward) |
+| Romário | Romario Faria, R.Faria | Brazil | FW (Forward) |
+| Robert Lewandowski | Lewandowski, R.Lewandowski | Poland | FW (Forward) |
+
+## One more
+
+One legend isn't on this list. The dragon blood runs strong in them.

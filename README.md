@@ -6,15 +6,15 @@
 **A fan-made fix-and-restore mod for *Let's Make a Soccer Team!* on
 PlayStation 2 (European and Japanese releases).**
 
-LMASTER fixes bugs the game shipped with and brings back features that
-were switched off. The Classic edition adds the real names and grounds
+LMASTER fixes bugs the game shipped with, in the 3D match too, and
+brings back features that were switched off. The Classic edition adds the real names and grounds
 of the 2005-06 season. Full and Max add those and a hidden third tier
 below each second division, and Max also makes the economy and injuries
 more of a challenge. The full list is in [CHANGELOG.md](CHANGELOG.md). How each
 change works, with what's been tested, is in LMAST-Reverse's
-[LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/3b619fa1a89256297272c9585f76f35312563a93/DOC/LMASTER_MOD.md).
+[LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bd9c564798cafe11836a388c74e1b5739a0d7aba/DOC/LMASTER_MOD.md).
 
-> **Version 0.11.0.** Some changes still need more testing in real games
+> **Version 0.12.0.** Some changes still need more testing in real games
 > (they're marked in the changelog). Keep a copy of your original disc
 > image and your memory card, and please tell us what you find (see
 > [Reporting a problem](#reporting-a-problem)).
@@ -31,10 +31,13 @@ change works, with what's been tested, is in LMAST-Reverse's
 | | **Lite** | **Classic** | **Full** | **Max** |
 |---|---|---|---|---|
 | Bug fixes and restored features | ✅ | ✅ | ✅ | ✅ |
+| Match fixes: players go to the ball beside them, stay onside, and use both wings and the right gaps | ✅ | ✅ | ✅ | ✅ |
 | Restored "two months" and "nine months" injury lines | ✅ | ✅ | ✅ | ✅ |
 | The game speaks of you, the club owner, as they/them | ✅ | ✅ | ✅ | ✅ |
 | A third tier, shown in the Information menu, and the game ends after one season last in the second division | | | ✅ | ✅ |
-| Six scenes cut from the original game play again | | | ✅ | ✅ |
+| Six scenes cut from the original game play again | | ✅ | ✅ | ✅ |
+| Better matches for both teams: passing, shooting, headers, defending and pressing, and no result decided in advance | | | ✅ | ✅ |
+| Referees who differ, from very lenient to very strict | | | ✅ | ✅ |
 | A new club starts at the bottom of the world ranking, and promoted clubs hold on better | | | ✅ | ✅ |
 | Fairer league fixtures, and national cups that finish before the season ends | | | ✅ | ✅ |
 | Real names of leagues, competitions, clubs, nations and grounds (2005-06) | | ✅ | ✅ | ✅ |
@@ -42,12 +45,14 @@ change works, with what's been tested, is in LMAST-Reverse's
 | LMAST Realism's crests, badges, match pictures and league logos on the disc | | ✅ | ✅ | ✅ |
 | A sponsor and kit maker on every club's shirt, bigger sponsors for bigger clubs | | ✅ | ✅ | ✅ |
 | Club and sponsor eras: computer clubs change manager, tactics and kits, and sponsors their rating, every few seasons | | ✅ | ✅ | ✅ |
-| A Team Stats page that shows the numbers the game keeps hidden | | ✅ | ✅ | ✅ |
+| A Team Stats page and each player's popularity: numbers the game keeps hidden | | ✅ | ✅ | ✅ |
 | Make your own player in the game's player editor at the start of a year, or bring one in from *Virtua Pro Football* ([legends](LEGENDS.md)) | | ✅ | ✅ | ✅ |
+| An EU passport for every player you make, so he never takes a non-EU place | | ✅ | ✅ | |
 | The game's text, badges and shirt numbers in a modern font (Roboto Condensed), and money up to 12 digits | | ✅ | ✅ | ✅ |
 | A title-screen banner with the mod's version and edition | ✅ | ✅ | ✅ | ✅ |
 | New intro screens, and the mod's own credits after an ending | ✅ | ✅ | ✅ | ✅ |
 | An Easter egg: two extra sponsors | | | ✅ | ✅ |
+| The best real players raised to the level of the game's made-up greats (European disc) | | | | ✅ |
 | Harder economy (dearer facilities, smaller late-game income) | | | | ✅ |
 | Balance changes (injuries, transfers, reputation, fans, merchandise, PR, camps, tours) | | | | ✅ |
 | Your world ranking and your reputation together decide your sponsors, scouts, the Transfer List, salaries and crowds; players grow to their full potential | | | | ✅ |
@@ -60,8 +65,8 @@ change works, with what's been tested, is in LMAST-Reverse's
   that load on the original disc and back, so your current careers
   carry on too.
 - **Pick Full** for a deeper league system and the real clubs and
-  grounds without changing the game's difficulty: the third tier and its
-  harsher relegation, with the original economy.
+  grounds without a harder economy: the third tier and its harsher
+  relegation, and matches that play better for both teams.
 - **Pick Max** for the hard edition, made to punish mistakes: everything
   in Full, plus a harder economy and balance changes. Money is tight,
   reputation is slow to earn and quick to lose, and a bad season can
@@ -89,7 +94,7 @@ career moves between them and the original disc either way.
    - Windows: **Delta Patcher** (recommended) or **xdelta UI**.
    - Mac or Linux: **xdelta3** (in most package managers, for example
      `brew install xdelta` or `sudo apt install xdelta3`).
-4. **This mod's files**: `LMASTER-Mod-0.11.0.zip` from the
+4. **This mod's files**: `LMASTER-Mod-0.12.0.zip` from the
    [Releases page](https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/releases).
    Unzip it anywhere.
 
@@ -126,9 +131,9 @@ it for future versions of the mod.
 
 1. Open Delta Patcher.
 2. **Original file:** choose your `.iso`.
-3. **XDelta patch:** choose `LMASTER-Mod-0.11.0-Lite.xdelta`,
-   `LMASTER-Mod-0.11.0-Classic.xdelta`, `LMASTER-Mod-0.11.0-Full.xdelta`
-   or `LMASTER-Mod-0.11.0-Max.xdelta`. For the Japanese release, choose
+3. **XDelta patch:** choose `LMASTER-Mod-0.12.0-Lite.xdelta`,
+   `LMASTER-Mod-0.12.0-Classic.xdelta`, `LMASTER-Mod-0.12.0-Full.xdelta`
+   or `LMASTER-Mod-0.12.0-Max.xdelta`. For the Japanese release, choose
    the file of the same edition in the `Japan` folder.
 4. Click the cog icon and **untick "Backup original file"** if you
    already made a copy (it saves several GB). Click **Apply patch**.
@@ -139,7 +144,7 @@ it for future versions of the mod.
 **With xdelta3 (Mac, Linux or Windows command line):**
 
 ```bash
-xdelta3 -d -s "original.iso" "LMASTER-Mod-0.11.0-Full.xdelta" "LMASTER Full.iso"
+xdelta3 -d -s "original.iso" "LMASTER-Mod-0.12.0-Full.xdelta" "LMASTER Full.iso"
 ```
 
 **"The file you are trying to patch is not the right one"** means your
@@ -181,6 +186,12 @@ an LMASTER career before 1.0.0: a later version may need a new one.
   careers. **Both need a new career.** The third tier makes the save
   bigger, so careers from the original game, Lite or Classic won't load
   on them. Those careers stay safe on the card for the game they came from.
+  - Coming from 0.11.0: nobody has loaded a 0.11.0 career on 0.12.0
+    yet. The match changes store nothing in a save, so a career in
+    progress should carry on and play differently from its next
+    match. Back up your memory card first, and tell us how it goes.
+    In a Lite or Classic career, computer clubs' players tire over
+    the season again, as in the original game.
   - Coming from 0.10.0: nobody has loaded a 0.10.0 career on 0.11.0
     yet. Back up your memory card first, and tell us how it goes. If a
     Full or Max career hangs on the October scene of its first season,
@@ -219,10 +230,10 @@ the middle of the screen. The intro and event movies stay stretched.
 
 | Edition | Widescreen file |
 |---|---|
-| Lite | `SLES-54151_55EC472D.pnach` |
-| Classic | `SLES-54151_E3D35335.pnach` |
-| Full | `SLES-54151_67F09743.pnach` |
-| Max | `SLES-54151_008716AE.pnach` |
+| Lite | `SLES-54151_CRC-LITE-AFTER-BUILD.pnach` |
+| Classic | `SLES-54151_CRC-CLASSIC-AFTER-BUILD.pnach` |
+| Full | `SLES-54151_CRC-FULL-AFTER-BUILD.pnach` |
+| Max | `SLES-54151_CRC-MAX-AFTER-BUILD.pnach` |
 
 1. In PCSX2, open **Tools → Open Data Directory**, then the `patches`
    folder (create it if it isn't there).
@@ -241,8 +252,8 @@ edition's new name; that patch only works on the original disc.
 - **PCSX2 sees each patched disc as a different game.** Your per-game
   settings and any other `.pnach` cheats or patches for the original
   won't load on it automatically. The original's code is `3CB245D5`;
-  Lite's is `55EC472D`, Classic's `E3D35335`, Full's `67F09743` and
-  Max's `008716AE` (also in `HASHES.txt`).
+  Lite's is `CRC-LITE-AFTER-BUILD`, Classic's `CRC-CLASSIC-AFTER-BUILD`, Full's `CRC-FULL-AFTER-BUILD` and
+  Max's `CRC-MAX-AFTER-BUILD` (also in `HASHES.txt`).
 - Some changes show up only at certain times. The season plan, for
   example, can only be set at the start of a season.
 - **Classic, Full and Max have the crests, badges, match pictures and
@@ -277,8 +288,8 @@ of these:
 
 - The game is in Japanese. In Classic, Full and Max the clubs, nations,
   competitions and grounds get their real names in katakana, and the
-  Team Stats page is in Japanese. In Full and Max so are the third
-  tier's rules and three lines of the restored scenes. Claude wrote
+  Team Stats page is in Japanese. So are three lines of the restored
+  scenes, and in Full and Max the third tier's rules. Claude wrote
   them all, and nobody on the project reads Japanese, so they're
   unchecked. If you read Japanese, please tell us what's wrong
   ([TESTING.md](TESTING.md#the-japanese-release)).
@@ -293,8 +304,8 @@ of these:
   Japanese game's saves. Full and Max each have their own save slots,
   and each needs a new career.
 - PCSX2 sees each patched disc as a different game. Lite's code is
-  `E738017A`, Classic's `6C4E706F`, Full's `89AF07A6` and Max's
-  `EED24E5F` (also in `HASHES.txt`).
+  `CRC-JAPAN-LITE-AFTER-BUILD`, Classic's `CRC-JAPAN-CLASSIC-AFTER-BUILD`, Full's `CRC-JAPAN-FULL-AFTER-BUILD` and Max's
+  `CRC-JAPAN-MAX-AFTER-BUILD` (also in `HASHES.txt`).
 
 Only Full's third tier has been tried in the game on the Japanese disc
 so far: a career starts, reaches the opening playoffs, saves and loads.
@@ -303,8 +314,7 @@ as *(needs extra testing)*.
 
 ## The tools (optional)
 
-From the version after 0.11.0, each release also has
-`LMASTER-Tools-<version>.zip`: the mod editor, the save editor and the
+Each release also has a second download, `LMASTER-Tools-0.12.0.zip`: the mod editor, the save editor and the
 randomizer as Windows programs that need no Python. You don't need them
 to play the mod. The download's own `README.md` ([TOOLS.md](TOOLS.md)
 here) says how to start.
@@ -315,7 +325,7 @@ Found a bug, a crash, or something that doesn't look right? Please
 [open an issue](https://github.com/NexxusDrakoMultimedia/LMASTER-Mod/issues)
 and tell us:
 
-- which edition (Lite, Classic, Full or Max), version (0.11.0) and disc
+- which edition (Lite, Classic, Full or Max), version (0.12.0) and disc
   (European or Japanese),
 - what you were doing, and what happened,
 - a screenshot if you can,
@@ -365,7 +375,7 @@ See [CREDITS.md](CREDITS.md) for more.
 
 This project follows the [0RWX](https://0rwx.com/) framework at level
 **EXECUTE (AI:X)**, which 0RWX calls AI made. Claude (by Anthropic,
-Claude Opus 5.5 and Claude Sonnet 5.5) did most of the making: the
+Claude Opus 5.5, Claude Opus 5.6 and Claude Sonnet 5.5) did most of the making: the
 reverse engineering in LMAST-Reverse, the build script, and this README,
 the changelog, the testing list and the release guide. I'm Pyra Drake: I
 designed the mod, decided what goes in and what gets thrown out, and test
@@ -407,4 +417,4 @@ show its sponsor Easter egg, and may not be reused.
 How releases are built and numbered: [docs/RELEASING.md](docs/RELEASING.md).
 The editions, groups and switches this release is built from are
 described in LMAST-Reverse's
-[LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/3b619fa1a89256297272c9585f76f35312563a93/DOC/LMASTER_MOD.md#the-switch-levels).
+[LMASTER_MOD.md](https://github.com/NexxusDrakoMultimedia/LMAST-Reverse/blob/bd9c564798cafe11836a388c74e1b5739a0d7aba/DOC/LMASTER_MOD.md#the-switch-levels).
